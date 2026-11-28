@@ -49,8 +49,7 @@ AbstractIceMetacelloIntegrationTest >> tearDown [
 
 	(self repositoriesForTest, { conflictingRepository }) do: [ :each | each ifNotNil: [ :repo |
 		repo unload.
-		repo forget.
-		repo location ifNotNil: #ensureDeleteAll ] ].
+		repo delete ] ].
 
 	"Cleanup Metacello registry to avoid conflicts"		
 	MetacelloProjectRegistry registrationNamed: 'PharoGitTest' ifPresent: [ :registration | registration unregisterProject ].

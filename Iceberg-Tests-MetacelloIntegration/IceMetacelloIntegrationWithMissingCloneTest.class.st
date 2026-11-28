@@ -32,8 +32,7 @@ IceMetacelloIntegrationWithMissingCloneTest >> tearDown [
 	
 	(IceRepository registry select: [ :e | e name = 'test-project-with-dep' ]) do: [ :each | each ifNotNil: [ :repo |
 		repo unload.
-		repo forget.
-		repo location ifNotNil: #ensureDeleteAll ] ].
+		repo delete ] ].
 
 	"Cleanup Metacello registry to avoid conflicts"
 	MetacelloProjectRegistry registrationNamed: 'TestProjectWithDep' ifPresent: [ :registration | registration unregisterProject ].
