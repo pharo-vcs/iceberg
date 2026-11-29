@@ -366,6 +366,23 @@ IceMultiplePackageRepositoryTest >> testDetachedHeadCannotCommit [
 	self should: [self repository validateCanCommit] raise: IceWorkingCopyDesyncronized.
 ]
 
+{ #category : 'tests-changes' }
+IceMultiplePackageRepositoryTest >> testForceCalculateOneDirtyPackageCalculatesOnlyThatPackage [
+
+	| package1 package2 |
+	self repository workingCopy createClass: 'IceGeneratedClassForTesting' inPackage: self packageName1 asSymbol.
+	self repository workingCopy createClass: 'IceAnotherGeneratedClassForTesting' inPackage: self packageName2 asSymbol.
+	package1 := self repository workingCopy packageNamed: self packageName1.
+	package2 := self repository workingCopy packageNamed: self packageName2.
+	package1 beDirty: false.
+	package2 beDirty: false.
+
+	self repository workingCopy forceCalculateOneDirtyPackage: package1.
+
+	self assert: package1 isDirty.
+	self deny: package2 isDirty
+]
+
 { #category : 'tests-queries' }
 IceMultiplePackageRepositoryTest >> testListBranchCommitsListsCommitsInBranch [
 
