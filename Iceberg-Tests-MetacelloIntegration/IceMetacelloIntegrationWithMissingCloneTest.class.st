@@ -22,7 +22,10 @@ IceMetacelloIntegrationWithMissingCloneTest >> setUp [
 		load.
 		
 	(IceRepository registry select: [ :e | e name = 'test-project-source-properties-tonel' ])
-		do: [ :e | e location ensureDeleteAll ]
+		do: [ :e |
+			"Free the handle before deleting the clone, Windows cannot delete the files libgit2 keeps open."
+			e free.
+			e location ensureDeleteAll ]
 
 	
 ]
@@ -32,8 +35,7 @@ IceMetacelloIntegrationWithMissingCloneTest >> tearDown [
 	
 	(IceRepository registry select: [ :e | e name = 'test-project-with-dep' ]) do: [ :each | each ifNotNil: [ :repo |
 		repo unload.
-		repo forget.
-		repo location ifNotNil: #ensureDeleteAll ] ].
+		repo delete ] ].
 
 	"Cleanup Metacello registry to avoid conflicts"
 	MetacelloProjectRegistry registrationNamed: 'TestProjectWithDep' ifPresent: [ :registration | registration unregisterProject ].

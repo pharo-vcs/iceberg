@@ -160,7 +160,8 @@ IceMetacelloIntegrationTest >> testInstallBaselineWithConflictingRepositoryInDis
 	
 	self installBaseline.
 	repository := self repositoryForTest.
-	repository unload; forget.
+	"Free the handle of the forgotten repository, otherwise tearDown cannot delete its clone on Windows."
+	repository unload; forget; free.
 	
 	self installBaseline
 ]
