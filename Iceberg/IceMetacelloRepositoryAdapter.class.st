@@ -110,7 +110,9 @@ IceMetacelloRepositoryAdapter >> fileFormatAt: aRefName [
 
 { #category : 'initialization' }
 IceMetacelloRepositoryAdapter >> flushForScriptGet [
-	"do nothing"
+	"Metacello's get loads a fresh copy of the baseline: fetch what the remotes got since the clone was made or last fetched"
+
+	self repository remotes ifNotEmpty: [ self repository fetch ]
 ]
 
 { #category : 'accessing' }
