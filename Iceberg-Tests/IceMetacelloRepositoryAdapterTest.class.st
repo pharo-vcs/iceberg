@@ -1,5 +1,5 @@
 "
-I test how the Metacello adapter of a git repository reads a baseline at a ref, without checking anything out: the repository has one commit with BaselineOfFoo, tagged v1.0.0, on branch master.
+I test the Metacello adapter of a git repository: how it reads a baseline at a ref without checking anything out, and when it checks out the version its description names. The repository has one commit with BaselineOfFoo, tagged v1.0.0, on its default branch.
 "
 Class {
 	#name : 'IceMetacelloRepositoryAdapterTest',
@@ -50,6 +50,16 @@ IceMetacelloRepositoryAdapterTest >> testAnswersTheFileFormatAtARef [
 ]
 
 { #category : 'tests' }
+IceMetacelloRepositoryAdapterTest >> testChecksOutItsVersionWhenTheCloneIsElsewhere [
+
+	fixture repository workingCopy addPackageNamed: 'Bar'.
+	fixture repository commitWithMessage: 'A commit after v1.0.0'.
+
+	adapter fetchPackageNamed: 'BaselineOfFoo'.
+	self assert: fixture repository headCommit equals: (fixture repository commitishNamed: 'v1.0.0') commit
+]
+
+{ #category : 'tests' }
 IceMetacelloRepositoryAdapterTest >> testFlushingForAScriptGetFetches [
 	"Metacello's get asks for a fresh copy of a project's baseline: the clone fetches what its remote got since"
 
@@ -65,6 +75,17 @@ IceMetacelloRepositoryAdapterTest >> testFlushingForAScriptGetFetches [
 		remote createTag: 'v2.0.0'.
 		(IceMetacelloRepositoryAdapter for: local withVersion: 'v2.0.0') flushForScriptGet.
 		self assert: (local tags anySatisfy: [ :each | each name = 'v2.0.0' ]) ] ensure: [ remoteFixture tearDown ]
+]
+
+{ #category : 'tests' }
+IceMetacelloRepositoryAdapterTest >> testLeavesACloneAtItsVersionOnItsBranch [
+	"The branch the clone is on points at the commit v1.0.0 tags: nothing needs checking out"
+
+	| branch |
+	branch := fixture repository branchName.
+	adapter fetchPackageNamed: 'BaselineOfFoo'.
+	self assert: fixture repository head isBranch.
+	self assert: fixture repository branchName equals: branch
 ]
 
 { #category : 'tests' }
@@ -117,4 +138,22 @@ IceMetacelloRepositoryAdapterTest >> testReadsABaselineAtATag [
 IceMetacelloRepositoryAdapterTest >> testReadsTheBaselineAtTheRefItsDescriptionNames [
 
 	self assert: (adapter baselineOf: 'Foo') notNil
+]
+
+{ #category : 'tests' }
+IceMetacelloRepositoryAdapterTest >> testRefusesToCheckOutOverUncommittedChanges [
+
+	| branch project |
+	branch := fixture repository branchName.
+	fixture repository workingCopy addPackageNamed: 'Bar'.
+	fixture repository commitWithMessage: 'A commit after v1.0.0'.
+	project := fixture repository location / '.project'.
+	project writeStreamDo: [ :stream |
+		stream
+			setToEnd;
+			nextPutAll: 'edited' ].
+
+	self should: [ adapter fetchPackageNamed: 'BaselineOfFoo' ] raise: IceCheckoutConflictError.
+	self assert: (project contents endsWith: 'edited').
+	self assert: fixture repository branchName equals: branch
 ]

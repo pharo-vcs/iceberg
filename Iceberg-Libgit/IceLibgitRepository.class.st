@@ -503,6 +503,21 @@ IceLibgitRepository >> hasTagNamed: aString [
 ]
 
 { #category : 'API - accessing' }
+IceLibgitRepository >> hasUncommittedFileChanges [
+	"Whether a file git tracks differs from the head commit, staged or not. Files git does not track, new or ignored, do not count"
+
+	| untracked changed |
+	self isValid ifFalse: [ ^ false ].
+	untracked := LGitStatusTypeEnum git_status_wt_new value | LGitStatusTypeEnum git_status_ignored value.
+	changed := false.
+	self handleLibgitError: [
+		self repositoryHandle index allFilesStatusDo: [ :path :status :payload |
+			(status bitClear: untracked) = 0 ifFalse: [ changed := true ].
+			0 ] ].
+	^ changed
+]
+
+{ #category : 'API - accessing' }
 IceLibgitRepository >> head [
 	
 	^ self lookupHead
