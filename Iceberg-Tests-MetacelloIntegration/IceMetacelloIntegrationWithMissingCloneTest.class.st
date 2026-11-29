@@ -22,7 +22,10 @@ IceMetacelloIntegrationWithMissingCloneTest >> setUp [
 		load.
 		
 	(IceRepository registry select: [ :e | e name = 'test-project-source-properties-tonel' ])
-		do: [ :e | e location ensureDeleteAll ]
+		do: [ :e |
+			"Free the handle before deleting the clone, Windows cannot delete the files libgit2 keeps open."
+			e free.
+			e location ensureDeleteAll ]
 
 	
 ]
