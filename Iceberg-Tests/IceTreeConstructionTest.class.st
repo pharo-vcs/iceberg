@@ -19,9 +19,10 @@ IceTreeConstructionTest >> newWorkingCopy [
 ]
 
 { #category : 'helpers' }
-IceTreeConstructionTest >> snapshotForPackage: anIcePackage [ 
-	
-	^ anIcePackage name asPackage mcWorkingCopy snapshot
+IceTreeConstructionTest >> snapshotForPackage: anIcePackage [
+	"The package's snapshot, read from the image. It needs no Monticello working copy, which another test may have unregistered"
+
+	^ (MCPackage named: anIcePackage name) snapshot
 ]
 
 { #category : 'tests' }
