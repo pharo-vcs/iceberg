@@ -1,5 +1,5 @@
 "
-I test that IceRepositoryCreator clones a repository at the commitish it is given.
+I test that IceRepositoryCreator clones a repository at the commitish it is given, and that it adds a linked worktree of a repository.
 I clone a local source repository created in setUp, so I do not need the network.
 "
 Class {
@@ -14,6 +14,17 @@ Class {
 	#package : 'Iceberg-Tests',
 	#tag : 'Core-Remotes'
 }
+
+{ #category : 'helpers' }
+IceRepositoryCreatorTest >> addLinkedWorktreeOn: aBranchName [
+	"Make a linked worktree of the source repository at my repository location, whose .git is a file naming its Git directory"
+
+	IceGitCommand in: sourceRepository location execute: {
+		'worktree'.
+		'add'.
+		self repositoryLocation fullName.
+		aBranchName }
+]
 
 { #category : 'helpers' }
 IceRepositoryCreatorTest >> newSourceRepository [
@@ -65,6 +76,19 @@ IceRepositoryCreatorTest >> tearDown [
 ]
 
 { #category : 'tests' }
+IceRepositoryCreatorTest >> testAddsALinkedWorktree [
+
+	self addLinkedWorktreeOn: 'forBecomeWritable'.
+
+	repository := IceRepositoryCreator new
+		              location: self repositoryLocation;
+		              createRepository.
+
+	self assert: repository head name equals: 'forBecomeWritable'.
+	self assert: repository head commit comment equals: 'Commit on forBecomeWritable'
+]
+
+{ #category : 'tests' }
 IceRepositoryCreatorTest >> testClonedRepositoryIsClonedAtRightCommitish [
 
 	repository := IceRepositoryCreator new
@@ -77,4 +101,13 @@ IceRepositoryCreatorTest >> testClonedRepositoryIsClonedAtRightCommitish [
 	self assert: sourceRepository head name equals: 'master'.
 	self assert: repository head name equals: 'forBecomeWritable'.
 	self assert: repository head commit comment equals: 'Commit on forBecomeWritable'
+]
+
+{ #category : 'tests' }
+IceRepositoryCreatorTest >> testLinkedWorktreeIsAGitRoot [
+
+	self addLinkedWorktreeOn: 'forBecomeWritable'.
+
+	self assert: (self repositoryLocation / '.git') isFile.
+	self assert: (IceRepositoryCreator isGitRoot: self repositoryLocation)
 ]
