@@ -94,6 +94,15 @@ IceMetacelloRepositoryAdapter >> fetchPackageNamed: aString [
 			checkoutWithStrategy: IceCheckoutDoNotLoadPackages new ]
 ]
 
+{ #category : 'fetching' }
+IceMetacelloRepositoryAdapter >> fetchUnlessItHas: aRefName [
+	"Fetch from my repository's remotes unless it already has the commit aRefName names (see commitAt:)"
+
+	[ self commitAt: aRefName ]
+		on: NotFound
+		do: [ self repository remotes ifNotEmpty: [ self repository fetch ] ]
+]
+
 { #category : 'metacello' }
 IceMetacelloRepositoryAdapter >> fileFormat [
 	"The format my packages are written in at the ref my description names"

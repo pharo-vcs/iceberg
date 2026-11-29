@@ -32,6 +32,27 @@ IceMetacelloRepositoryTypeTest >> testALocalCloneIsNamedByItsWholeDescription [
 ]
 
 { #category : 'tests' }
+IceMetacelloRepositoryTypeTest >> testARegisteredCloneFetchesARefItLacks [
+	"A clone registered by an earlier load lacks a tag its remote got since: the load that names it fetches it"
+
+	| remoteFixture local remote |
+	remoteFixture := IceWithRemoteFixture inGit.
+	remoteFixture packageName1: 'BaselineOfFoo'.
+	remoteFixture setUp.
+	[
+		local := remoteFixture repository.
+		remote := remoteFixture remoteRepository.
+		remote workingCopy addPackageNamed: 'Bar'.
+		remote commitWithMessage: 'A commit after the clone'.
+		remote createTag: 'v2.0.0'.
+		local register.
+		(IceMetacelloRepositoryType for: 'github://owner/' , local name , ':v2.0.0') mcRepository.
+		self assert: (local tags anySatisfy: [ :each | each name = 'v2.0.0' ]) ] ensure: [
+		local forget.
+		remoteFixture tearDown ]
+]
+
+{ #category : 'tests' }
 IceMetacelloRepositoryTypeTest >> testParsingGithub [
 
 	self parse: 'github://pharo-project/pharo:master/src'
