@@ -614,9 +614,14 @@ IceRepository >> isBranch [
 ]
 
 { #category : 'testing' }
-IceRepository >> isCloneOfUrl: aString [ 
+IceRepository >> isCloneOfUrl: aString [
+	"Whether my origin is the remote aString locates, however the URL is written: an scp and an https URL of one repository locate the same remote"
 
-	^ self origin url = aString
+	| remote |
+	remote := [ IceGitRemote url: aString ]
+		          on: IceWrongUrl
+		          do: [ ^ self origin url = aString ].
+	^ self origin referencesSameRemoteLocationAs: remote
 ]
 
 { #category : 'API - packages' }
