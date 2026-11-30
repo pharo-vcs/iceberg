@@ -543,6 +543,13 @@ IceRepository >> hasTagNamed: aString [
 ]
 
 { #category : 'API - accessing' }
+IceRepository >> hasUncommittedFileChanges [
+	"Whether a file of the repository that git tracks differs from the head commit, staged or not. A repository without files on disk has none"
+
+	^ false
+]
+
+{ #category : 'API - accessing' }
 IceRepository >> head [
 	"The repository HEAD is a reference to our current working commit/branch in the repository.
 

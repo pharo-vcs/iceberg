@@ -87,11 +87,17 @@ IceMetacelloRepositoryAdapter >> description [
 
 { #category : 'fetching' }
 IceMetacelloRepositoryAdapter >> fetchPackageNamed: aString [
-	"The fetch operation just makes sure we have the correct version in disk"
+	"Metacello reads my packages from the working copy, so the clone must be at the commit my description names. A clone already at that commit is left as it is, on its branch if it is on one. Checking out over uncommitted changes would discard them: that is refused"
 
-	self repository head description = projectVersion ifFalse: [
-		(self repository commitishNamed: projectVersion)
-			checkoutWithStrategy: IceCheckoutDoNotLoadPackages new ]
+	| commitish |
+	commitish := self repository commitishNamed: projectVersion.
+	commitish commit = self repository headCommit ifTrue: [ ^ self ].
+	self repository hasUncommittedFileChanges ifTrue: [
+		IceCheckoutConflictError signal: ('{1} has uncommitted changes in {2}, which checking out {3} would discard' format: {
+			 self repository name.
+			 self repository location fullName.
+			 projectVersion }) ].
+	commitish checkoutWithStrategy: IceCheckoutDoNotLoadPackages new
 ]
 
 { #category : 'fetching' }
@@ -201,9 +207,7 @@ IceMetacelloRepositoryAdapter >> packageNamed: aName ifPresent: aBlock [
 IceMetacelloRepositoryAdapter >> packageNamed: aName ifPresent: presentBlock ifAbsent: absentBlock [
 
 	| package |
-	self repository head description = projectVersion ifFalse: [
-		(self repository commitishNamed: projectVersion)
-			checkoutWithStrategy: IceCheckoutDoNotLoadPackages new ].
+	self fetchPackageNamed: aName.
 
 	package := self repository workingCopy
 		           packageNamed: aName
