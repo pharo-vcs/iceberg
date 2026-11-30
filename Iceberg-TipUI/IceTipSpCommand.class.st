@@ -5,7 +5,7 @@ In particular, I'm used to wrap instances of IceTipCommand in a IceTipBrowser.
 "
 Class {
 	#name : 'IceTipSpCommand',
-	#superclass : 'CmUICommand',
+	#superclass : 'SpCommand',
 	#instVars : [
 		'presenterBuildingStrategy'
 	],
