@@ -165,7 +165,7 @@ IceLibgitRepository class >> shareRepositoriesBetweenImages: anObject [
 IceLibgitRepository class >> sharedRepositoriesLocation [
 
 	^ SharedRepositoriesLocation ifNil: [
-		  SharedRepositoriesLocation := FileLocator home asFileReference ]
+		  SharedRepositoriesLocation := (FileLocator home / 'iceberg') asFileReference ensureCreateDirectory ]
 ]
 
 { #category : 'settings' }
