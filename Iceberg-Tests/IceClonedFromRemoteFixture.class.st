@@ -69,7 +69,7 @@ IceClonedFromRemoteFixture >> setUp [
 		              remote: remote;
 		              cloneRepository;
 		              repository.
-	factory configureUserIdentityIn: repository location.
+	factory configureUserIdentityOf: repository.
 	repository workingCopy: (IceRingWorkingCopy fromWorkingCopy: repository workingCopy).
 	repository checkoutBranch: self remoteBranchName.
 

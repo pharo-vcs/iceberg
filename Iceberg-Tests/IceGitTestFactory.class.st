@@ -7,11 +7,14 @@ Class {
 }
 
 { #category : 'private' }
-IceGitTestFactory >> configureUserIdentityIn: aLocation [
-	"libgit2 needs a git identity to commit, and the machine running the tests may not have one. Set it in the test repository itself, so the tests do not depend on the host git configuration."
+IceGitTestFactory >> configureUserIdentityOf: aRepository [
+	"libgit2 needs a git identity to commit, and the machine running the tests may not have one. Set it in the configuration of the test repository itself, so the tests do not depend on the host git configuration.
+	Free the repository after: libgit2 caches the configuration of an open repository, and a test may change the global configuration before using it."
 
-	IceGitCommand in: aLocation execute: { 'config'. 'user.email'. '"iceberg@pharo.org"' }.
-	IceGitCommand in: aLocation execute: { 'config'. 'user.name'. '"Iceberg Tests"' }
+	(aRepository getConfigurationGlobal: false)
+		username: 'Iceberg Tests';
+		email: 'iceberg@pharo.org'.
+	aRepository free
 ]
 
 { #category : 'initialization' }
@@ -42,7 +45,7 @@ IceGitTestFactory >> ensureRemoteRepository [
 			                    IceRepositoryCreator new
 				                    location: self remoteFileUrl asFileReference;
 				                    createNewRepositoryNamed: self remoteFileUrl segments last ].
-	self configureUserIdentityIn: remoteRepository location.
+	self configureUserIdentityOf: remoteRepository.
 	remoteRepository workingCopy: (IceRingWorkingCopy fromWorkingCopy: remoteRepository workingCopy).
 	^ remoteRepository
 ]
@@ -69,7 +72,7 @@ IceGitTestFactory >> newBareRepositoryNamed: projectName withSubdirectory: aSubd
 		              subdirectory: aSubdirectory;
 		              beBare;
 		              createNewRepositoryNamed: projectName.
-	self configureUserIdentityIn: repository location.
+	self configureUserIdentityOf: repository.
 	repository workingCopy: (IceRingWorkingCopy fromWorkingCopy: repository workingCopy).
 	^ repository
 ]
@@ -89,7 +92,7 @@ IceGitTestFactory >> newRepositoryNamed: projectName withSubdirectory: aSubdirec
 		              location: self location / projectName;
 		              subdirectory: aSubdirectory;
 		              createNewRepositoryNamed: projectName.
-	self configureUserIdentityIn: repository location.
+	self configureUserIdentityOf: repository.
 	repository workingCopy: (IceRingWorkingCopy fromWorkingCopy: repository workingCopy).
 	^ repository
 ]
