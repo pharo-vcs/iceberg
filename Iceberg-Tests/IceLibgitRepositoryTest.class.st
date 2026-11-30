@@ -6,6 +6,24 @@ Class {
 }
 
 { #category : 'tests' }
+IceLibgitRepositoryTest >> testIsACloneOfItsOriginWhicheverWayItsUrlIsWritten [
+	"Metacello asks with the scp URL of a GitHub project; a clone made over https is a clone of it all the same"
+
+	| fixture repository |
+	fixture := IceSinglePackageFixture inGit.
+	fixture packageName1: 'Foo'.
+	fixture setUp.
+	[
+		repository := fixture repository.
+		repository addRemote: (IceGitRemote name: 'origin' url: 'https://github.com/owner/name.git').
+		self assert: (repository isCloneOfUrl: 'https://github.com/owner/name.git').
+		self assert: (repository isCloneOfUrl: 'git@github.com:owner/name.git').
+		self assert: (repository isCloneOfUrl: 'https://github.com/owner/name').
+		self deny: (repository isCloneOfUrl: 'git@github.com:owner/other.git').
+		self deny: (repository isCloneOfUrl: 'not a url') ] ensure: [ fixture tearDown ]
+]
+
+{ #category : 'tests' }
 IceLibgitRepositoryTest >> testLocalRepositoriesLocation [
 
 	self assert: IceLibgitRepository localRepositoriesLocation exists
