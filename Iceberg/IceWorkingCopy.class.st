@@ -338,7 +338,7 @@ IceWorkingCopy >> forceCalculateOneDirtyPackage: aPackage [
 	diff := IceDiff new
 		        sourceVersion: self;
 		        targetVersion: self referenceCommit;
-		        buildFull.
+		        buildForPackages: { aPackage }.
 
 	aPackage beDirty: (diff includesPackageNamed: aPackage name)
 ]
