@@ -50,6 +50,24 @@ IceMetacelloRepositoryAdapterTest >> testAnswersTheFileFormatAtARef [
 ]
 
 { #category : 'tests' }
+IceMetacelloRepositoryAdapterTest >> testFlushingForAScriptGetFetches [
+	"Metacello's get asks for a fresh copy of a project's baseline: the clone fetches what its remote got since"
+
+	| remoteFixture local remote |
+	remoteFixture := IceWithRemoteFixture inGit.
+	remoteFixture packageName1: 'BaselineOfFoo'.
+	remoteFixture setUp.
+	[
+		local := remoteFixture repository.
+		remote := remoteFixture remoteRepository.
+		remote workingCopy addPackageNamed: 'Bar'.
+		remote commitWithMessage: 'A commit after the clone'.
+		remote createTag: 'v2.0.0'.
+		(IceMetacelloRepositoryAdapter for: local withVersion: 'v2.0.0') flushForScriptGet.
+		self assert: (local tags anySatisfy: [ :each | each name = 'v2.0.0' ]) ] ensure: [ remoteFixture tearDown ]
+]
+
+{ #category : 'tests' }
 IceMetacelloRepositoryAdapterTest >> testLivesWhereTheDescriptionThatMadeItSays [
 
 	adapter type: (IceMetacelloRepositoryType for: 'github://owner/name:v1.0.0/src').
