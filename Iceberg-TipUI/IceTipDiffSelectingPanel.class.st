@@ -99,6 +99,14 @@ IceTipDiffSelectingPanel >> refreshCheckbox [
 	iceNodesTree refresh
 ]
 
+{ #category : 'actions' }
+IceTipDiffSelectingPanel >> selectAllItems [
+	"Check every change, at every level of the tree"
+
+	self model treeRoots do: [ :root | root withAllChildrenDo: [ :each | checkedIceNodes add: each ] ].
+	self refreshCheckbox
+]
+
 { #category : 'accessing' }
 IceTipDiffSelectingPanel >> selectedItems [
 
@@ -113,4 +121,12 @@ IceTipDiffSelectingPanel >> toggleActivationItem: iceNode [
 		ifFalse: [ self activateItem: iceNode ]
 
 	
+]
+
+{ #category : 'actions' }
+IceTipDiffSelectingPanel >> unselectAllItems [
+	"Uncheck every change, at every level of the tree"
+
+	checkedIceNodes removeAll.
+	self refreshCheckbox
 ]
