@@ -47,8 +47,14 @@ IceMetacelloRepositoryAdapter >> canUpgradeTo: anMCGitBasedRepository [
 	and: [ self repoPath = anMCGitBasedRepository repoPath and: [ self projectVersion = anMCGitBasedRepository projectVersion ]]
 ]
 
-{ #category : 'private' }
-IceMetacelloRepositoryAdapter >> checkOutProjectVersion [
+{ #category : 'accessing' }
+IceMetacelloRepositoryAdapter >> description [
+		
+	^ self repository origin url, '[', projectVersion, ']'
+]
+
+{ #category : 'fetching' }
+IceMetacelloRepositoryAdapter >> fetchPackageNamed: aString [
 	"Metacello reads my packages from the working copy, so the clone must be at the commit my description names. A clone already at that commit is left as it is, on its branch if it is on one. Checking out over uncommitted changes would discard them: that is refused"
 
 	| commitish |
@@ -60,19 +66,6 @@ IceMetacelloRepositoryAdapter >> checkOutProjectVersion [
 			 self repository location fullName.
 			 projectVersion }) ].
 	commitish checkoutWithStrategy: IceCheckoutDoNotLoadPackages new
-]
-
-{ #category : 'accessing' }
-IceMetacelloRepositoryAdapter >> description [
-		
-	^ self repository origin url, '[', projectVersion, ']'
-]
-
-{ #category : 'fetching' }
-IceMetacelloRepositoryAdapter >> fetchPackageNamed: aString [
-	"The fetch operation just makes sure we have the correct version in disk"
-
-	self checkOutProjectVersion
 ]
 
 { #category : 'initialization' }
@@ -157,7 +150,7 @@ IceMetacelloRepositoryAdapter >> packageNamed: aName ifPresent: aBlock [
 IceMetacelloRepositoryAdapter >> packageNamed: aName ifPresent: presentBlock ifAbsent: absentBlock [
 
 	| package |
-	self checkOutProjectVersion.
+	self fetchPackageNamed: aName.
 
 	package := self repository workingCopy
 		           packageNamed: aName
