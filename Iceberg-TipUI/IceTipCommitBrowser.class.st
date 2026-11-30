@@ -19,7 +19,11 @@ Class {
 { #category : 'commands' }
 IceTipCommitBrowser class >> buildGeneralCommandGroupWith: presenter for: aCommandGroup [
 
-	aCommandGroup register: (IceTipRefreshCommitCommand forSpecContext: presenter)
+	{
+		IceTipRefreshCommitCommand.
+		IceTipSelectAllChangesCommand.
+		IceTipUnselectAllChangesCommand }
+		do: [ :each | aCommandGroup register: (each forSpecContext: presenter) ]
 ]
 
 { #category : 'commands' }
@@ -235,6 +239,12 @@ IceTipCommitBrowser >> saveAction: anAction [
 	saveAction := anAction
 ]
 
+{ #category : 'actions' }
+IceTipCommitBrowser >> selectAllChanges [
+
+	diffPanel selectAllItems
+]
+
 { #category : 'initialization' }
 IceTipCommitBrowser >> subscribeToAnnouncements [
 
@@ -242,6 +252,12 @@ IceTipCommitBrowser >> subscribeToAnnouncements [
 		when: IceTipDiffRefreshed
 		send: #refreshWhenRepository:
 		to: self
+]
+
+{ #category : 'actions' }
+IceTipCommitBrowser >> unselectAllChanges [
+
+	diffPanel unselectAllItems
 ]
 
 { #category : 'private' }

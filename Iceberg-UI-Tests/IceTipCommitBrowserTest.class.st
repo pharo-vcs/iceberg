@@ -187,3 +187,27 @@ IceTipCommitBrowserTest >> testIsNotCommittingUncheckedItems [
 		assert: (diffTree / self packageName1 / 'TestClass2') children size
 		equals: 0
 ]
+
+{ #category : 'tests' }
+IceTipCommitBrowserTest >> testSelectAllSelectsEveryChange [
+
+	| changes |
+	changes := Set new.
+	presenter diffPanel model treeRoots do: [ :root |
+		root withAllChildrenDo: [ :each | changes add: each ] ].
+	(IceTipUnselectAllChangesCommand forSpecContext: presenter) execute.
+
+	(IceTipSelectAllChangesCommand forSpecContext: presenter) execute.
+
+	self assert: presenter diffPanel selectedItems asSet equals: changes
+]
+
+{ #category : 'tests' }
+IceTipCommitBrowserTest >> testUnselectAllLeavesNoChangeSelected [
+
+	self deny: presenter diffPanel selectedItems isEmpty.
+
+	(IceTipUnselectAllChangesCommand forSpecContext: presenter) execute.
+
+	self assert: presenter diffPanel selectedItems isEmpty
+]
