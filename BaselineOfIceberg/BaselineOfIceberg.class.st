@@ -24,7 +24,6 @@ BaselineOfIceberg >> baseline: spec [
 			package: 'Iceberg-Plugin' with: [ spec requires: #('Iceberg' 'Iceberg-TipUI') ];
 			package: 'Iceberg-Plugin-Metacello' with: [ spec requires: #('Iceberg-Plugin') ];
 			package: 'Iceberg-Plugin-GitHub' with: [ spec requires: #('Iceberg-Plugin') ];
-			package: 'Iceberg-Plugin-Pharo' with: [ spec requires: #('Iceberg-Plugin') ];
 			package: 'Iceberg-Plugin-Migration' with: [ spec requires: #('Iceberg-Plugin') ];
 			package: 'Iceberg-Metacello-Integration' with: [ spec requires: #('Iceberg')];
 			package: 'Iceberg-TipUI' with: [ spec requires: #('Iceberg') ];
@@ -50,7 +49,6 @@ BaselineOfIceberg >> baseline: spec [
 				'Iceberg-Plugin'
 				'Iceberg-Plugin-Metacello'
 				'Iceberg-Plugin-GitHub'
-				'Iceberg-Plugin-Pharo'
 				'Iceberg-Plugin-Migration'
 				shortTests);
 			group: 'minimal' with: #(
