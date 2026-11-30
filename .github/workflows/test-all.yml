@@ -10,7 +10,7 @@ jobs:
     strategy:
       matrix:
         os: [ macos-latest ]
-        smalltalk: [ Pharo64-alpha ]
+        smalltalk: [ Pharo64-14 ]
     runs-on: ${{ matrix.os }}
     name: ${{ matrix.smalltalk }} on ${{ matrix.os }}
     steps:
