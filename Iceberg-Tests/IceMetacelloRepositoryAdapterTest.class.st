@@ -98,7 +98,7 @@ IceMetacelloRepositoryAdapterTest >> testLivesWhereTheDescriptionThatMadeItSays 
 { #category : 'tests' }
 IceMetacelloRepositoryAdapterTest >> testReadsABaselineAtABranch [
 
-	self assert: (adapter baselineOf: 'Foo' atVersion: fixture repository branchName) notNil
+	self assert: (adapter baselineOf: 'Foo' atVersion: fixture repository branchName) isNotNil
 ]
 
 { #category : 'tests' }
@@ -115,7 +115,7 @@ IceMetacelloRepositoryAdapterTest >> testReadsABaselineAtABranchOnlyTheRemoteHas
 		remote createBranch: 'dev' inCommit: remote headCommit.
 		local fetch.
 		self deny: (local localBranches anySatisfy: [ :each | each name = 'dev' ]).
-		self assert: ((IceMetacelloRepositoryAdapter for: local withVersion: 'dev') baselineOf: 'Foo' atVersion: 'dev') notNil ]
+		self assert: ((IceMetacelloRepositoryAdapter for: local withVersion: 'dev') baselineOf: 'Foo' atVersion: 'dev') isNotNil ]
 		ensure: [ remoteFixture tearDown ]
 ]
 
@@ -124,20 +124,20 @@ IceMetacelloRepositoryAdapterTest >> testReadsABaselineAtACommit [
 
 	| id |
 	id := fixture repository headCommit id.
-	self assert: (adapter baselineOf: 'Foo' atVersion: id) notNil.
-	self assert: (adapter baselineOf: 'Foo' atVersion: (id first: 7)) notNil
+	self assert: (adapter baselineOf: 'Foo' atVersion: id) isNotNil.
+	self assert: (adapter baselineOf: 'Foo' atVersion: (id first: 7)) isNotNil
 ]
 
 { #category : 'tests' }
 IceMetacelloRepositoryAdapterTest >> testReadsABaselineAtATag [
 
-	self assert: (adapter baselineOf: 'Foo' atVersion: 'v1.0.0') notNil
+	self assert: (adapter baselineOf: 'Foo' atVersion: 'v1.0.0') isNotNil
 ]
 
 { #category : 'tests' }
 IceMetacelloRepositoryAdapterTest >> testReadsTheBaselineAtTheRefItsDescriptionNames [
 
-	self assert: (adapter baselineOf: 'Foo') notNil
+	self assert: (adapter baselineOf: 'Foo') isNotNil
 ]
 
 { #category : 'tests' }

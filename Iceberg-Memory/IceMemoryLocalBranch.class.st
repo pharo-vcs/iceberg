@@ -24,7 +24,7 @@ IceMemoryLocalBranch >> commit: aCommit [
 { #category : 'API-remotes' }
 IceMemoryLocalBranch >> hasUpstream [
 	
-	^ upstream notNil
+	^ upstream isNotNil
 ]
 
 { #category : 'merging' }

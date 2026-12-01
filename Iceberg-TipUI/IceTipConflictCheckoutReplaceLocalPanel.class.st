@@ -83,7 +83,7 @@ IceTipConflictCheckoutReplaceLocalPanel >> existingBranch: aBranch [
 { #category : 'testing' }
 IceTipConflictCheckoutReplaceLocalPanel >> hasUncommittedChangesIn: aBranch [
 
-	^ aBranch repository workingCopy notNil and: [ aBranch repository workingCopy isModified ]
+	^ aBranch repository workingCopy isNotNil and: [ aBranch repository workingCopy isModified ]
 ]
 
 { #category : 'accessing' }

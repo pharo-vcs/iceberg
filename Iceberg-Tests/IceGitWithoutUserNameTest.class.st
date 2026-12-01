@@ -89,7 +89,7 @@ IceGitWithoutUserNameTest >> testFixEmptyUserMailAndResumeDoesCommit [
 	self repository workingCopy addPackageNamed: 'AnotherPackage'.
 	before := self repository headCommit.
 	[ after := self repository commitWithMessage: 'Another commit message'.
-	self assert: after notNil.
+	self assert: after isNotNil.
 	self deny: before equals: after.
 	^ self ]
 		on: IceGitUsernameOrEmailNotFound
@@ -106,7 +106,7 @@ IceGitWithoutUserNameTest >> testFixEmptyUserNameAndResumeDoesCommit [
 	self repository workingCopy addPackageNamed: 'AnotherPackage'.
 	before := self repository headCommit.
 	[ after := self repository commitWithMessage: 'Another commit message'.
-	self assert: after notNil.
+	self assert: after isNotNil.
 	self deny: before equals: after.
 	^ self ]
 		on: IceGitUsernameOrEmailNotFound
@@ -123,7 +123,7 @@ IceGitWithoutUserNameTest >> testFixUnsetUserMailAndResumeDoesCommit [
 	self repository workingCopy addPackageNamed: 'AnotherPackage'.
 	before := self repository headCommit.
 	[ after := self repository commitWithMessage: 'Another commit message'.
-	self assert: after notNil.
+	self assert: after isNotNil.
 	self deny: before equals: after.
 	^ self ]
 		on: IceGitUsernameOrEmailNotFound
@@ -140,7 +140,7 @@ IceGitWithoutUserNameTest >> testFixUnsetUserNameAndResumeDoesCommit [
 	self repository workingCopy addPackageNamed: 'AnotherPackage'.
 	before := self repository headCommit.
 	[ after := self repository commitWithMessage: 'Another commit message'.
-	self assert: after notNil.
+	self assert: after isNotNil.
 	self deny: before equals: after.
 	^ self ]
 		on: IceGitUsernameOrEmailNotFound

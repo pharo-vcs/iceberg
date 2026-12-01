@@ -15,7 +15,7 @@ IceDiffTest >> testSimmetricDifferenceOfEmptyTreesGivesEmptyDiff [
 	
 	diff := IceDiff new diff: left with: right.
 	
-	self deny: diff notEmpty
+	self deny: diff isNotEmpty
 ]
 
 { #category : 'tests' }

@@ -146,7 +146,7 @@ IceRingWorkingCopy >> initialize [
 { #category : 'packages' }
 IceRingWorkingCopy >> isLoadedPackageNamed: aString [ 
 	
-	^ (ringEnvironment ask packageNamed: aString) notNil
+	^ (ringEnvironment ask packageNamed: aString) isNotNil
 ]
 
 { #category : 'private-changes' }

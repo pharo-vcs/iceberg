@@ -223,7 +223,7 @@ IceSnapshotBrowser >> extensionsCategory [
 
 { #category : 'accessing' }
 IceSnapshotBrowser >> hasExtensions [
-	^ self extensionClassNames notEmpty
+	^ self extensionClassNames isNotEmpty
 ]
 
 { #category : 'initialization' }

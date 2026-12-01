@@ -11,5 +11,5 @@ Class {
 { #category : 'testing' }
 IceSBBrowserAbstractClassCommand >> canBeExecuted [ 
 
-	^ self selectedClass notNil
+	^ self selectedClass isNotNil
 ]
