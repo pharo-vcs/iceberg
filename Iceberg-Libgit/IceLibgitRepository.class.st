@@ -384,14 +384,16 @@ IceLibgitRepository >> createBranch: branchName [
 
 { #category : 'API - branches' }
 IceLibgitRepository >> createBranch: aString inCommit: anIceGitCommit [
+	"Create the branch on the commit, resolving the commit first (see IceRepository>>resolveCommit:)."
 
-	self handleLibgitError: [
-		(self repositoryHandle isUnborn and: [ anIceGitCommit isNoCommit ])
-			ifTrue: [ ^ self createBranch: aString ].
-		self repositoryHandle createBranch: aString targetId: (LGitId fromHexString: anIceGitCommit gitRef) force: false.
-		^ (self branchNamed: aString)
-			switch;
-			yourself ]
+	| commit |
+	self handleLibgitError: [ (self repositoryHandle isUnborn and: [ anIceGitCommit isNoCommit ]) ifTrue: [ ^ self createBranch: aString ] ].
+	commit := self resolveCommit: anIceGitCommit.
+	self handleLibgitError: [ self repositoryHandle createBranch: aString targetId: (LGitId fromHexString: commit gitRef) force: false ].
+
+	^ (self branchNamed: aString)
+		  switch;
+		  yourself
 ]
 
 { #category : 'API - working copy' }

@@ -925,6 +925,22 @@ IceRepository >> removeTag: anIceTag [
 	self subclassResponsibility
 ]
 
+{ #category : 'API - history' }
+IceRepository >> resolveCommit: anIceCommit [
+	"Answer the commit with the id of anIceCommit. When the repository does not know it, fetch the remotes once and look again. Signal IceUnknownCommitError when the commit is still missing."
+
+	| commit |
+	commit := self lookupCommit: anIceCommit id ifAbsent: [ nil ].
+	commit ifNotNil: [ ^ commit ].
+	self fetch.
+	commit := self lookupCommit: anIceCommit id ifAbsent: [ nil ].
+	commit ifNotNil: [ ^ commit ].
+
+	^ IceUnknownCommitError new
+		  commitId: anIceCommit id;
+		  signal
+]
+
 { #category : 'API - accessing' }
 IceRepository >> setHead: anIceGitBranch [ 
 	
