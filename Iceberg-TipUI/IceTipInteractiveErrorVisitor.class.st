@@ -234,6 +234,14 @@ We recommend that you commit first and then pull incoming changes again.';
 ]
 
 { #category : 'visiting' }
+IceTipInteractiveErrorVisitor >> visitUnknownCommitError: anError [
+
+	(IceTipUnknownCommitErrorPresenter newApplication: context application model: anError) asModalWindow
+		centeredRelativeTo: context window;
+		open
+]
+
+{ #category : 'visiting' }
 IceTipInteractiveErrorVisitor >> visitWorkingCopyDesynchronizedError: anError [
 
     | solveStrategy command |
