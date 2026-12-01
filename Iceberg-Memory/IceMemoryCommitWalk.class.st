@@ -38,7 +38,7 @@ IceMemoryCommitWalk >> fromTag: anIceTag [
 	self shouldBeImplemented.
 ]
 
-{ #category : 'initialization' }
+{ #category : 'walk definition' }
 IceMemoryCommitWalk >> initialize [
 
 	super initialize.
