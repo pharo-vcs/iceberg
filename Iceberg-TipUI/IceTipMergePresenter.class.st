@@ -172,8 +172,8 @@ IceTipMergePresenter >> conflictCountString [
 	| count |
 	count := self merger unresolvedConflictCount.
 	^ count = 1
-		  ifTrue: [ '1 conflict' translated ]
-		  ifFalse: [ '{1} conflicts' translated format: { count } ]
+		  ifTrue: [ '1 conflict' ]
+		  ifFalse: [ '{1} conflicts' format: { count } ]
 ]
 
 { #category : 'initialization' }
