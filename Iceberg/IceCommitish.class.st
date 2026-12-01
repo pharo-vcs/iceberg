@@ -166,12 +166,6 @@ IceCommitish >> isDetached [
 ]
 
 { #category : 'testing' }
-IceCommitish >> isTag [
-	
-	^ false
-]
-
-{ #category : 'testing' }
 IceCommitish >> isUnbornBranch [
 	
 	^ false
