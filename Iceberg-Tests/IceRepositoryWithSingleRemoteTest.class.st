@@ -16,7 +16,7 @@ IceRepositoryWithSingleRemoteTest class >> isAbstract [
 IceRepositoryWithSingleRemoteTest >> testAfterFetchingARepositoryTracksRemoteBranch [
 
 	self repository fetch.
-	self assert: self repository remoteTrackedBranches notEmpty
+	self assert: self repository remoteTrackedBranches isNotEmpty
 ]
 
 { #category : 'tests-fetch' }

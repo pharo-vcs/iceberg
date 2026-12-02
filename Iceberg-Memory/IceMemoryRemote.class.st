@@ -75,7 +75,7 @@ IceMemoryRemote >> fetchCommitsThat: aBlock [
 		select: aBlock
 		thenDo: [ :aVersionInfo | | remoteBranchVersion |
 			remoteBranchVersion := remoteBranchRepository versionWithInfo: aVersionInfo.
-			self assert: remoteBranchVersion notNil.
+			self assert: remoteBranchVersion isNotNil.
 			branchRepository
 				versionWithInfo: aVersionInfo
 				ifAbsent: [ branchRepository storeVersion: remoteBranchVersion ].

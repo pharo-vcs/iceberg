@@ -14,7 +14,7 @@ IceSBLoadCategoryCommand class >> defaultName [
 { #category : 'testing' }
 IceSBLoadCategoryCommand >> canBeExecuted [ 
 
-	^ self categorySelection notNil
+	^ self categorySelection isNotNil
 ]
 
 { #category : 'executing' }

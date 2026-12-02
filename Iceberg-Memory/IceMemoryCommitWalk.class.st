@@ -50,7 +50,7 @@ IceMemoryCommitWalk >> initialize [
 IceMemoryCommitWalk >> rawResultsDo: aBlockClosure [
 
 	| current |
-	[ queue notEmpty ] whileTrue: [
+	[ queue isNotEmpty ] whileTrue: [
 			current := queue removeFirst.
 			(hiddenCommits includes: current) ifFalse: [
 					queue addAllLast: current ancestors.
@@ -63,7 +63,7 @@ IceMemoryCommitWalk >> uptoCommit: aCommit [
 
 	| pending |
 	pending := OrderedCollection with: aCommit.
-	[ pending notEmpty ] whileTrue: [
+	[ pending isNotEmpty ] whileTrue: [
 			| current |
 			current := pending removeFirst.
 			(hiddenCommits includes: current) ifFalse: [

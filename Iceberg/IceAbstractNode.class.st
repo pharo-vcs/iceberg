@@ -121,6 +121,12 @@ IceAbstractNode >> isEmptyNode [
 ]
 
 { #category : 'accessing' }
+IceAbstractNode >> isNotEmpty [
+
+	^ self isEmpty not
+]
+
+{ #category : 'accessing' }
 IceAbstractNode >> mergeWith: anotherNode onLeft: leftBlock onRight: rightBlock onMerge: mergeBlock [
 
 	^ self subclassResponsibility
@@ -128,8 +134,8 @@ IceAbstractNode >> mergeWith: anotherNode onLeft: leftBlock onRight: rightBlock 
 
 { #category : 'accessing' }
 IceAbstractNode >> notEmpty [
-
-	^ self isEmpty not
+	self deprecated: 'Use isNotEmpty' in: #Pharo15 transformWith: '`@rec notEmpty' ->  '`@rec isNotEmpty'.
+	^ self isNotEmpty
 ]
 
 { #category : 'accessing' }

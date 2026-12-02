@@ -14,7 +14,7 @@ IceSBLoadProtocolCommand class >> defaultName [
 { #category : 'testing' }
 IceSBLoadProtocolCommand >> canBeExecuted [ 
 
-	^ self selectedProtocol notNil
+	^ self selectedProtocol isNotNil
 ]
 
 { #category : 'executing' }

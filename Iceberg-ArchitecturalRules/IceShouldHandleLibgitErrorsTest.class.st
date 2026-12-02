@@ -44,7 +44,7 @@ IceShouldHandleLibgitErrorsTest >> testDirectHandleAccessWithoutErrorChecking [
 	| critiques |
 	critiques := self check: IceShouldHandleLibgitErrors on: (IceLibgitRuleBreakerRepository >> #testMethodAccessHandleDirectly).
 	
-	self assert: critiques notEmpty.
+	self assert: critiques isNotEmpty.
 ]
 
 { #category : 'tests' }
@@ -62,7 +62,7 @@ IceShouldHandleLibgitErrorsTest >> testHandleAccessThroughAllowedAccessorWithout
 	| critiques |
 	critiques := self check: IceShouldHandleLibgitErrors on: (IceLibgitRuleBreakerRepository >> #testMethodAccessHandleThroughAccessor).
 
-	self assert: critiques notEmpty.
+	self assert: critiques isNotEmpty.
 ]
 
 { #category : 'tests' }
@@ -91,5 +91,5 @@ IceShouldHandleLibgitErrorsTest >> testNonDefinedRepositoryAccessorBreaksRule [
 	| critiques |
 	critiques := self check: IceShouldHandleLibgitErrors on: (IceLibgitRuleBreakerRepository >> #testNonDefinedRepositoryAccessor).
 	
-	self assert: critiques notEmpty.
+	self assert: critiques isNotEmpty.
 ]
