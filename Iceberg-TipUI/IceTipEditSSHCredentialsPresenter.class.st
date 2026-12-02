@@ -56,5 +56,6 @@ IceTipEditSSHCredentialsPresenter >> refreshPresenterFromCredentials [
 { #category : 'initialization' }
 IceTipEditSSHCredentialsPresenter >> windowTitle [
 
+	credentials ifNil: [ ^ 'Edit SSH keys' ].
 	^ 'Edit SSH keys for ' , self credentials hostDescription
 ]

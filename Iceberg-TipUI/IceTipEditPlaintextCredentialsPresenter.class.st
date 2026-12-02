@@ -50,5 +50,6 @@ IceTipEditPlaintextCredentialsPresenter >> refreshPresenterFromCredentials [
 { #category : 'initialization' }
 IceTipEditPlaintextCredentialsPresenter >> windowTitle [
 
+	credentials ifNil: [ ^ 'Edit credential' ].
 	^ 'Edit credential for ' , credentials host
 ]
