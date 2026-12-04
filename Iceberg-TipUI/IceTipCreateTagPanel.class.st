@@ -129,8 +129,7 @@ IceTipCreateTagPanel >> initializeExistingTagsList [
 	existingTagsList
 		items: commitishToTag tagModels;
 		display: #name;
-		sortingBlock: #name descending
-
+		sortingBlock: [ :a :b | self isTagName: a name newerThan: b name ]
 ]
 
 { #category : 'initialization' }
@@ -180,6 +179,25 @@ IceTipCreateTagPanel >> isNewBranch [
 	^ true
 ]
 
+{ #category : 'private' }
+IceTipCreateTagPanel >> isTagName: aTagName newerThan: anotherTagName [
+	"Compare version tags numerically, so that v12 is newer than v9. Tags with the 'v' prefix come before unprefixed versions, and tags that are not versions come last, in descending alphabetical order."
+
+	| parts otherParts prefixed otherPrefixed |
+	parts := self versionPartsOf: aTagName.
+	otherParts := self versionPartsOf: anotherTagName.
+	(parts isEmpty or: [ otherParts isEmpty ]) ifTrue: [
+		parts isEmpty = otherParts isEmpty ifFalse: [ ^ otherParts isEmpty ].
+		^ aTagName >= anotherTagName ].
+	prefixed := aTagName beginsWith: 'v'.
+	otherPrefixed := anotherTagName beginsWith: 'v'.
+	prefixed = otherPrefixed ifFalse: [ ^ prefixed ].
+	1 to: (parts size min: otherParts size) do: [ :i |
+	(parts at: i) = (otherParts at: i) ifFalse: [ ^ (parts at: i) > (otherParts at: i) ] ].
+	parts size = otherParts size ifFalse: [ ^ parts size > otherParts size ].
+	^ aTagName >= anotherTagName
+]
+
 { #category : 'accessing' }
 IceTipCreateTagPanel >> latestTagParts [
 
@@ -190,20 +208,16 @@ IceTipCreateTagPanel >> latestTagParts [
 IceTipCreateTagPanel >> latestTagPartsIn: tagNames [
 
 	| prefix parts |
-	"Find the highest numeric version with optional 'v' prefix. Set any missing parts to 0. For proper comparison (build data, prerelease, etc.), a Semver library is needed."
-	parts := #('v' 0 0 0).
+	"Find the highest numeric version with optional 'v' prefix, comparing versions numerically. Set any missing parts to 0. For proper comparison (build data, prerelease, etc.), a Semver library is needed."
+	parts := #( 'v' 0 0 0 ).
 	prefix := 'v'.
-	(tagNames select: [ :each | 'v?[0-9]' asRegex matchesPrefix: each ])
-		ifNotEmpty: [ :tags | 
-			| latestTag |
-			latestTag := tags sorted last.
-			parts := ((latestTag beginsWith: prefix)
-				ifTrue: [ #('v') ]
-				ifFalse: [ #('') ])
-				,
-					((((latestTag withoutPrefix: prefix) copyUpTo: $-) splitOn: '.')
-						collect: [ :each | NumberParser parse: each onError: [ 0 ] ]).
-			parts := parts , (#(0 0 0) first: 4 - parts size) ].
+	(tagNames select: [ :each | 'v?[0-9]' asRegex matchesPrefix: each ]) ifNotEmpty: [ :tags |
+		| latestTag |
+		latestTag := (tags asArray sorted: [ :a :b | self isTagName: a newerThan: b ]) first.
+		parts := ((latestTag beginsWith: prefix)
+			          ifTrue: [ #( 'v' ) ]
+			          ifFalse: [ #( '' ) ]) , (self versionPartsOf: latestTag).
+		parts := parts , (#( 0 0 0 ) first: 4 - parts size) ].
 	^ parts
 ]
 
@@ -264,6 +278,14 @@ IceTipCreateTagPanel >> validate [
 	self 
 		assert: (self tagName noneSatisfy: #isSeparator)
 		description: 'You can''t have spaces in your tag name.'
+]
+
+{ #category : 'private' }
+IceTipCreateTagPanel >> versionPartsOf: aTagName [
+	"Answer the numeric parts of a version tag such as v1.12.3 or 2.0.1-rc1 (#(1 12 3), #(2 0 1)), or an empty array when the tag is not a version."
+
+	('v?[0-9]' asRegex matchesPrefix: aTagName) ifFalse: [ ^ #(  ) ].
+	^ (((aTagName withoutPrefix: 'v') copyUpTo: $-) splitOn: '.') collect: [ :each | NumberParser parse: each onError: [ 0 ] ]
 ]
 
 { #category : 'initialization' }
