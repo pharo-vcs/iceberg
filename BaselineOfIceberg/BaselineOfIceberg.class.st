@@ -72,13 +72,6 @@ BaselineOfIceberg >> baseline: spec [
 			group: 'development' with: #(default allTests) ].
 ]
 
-{ #category : 'accessing' }
-BaselineOfIceberg >> customProjectAttributes [
-	OSPlatform current isMacOS ifTrue: [ ^ #(#MacOS) ].
-	OSPlatform current isUnix ifTrue: [ ^ #(#Unix) ].
-	OSPlatform current isWindows ifTrue: [ ^ #(#Windows) ]
-]
-
 { #category : 'external projects' }
 BaselineOfIceberg >> libgit: spec [
 	spec 
@@ -113,15 +106,6 @@ BaselineOfIceberg >> postLoadWithDirective: aDirective projectSpec: aSpec [
 	(Smalltalk at: #Iceberg)
 		bootstrapWithCommitId: repository commitId
 		packageList: aSpec packageNames
-]
-
-{ #category : 'accessing' }
-BaselineOfIceberg >> projectClass [
-	^ super projectClass 
-	"this is breaking the bootstrap. Reverting it for now."
-	"[ self class environment at: #MetacelloCypressBaselineProject ]
-		on: NotFound
-		do: [ super projectClass ]"
 ]
 
 { #category : 'script' }
