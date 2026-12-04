@@ -22,9 +22,9 @@ IceTipCreateTagCommand class >> defaultName [
 ]
 
 { #category : 'testing' }
-IceTipCreateTagCommand >> canBeExecuted [ 
+IceTipCreateTagCommand >> canBeExecuted [
 
-	^ self repositoryModel isNotNil
+	^ self repositoryModel isNotNil and: [ self isRepositoryMissing not ]
 ]
 
 { #category : 'executing' }
