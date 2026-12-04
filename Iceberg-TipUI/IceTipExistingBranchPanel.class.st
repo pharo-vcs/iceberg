@@ -91,8 +91,9 @@ IceTipExistingBranchPanel >> initializeBranchesList [
 		expandAll;
 		enableSearch;
 		children: [ :node | node branches ];
-		roots: (self createBranchHierarchy: self model branchModels);
-		selectItem: branchesList roots first
+		roots: (self createBranchHierarchy: self model branchModels).
+
+	branchesList roots ifNotEmpty: [ :roots | branchesList selectItem: roots first ]
 ]
 
 { #category : 'initialization' }
