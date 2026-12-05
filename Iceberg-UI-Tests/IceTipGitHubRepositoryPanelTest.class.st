@@ -31,7 +31,7 @@ IceTipGitHubRepositoryPanelTest >> testValidateOwnerWithSpaceRaisesError [
 	self
 		should: [ panel validate ]
 		raise: AssertionFailure
-		withExceptionDo: [ :error | self assert: (error messageText includesSubstring: 'owner') ]
+		withExceptionDo: [ :error | self assert: error messageText equals: 'A GitHub owner cannot contain spaces.' ]
 ]
 
 { #category : 'tests - errors' }
@@ -43,5 +43,5 @@ IceTipGitHubRepositoryPanelTest >> testValidateProjectWithSpaceRaisesError [
 	self
 		should: [ panel validate ]
 		raise: AssertionFailure
-		withExceptionDo: [ :error | self assert: (error messageText includesSubstring: 'project') ]
+		withExceptionDo: [ :error | self assert: error messageText equals: 'A GitHub project name cannot contain spaces.' ]
 ]
