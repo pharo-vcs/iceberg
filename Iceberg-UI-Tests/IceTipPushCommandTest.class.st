@@ -36,6 +36,19 @@ IceTipPushCommandTest >> tearDown [
 ]
 
 { #category : 'tests' }
+IceTipPushCommandTest >> testCanBeExecutedAfterCommit [
+
+	| fixture command |
+	fixture := IceWithRemoteAndLocalCommitFixture inGit.
+	fixture setUp.
+	[
+		command := IceTipPushCommand new.
+		command context: (IceTipRepositoryModel on: fixture repository).
+
+		self assert: command canBeExecuted ] ensure: [ fixture tearDown ]
+]
+
+{ #category : 'tests' }
 IceTipPushCommandTest >> testCannotBeExecutedOnUnbornBranch [
 
 	| command |
