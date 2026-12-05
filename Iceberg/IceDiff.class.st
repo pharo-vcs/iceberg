@@ -122,10 +122,12 @@ IceDiff >> codeSubdirectoryNode [
 
 { #category : 'copying' }
 IceDiff >> copyWithOnly: aCollection [ 
+	"Answer a copy of me with only the selected operations that change something.
+	A selected node without change of its own (a package or a class around changed methods) stays only to group a selected change below it, so a selection without change gives an empty diff."
 	
 	| treeCopy selectedOperations |
 	selectedOperations := aCollection collect: #value.
-	treeCopy := tree select: [ :node | selectedOperations includes: node ].
+	treeCopy := tree select: [ :node | node hasChanges and: [ selectedOperations includes: node ] ].
 	
 	^ self class new
 		sourceVersion: source;
