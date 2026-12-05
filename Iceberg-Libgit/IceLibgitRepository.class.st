@@ -424,10 +424,11 @@ IceLibgitRepository >> delete [
 
 { #category : 'printing' }
 IceLibgitRepository >> description [
-	^ [ super description ] on: Error do: [ 
-		self location isNil
-			ifTrue: [ 'Not specified location' ]
-			ifFalse: [ 'Bad location: ', self location path pathString ] ]
+
+	^ [ super description ]
+		  on: Error
+		  do: [
+		  self location ifNil: [ 'Not specified location' ] ifNotNil: [ :aLocation | 'Bad location: ' , aLocation path pathString ] ]
 ]
 
 { #category : 'API - packages' }

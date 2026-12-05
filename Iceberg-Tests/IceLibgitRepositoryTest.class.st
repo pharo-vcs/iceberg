@@ -6,6 +6,22 @@ Class {
 }
 
 { #category : 'tests' }
+IceLibgitRepositoryTest >> testDescriptionWithBadLocation [
+
+	| repository |
+	repository := IceLibgitRepository new.
+	repository location: FileSystem memory / 'missing'.
+
+	self assert: repository description equals: 'Bad location: /missing'
+]
+
+{ #category : 'tests' }
+IceLibgitRepositoryTest >> testDescriptionWithoutLocation [
+
+	self assert: IceLibgitRepository new description equals: 'Not specified location'
+]
+
+{ #category : 'tests' }
 IceLibgitRepositoryTest >> testIsACloneOfItsOriginWhicheverWayItsUrlIsWritten [
 	"Metacello asks with the scp URL of a GitHub project; a clone made over https is a clone of it all the same"
 
