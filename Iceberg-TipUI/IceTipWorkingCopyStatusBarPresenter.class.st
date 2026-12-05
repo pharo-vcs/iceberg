@@ -49,9 +49,8 @@ IceTipWorkingCopyStatusBarPresenter >> model: aModel [
 		ifNotNil: [ self refreshWithCommitId: aModel ].
 	statusLabel 
 		label: aModel status;
-		displayColor: [ :aString | aModel statusDecorator color ];
 		displayBold: [ :aString | aModel statusDecorator isBold ].
-
+	self styleStatusLabelFor: aModel statusDecorator colorRole
 ]
 
 { #category : 'accessing' }
@@ -72,4 +71,14 @@ IceTipWorkingCopyStatusBarPresenter >> refreshWithoutCommitId: aModel [
 	branchLabel label: aModel branchName.
 	commitLink := self newNullPresenter.
 
+]
+
+{ #category : 'private' }
+IceTipWorkingCopyStatusBarPresenter >> styleStatusLabelFor: aRole [
+	"Color the status label with the style class of aRole, replacing the one of the previous status"
+
+	| palette |
+	palette := IceTipColorPalette new.
+	palette roles do: [ :each | statusLabel removeStyle: (palette styleClassFor: each) ].
+	statusLabel addStyle: (palette styleClassFor: aRole)
 ]

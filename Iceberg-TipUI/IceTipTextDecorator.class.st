@@ -28,10 +28,18 @@ IceTipTextDecorator class >> uniqueInstance [
 	^ uniqueInstance ifNil: [ uniqueInstance := super new ]
 ]
 
-{ #category : 'accessing' }
+{ #category : 'deprecated' }
 IceTipTextDecorator >> color [
-self flag: #TODO. "Do not rely on theme, but on settings"
-	^ Smalltalk ui theme textColor
+
+	self deprecated: 'Use #colorRole with IceTipColorPalette>>#colorFor: instead.' on: '2026-12-05' in: #Pharo15.
+	^ IceTipColorPalette new colorFor: self colorRole
+]
+
+{ #category : 'accessing' }
+IceTipTextDecorator >> colorRole [
+	"Answer what the decorated state means, as a symbol such as #normal, #danger or #warning. IceTipColorPalette turns it into a color."
+
+	^ #normal
 ]
 
 { #category : 'testing' }
