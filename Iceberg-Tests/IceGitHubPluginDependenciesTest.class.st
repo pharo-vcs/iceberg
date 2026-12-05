@@ -14,7 +14,9 @@ IceGitHubPluginDependenciesTest >> testGitHubPluginDoesNotReferToMorphicClasses 
 
 	| offenders |
 	offenders := 'Iceberg-Plugin-GitHub' asPackage methods select: [ :method |
-		             method literals anySatisfy: [ :literal |
-			             literal isVariableBinding and: [ literal value isClass and: [ literal value package name beginsWith: 'Morphic' ] ] ] ].
+		             method ast allChildren anySatisfy: [ :node |
+			             node isVariable and: [
+				             node isGlobalVariable and: [
+					             node binding value isClass and: [ node binding value package name beginsWith: 'Morphic' ] ] ] ] ].
 	self assertEmpty: offenders
 ]
