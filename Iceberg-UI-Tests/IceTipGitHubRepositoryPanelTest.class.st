@@ -23,6 +23,43 @@ IceTipGitHubRepositoryPanelTest >> setUp [
 ]
 
 { #category : 'tests - errors' }
+IceTipGitHubRepositoryPanelTest >> testValidateBlankProjectRaisesError [
+	"Only spaces: the name is trimmed, so it is empty"
+
+	panel userNameInputText text: 'owner'.
+	panel projectNameInputText text: '   '.
+
+	self
+		should: [ panel validate ]
+		raise: AssertionFailure
+		withExceptionDo: [ :error | self assert: error messageText equals: 'You must enter a GitHub project name.' ]
+]
+
+{ #category : 'tests - errors' }
+IceTipGitHubRepositoryPanelTest >> testValidateEmptyOwnerRaisesError [
+
+	panel userNameInputText text: ''.
+	panel projectNameInputText text: 'project'.
+
+	self
+		should: [ panel validate ]
+		raise: AssertionFailure
+		withExceptionDo: [ :error | self assert: error messageText equals: 'You must enter a GitHub owner (e.g. username).' ]
+]
+
+{ #category : 'tests - errors' }
+IceTipGitHubRepositoryPanelTest >> testValidateEmptyProjectRaisesError [
+
+	panel userNameInputText text: 'owner'.
+	panel projectNameInputText text: ''.
+
+	self
+		should: [ panel validate ]
+		raise: AssertionFailure
+		withExceptionDo: [ :error | self assert: error messageText equals: 'You must enter a GitHub project name.' ]
+]
+
+{ #category : 'tests - errors' }
 IceTipGitHubRepositoryPanelTest >> testValidateOwnerWithSpaceRaisesError [
 
 	panel userNameInputText text: 'my owner'.
