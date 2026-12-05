@@ -15,7 +15,8 @@ Class {
 
 { #category : 'instance creation' }
 IceTipEntityModel class >> new [
-	self error: 'Use #for:'
+
+	self error: 'Use #on:'
 ]
 
 { #category : 'instance creation' }
