@@ -31,7 +31,6 @@ IceMetacelloPharoPlatform >> createRepository: aRepositorySpec [
 { #category : 'repository creation' }
 IceMetacelloPharoPlatform >> extractTypeFromDescription: description [
 
-	(description beginsWith: 'ftp://') ifTrue: [ ^'ftp' ].
 	IceMetacelloRepositoryType allTypes 
 		detect:  [ :each | each isSuitableForLocation: description  ] 
 		ifFound: [ :class | ^ class type ].
