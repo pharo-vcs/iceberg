@@ -7,12 +7,6 @@ Class {
 }
 
 { #category : 'accessing' }
-IceTipDescriptionDecoratorNotLoaded >> color [
-
-	^ Smalltalk ui theme disabledTextColor
-]
-
-{ #category : 'accessing' }
 IceTipDescriptionDecoratorNotLoaded >> colorRole [
 
 	^ #disabledText

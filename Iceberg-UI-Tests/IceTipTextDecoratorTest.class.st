@@ -10,6 +10,24 @@ Class {
 }
 
 { #category : 'tests' }
+IceTipTextDecoratorTest >> testDecoratorsDoNotReadTheTheme [
+
+	self assertEmpty:
+		(IceTipTextDecorator withAllSubclasses flatCollect: [ :class |
+			 class methods select: [ :method | method messages includes: #ui ] ])
+]
+
+{ #category : 'tests' }
+IceTipTextDecoratorTest >> testDeprecatedColorAnswersThePaletteColor [
+
+	| color |
+	color := [ IceTipStatusDecoratorError uniqueInstance color ]
+		         on: Deprecation
+		         do: [ :deprecation | deprecation resume ].
+	self assert: color equals: (IceTipColorPalette new colorFor: #danger)
+]
+
+{ #category : 'tests' }
 IceTipTextDecoratorTest >> testErrorHasDangerRole [
 
 	self assert: IceTipStatusDecoratorError uniqueInstance colorRole equals: #danger

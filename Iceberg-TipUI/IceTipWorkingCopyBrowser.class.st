@@ -143,6 +143,8 @@ IceTipWorkingCopyBrowser >> iconFor: aPackage [
 { #category : 'initialization' }
 IceTipWorkingCopyBrowser >> initializePackagesTable [
 
+	| palette |
+	palette := IceTipColorPalette new.
 	packagesTable
 		beResizable;
 		addColumn: (SpImageTableColumn new 
@@ -152,14 +154,14 @@ IceTipWorkingCopyBrowser >> initializePackagesTable [
 		addColumn: (SpStringTableColumn new
 			title: 'Name';
 			evaluated: #description;
-			displayColor: [ :each | each descriptionDecorator color ];
+			displayColor: [ :each | palette colorFor: each descriptionDecorator colorRole ];
 			displayBold: [ :each | each descriptionDecorator isBold ];
 			displayItalic: [ :each | each descriptionDecorator isItalic ];			
 			yourself);
 		addColumn: (SpStringTableColumn new
 			title: 'Status';
 			evaluated: #status;
-			displayColor: [ :each | each descriptionDecorator color ];
+			displayColor: [ :each | palette colorFor: each descriptionDecorator colorRole ];
 			displayBold: [ :each | each descriptionDecorator isBold ];
 			displayItalic: [ :each | each descriptionDecorator isItalic ];			
 			yourself);

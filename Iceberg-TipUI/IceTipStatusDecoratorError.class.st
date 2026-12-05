@@ -7,12 +7,6 @@ Class {
 }
 
 { #category : 'accessing' }
-IceTipStatusDecoratorError >> color [
-self flag: #TODO. "Do not rely on theme, but on settings"
-	^ Smalltalk ui theme dangerTextColor
-]
-
-{ #category : 'accessing' }
 IceTipStatusDecoratorError >> colorRole [
 
 	^ #danger

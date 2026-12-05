@@ -7,12 +7,6 @@ Class {
 }
 
 { #category : 'accessing' }
-IceTipTagDecorator >> color [
-
-	^ Smalltalk ui theme disabledColor
-]
-
-{ #category : 'accessing' }
 IceTipTagDecorator >> colorRole [
 
 	^ #disabled
