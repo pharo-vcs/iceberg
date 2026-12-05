@@ -40,12 +40,8 @@ IceTipDiscardAllChangesPreviewBrowser >> initializePresenters [
 
 { #category : 'private' }
 IceTipDiscardAllChangesPreviewBrowser >> loadCommitShortId [
-	| shortId |
-	
-	shortId := model workingCopy referenceCommit shortId.
-	^ shortId size > 7
-		ifTrue: [ shortId first: 7 ]
-		ifFalse: [ shortId ]	
+
+	^ model workingCopy referenceCommit shortId
 ]
 
 { #category : 'private - factory' }

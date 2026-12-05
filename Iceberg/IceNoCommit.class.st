@@ -135,6 +135,13 @@ IceNoCommit >> project [
 	^ repository newUnbornProject
 ]
 
+{ #category : 'printing' }
+IceNoCommit >> shortId [
+	"Answer a text to show where a commit short id is expected: there is no commit to identify."
+
+	^ self description
+]
+
 { #category : 'private - monticello' }
 IceNoCommit >> snapshotFor: anIceSavedPackage [ 
 	
