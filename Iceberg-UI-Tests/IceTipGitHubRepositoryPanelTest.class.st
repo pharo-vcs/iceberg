@@ -1,0 +1,47 @@
+"
+I check how `IceTipGitHubRepositoryPanel` validates the owner and project names the user types to clone a GitHub repository.
+
+## Design Rationale
+
+- GitHub owner and project names cannot contain whitespace. A name with a space builds a remote URL that fails later with a misleading SSH key error, so the panel rejects such names in `IceTipGitProviderRepositoryPanel>>#validate`.
+"
+Class {
+	#name : 'IceTipGitHubRepositoryPanelTest',
+	#superclass : 'TestCase',
+	#instVars : [
+		'panel'
+	],
+	#category : 'Iceberg-UI-Tests',
+	#package : 'Iceberg-UI-Tests'
+}
+
+{ #category : 'running' }
+IceTipGitHubRepositoryPanelTest >> setUp [
+
+	super setUp.
+	panel := IceTipGitHubRepositoryPanel new
+]
+
+{ #category : 'tests - errors' }
+IceTipGitHubRepositoryPanelTest >> testValidateOwnerWithSpaceRaisesError [
+
+	panel userNameInputText text: 'my owner'.
+	panel projectNameInputText text: 'project'.
+
+	self
+		should: [ panel validate ]
+		raise: AssertionFailure
+		withExceptionDo: [ :error | self assert: (error messageText includesSubstring: 'owner') ]
+]
+
+{ #category : 'tests - errors' }
+IceTipGitHubRepositoryPanelTest >> testValidateProjectWithSpaceRaisesError [
+
+	panel userNameInputText text: 'owner'.
+	panel projectNameInputText text: 'my project'.
+
+	self
+		should: [ panel validate ]
+		raise: AssertionFailure
+		withExceptionDo: [ :error | self assert: (error messageText includesSubstring: 'project') ]
+]
