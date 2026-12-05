@@ -68,3 +68,39 @@ IceWorkingCopyPatcherVisitorTest >> testRemovePackageWithExtensionMethod [
 	self deny: (self packageOrganizer hasPackage: self removedPackageName).
 	self assert: (self packageOrganizer hasPackage: self extendedPackageName)
 ]
+
+{ #category : 'tests' }
+IceWorkingCopyPatcherVisitorTest >> testRevertMethodOfTrait [
+	"Reverting a method of a trait visits the trait node first: the visitor used to fail on it."
+
+	| trait traitDefinition traitNode |
+	trait := self class classInstaller make: [ :builder |
+		         builder
+			         name: #TIcebergMockTrait;
+			         beTrait;
+			         package: self extendedPackageName ].
+	trait compile: 'method ^ 42' classified: 'accessing'.
+	traitDefinition := IceTraitDefinition named: trait name isMeta: false.
+	traitDefinition mcDefinition: trait asClassDefinition.
+
+	traitNode := IceNode value: (IceNoModification definition: traitDefinition).
+	traitNode addChild: (IceModification
+		 left: (IceMethodDefinition
+			  className: trait name
+			  classIsMeta: false
+			  protocol: 'accessing'
+			  name: #method
+			  sourceCode: 'method ^ 1')
+		 right: (IceMethodDefinition
+			  className: trait name
+			  classIsMeta: false
+			  protocol: 'accessing'
+			  name: #method
+			  sourceCode: 'method ^ 42')).
+
+	(IceWorkingCopyPatcherVisitor on: repository)
+		visitTreeNode: traitNode;
+		load.
+
+	self assert: (trait >> #method) sourceCode equals: 'method ^ 1'
+]
