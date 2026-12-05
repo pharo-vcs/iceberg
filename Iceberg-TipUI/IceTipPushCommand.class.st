@@ -36,6 +36,13 @@ IceTipPushCommand >> badge [
 
 ]
 
+{ #category : 'testing' }
+IceTipPushCommand >> canBeExecuted [
+	"A branch without commits has nothing to push."
+
+	^ super canBeExecuted and: [ self repositoryModel hasUnbornBranch not ]
+]
+
 { #category : 'executing' }
 IceTipPushCommand >> execute [
 

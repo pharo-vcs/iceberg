@@ -30,6 +30,21 @@ IceLibgitRepositoryTest >> testLocalRepositoriesLocation [
 ]
 
 { #category : 'tests' }
+IceLibgitRepositoryTest >> testOutgoingCommitsWithoutCommitIsEmpty [
+	"A new repository has an unborn branch: there is nothing to push yet"
+
+	| directory repository |
+	directory := FileLocator temp asFileReference / ('iceberg-unborn-' , UUID new asString).
+	[
+		repository := IceRepositoryCreator new
+			              location: directory;
+			              createNewRepositoryNamed: 'unborn'.
+		repository addRemote: (IceGitRemote name: 'origin' url: 'git@github.com:owner/unborn.git').
+
+		self assert: (repository outgoingCommitsTo: repository remotes first) isEmpty ] ensure: [ directory ensureDeleteAll ]
+]
+
+{ #category : 'tests' }
 IceLibgitRepositoryTest >> testSharedRepositoriesLocation [
 
 	self assert: IceLibgitRepository sharedRepositoriesLocation exists

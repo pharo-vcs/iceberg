@@ -34,17 +34,16 @@ IceTipRepositoryBrowserWithRemoteTest >> testHasFetchButtonOnTheLeft [
 ]
 
 { #category : 'testing' }
+IceTipRepositoryBrowserWithRemoteTest >> testHasNoPushButtonOnTheLeftBeforeFirstCommit [
+	"The fixture has a remote but no commit yet: there is nothing to push"
+
+	self deny: (presenter toolbar leftItems anySatisfy: [ :aButton | aButton label = 'Push' ])
+]
+
+{ #category : 'testing' }
 IceTipRepositoryBrowserWithRemoteTest >> testHasPullButtonOnTheLeft [
 	self
 		assert:
 			(presenter toolbar leftItems
 				anySatisfy: [ :aButton | aButton label = 'Pull' ])
-]
-
-{ #category : 'testing' }
-IceTipRepositoryBrowserWithRemoteTest >> testHasPushButtonOnTheLeft [
-	self
-		assert:
-			(presenter toolbar leftItems
-				anySatisfy: [ :aButton | aButton label = 'Push' ])
 ]

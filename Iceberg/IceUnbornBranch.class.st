@@ -140,6 +140,13 @@ IceUnbornBranch >> outgoingCommits [
 	^ #()
 ]
 
+{ #category : 'API - commits' }
+IceUnbornBranch >> outgoingCommitsTo: aRemote [
+	"I have no commit yet, so there is nothing to push."
+
+	^ #(  )
+]
+
 { #category : 'API - packages' }
 IceUnbornBranch >> packageNames [
 	
