@@ -38,6 +38,14 @@ IceTipColorPaletteTest >> testDisabledTextIsThemeDisabledTextColor [
 ]
 
 { #category : 'tests' }
+IceTipColorPaletteTest >> testEachRoleHasAStyleClass [
+
+	| styleClassNames |
+	styleClassNames := IceTipStyleContributor new styleSheetContribution styles collect: [ :each | each name ].
+	palette roles do: [ :role | self assert: (styleClassNames includes: (palette styleClassFor: role)) ]
+]
+
+{ #category : 'tests' }
 IceTipColorPaletteTest >> testNormalIsThemeTextColor [
 
 	self assert: (palette colorFor: #normal) equals: palette theme textColor
@@ -47,6 +55,17 @@ IceTipColorPaletteTest >> testNormalIsThemeTextColor [
 IceTipColorPaletteTest >> testSuccessIsThemeSuccessTextColor [
 
 	self assert: (palette colorFor: #success) equals: palette theme successTextColor
+]
+
+{ #category : 'tests' }
+IceTipColorPaletteTest >> testThemeColorNameOfEachRoleNamesItsColor [
+
+	palette roles do: [ :role |
+		self
+			assert: (SpStyleEnvironmentColorVariable new
+				 name: (palette themeColorNameFor: role);
+				 value) asColor
+			equals: (palette colorFor: role) ]
 ]
 
 { #category : 'tests - errors' }
