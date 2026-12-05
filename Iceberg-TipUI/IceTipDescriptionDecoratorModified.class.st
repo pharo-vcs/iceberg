@@ -11,3 +11,9 @@ IceTipDescriptionDecoratorModified >> color [
 
 	^ Smalltalk ui theme successTextColor
 ]
+
+{ #category : 'accessing' }
+IceTipDescriptionDecoratorModified >> colorRole [
+
+	^ #success
+]

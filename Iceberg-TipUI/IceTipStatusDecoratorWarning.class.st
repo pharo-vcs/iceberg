@@ -11,3 +11,9 @@ IceTipStatusDecoratorWarning >> color [
 
 	^ Smalltalk ui theme warningTextColor
 ]
+
+{ #category : 'accessing' }
+IceTipStatusDecoratorWarning >> colorRole [
+
+	^ #warning
+]
