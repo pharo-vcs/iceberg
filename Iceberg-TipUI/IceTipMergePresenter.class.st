@@ -100,7 +100,7 @@ IceTipMergePresenter >> changesTreeActions [
 				  addActionWith: [ :action |
 					  action
 						  name: 'Keep current version';
-						  iconName: #smallBackIcon;
+						  iconName: #smallBack;
 						  description: 'For this conflict, keep the current version and not the version been merged.';
 						  shortcutKey: $c actionModifier;
 						  action: [ self chooseLocal ];
@@ -108,7 +108,7 @@ IceTipMergePresenter >> changesTreeActions [
 				  addActionWith: [ :action |
 					  action
 						  name: 'Use incoming version';
-						  iconName: #smallForwardIcon;
+						  iconName: #smallForward;
 						  description: 'For this conflict, use the incoming version and not the version currently present..';
 						  shortcutKey: $g actionModifier;
 						  action: [ self chooseRemote ];
@@ -259,12 +259,12 @@ IceTipMergePresenter >> initializePresenters [
 				 help: 'Cancel all choices already made on conflicts.';
 				 action: [ self markAllAsConflict ]);
 		addItemRight: (self newToolbarButton
-				 icon: (self iconNamed: #smallForwardIcon);
+				 icon: (self iconNamed: #smallForward);
 				 label: 'Use all incoming';
 				 help: 'This action will resolve all conflict saying to use the incoming versions.';
 				 action: [ self chooseAllRemote ]);
 		addItemRight: (self newToolbarButton
-				 icon: (self iconNamed: #smallBackIcon);
+				 icon: (self iconNamed: #smallBack);
 				 label: 'Keep all currents';
 				 help: 'This action will resolve all conflict saying to keep the current versions.';
 				 action: [ self chooseAllLocal ]);
