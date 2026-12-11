@@ -45,6 +45,8 @@ IceGitHubAction >> github [
 
 { #category : 'initialization' }
 IceGitHubAction >> initialize [
+
+	super initialize.
 	retries := 3
 ]
 
