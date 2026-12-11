@@ -407,7 +407,7 @@ IceWorkingCopy >> isCommitMerged: aCommit [
 	^ self workingCopyState isCommitMerged: aCommit
 ]
 
-{ #category : 'validating' }
+{ #category : 'validation' }
 IceWorkingCopy >> isDetached [
 
 	^ self workingCopyState isDetached
@@ -780,7 +780,7 @@ IceWorkingCopy >> unloadPackageNamed: aPackageName [
 	
 ]
 
-{ #category : 'validating' }
+{ #category : 'validation' }
 IceWorkingCopy >> validateCanCommit [
 	"Verify sync between image version and working copy"	
 	"If there are incomming commits is out of sync"

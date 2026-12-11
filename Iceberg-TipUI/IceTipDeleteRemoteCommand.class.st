@@ -39,7 +39,7 @@ IceTipDeleteRemoteCommand >> iconName [
 	^ #delete
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceTipDeleteRemoteCommand >> remoteModel [
 
 	^ self item

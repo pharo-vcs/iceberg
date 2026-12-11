@@ -27,7 +27,7 @@ IceTipAbstractCredentialStoreCommand >> shouldBeDisplayedOnRightSideInToolbar [
 	^ true
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceTipAbstractCredentialStoreCommand >> store [
 
 	^ self context store

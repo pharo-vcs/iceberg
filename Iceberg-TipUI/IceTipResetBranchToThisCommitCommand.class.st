@@ -21,7 +21,7 @@ IceTipResetBranchToThisCommitCommand >> canBeExecuted [
 	^ self selectedBranch isNotNil
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceTipResetBranchToThisCommitCommand >> defaultNameFromContext [
 
 	| shortId branchName |

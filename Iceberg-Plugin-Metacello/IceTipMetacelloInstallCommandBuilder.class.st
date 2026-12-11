@@ -9,7 +9,7 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'builder' }
+{ #category : 'building' }
 IceTipMetacelloInstallCommandBuilder >> addCommandsFor: anIceTipRepositoryModel intoGroup: aSpCommandGroup context: context [
 	
 	| baselines |
@@ -23,7 +23,7 @@ IceTipMetacelloInstallCommandBuilder >> addCommandsFor: anIceTipRepositoryModel 
 		self addCommandsForPackage: aPackage intoGroup: aSpCommandGroup context: context ]
 ]
 
-{ #category : 'builder' }
+{ #category : 'building' }
 IceTipMetacelloInstallCommandBuilder >> addCommandsForPackage: aPackage intoGroup: commandGroup context: context [
 	| defaultBaselineCommand groupBaselineCommand baselineName |
 	

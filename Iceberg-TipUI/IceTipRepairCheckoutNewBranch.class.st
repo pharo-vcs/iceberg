@@ -52,7 +52,7 @@ IceTipRepairCheckoutNewBranch class >> title [
 	^ 'Create a new branch pointing to your image commit'
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceTipRepairCheckoutNewBranch >> basicExecute [
 	"Fetching remotes is necessary in case the current image commit is not in the repository.
 	Could be optimized"

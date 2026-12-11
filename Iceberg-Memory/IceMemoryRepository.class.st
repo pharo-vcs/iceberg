@@ -192,7 +192,7 @@ IceMemoryRepository >> commitPackage: aMCPackage author: authorString message: m
 	^ newCommit
 ]
 
-{ #category : 'TOMOVE' }
+{ #category : 'private - monticello' }
 IceMemoryRepository >> computeLoadedVersionOf: anIceSavedPackage [ 
 	^ IceSavedPackageVersion
 		fromCommit: head commit
@@ -273,7 +273,7 @@ IceMemoryRepository >> internalStoreVersion: aMCVersion [
 	codeRepository storeVersion: aMCVersion
 ]
 
-{ #category : 'TOMOVE' }
+{ #category : 'testing' }
 IceMemoryRepository >> isPackageExported: anIceSavedPackage [ 
 	
 	^ head commit packageNames includes: anIceSavedPackage packageName
@@ -329,7 +329,7 @@ IceMemoryRepository >> localBranches [
 			yourself ]
 ]
 
-{ #category : 'TOMOVE' }
+{ #category : 'private - monticello' }
 IceMemoryRepository >> mcVersionFor: iceVersion [
 
 	| branchCommit dependencyCommitInfo |

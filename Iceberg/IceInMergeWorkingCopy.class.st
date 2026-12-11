@@ -33,7 +33,7 @@ IceInMergeWorkingCopy >> referenceCommits [
 	^ self workingCopy referenceCommit
 ]
 
-{ #category : 'validating' }
+{ #category : 'validation' }
 IceInMergeWorkingCopy >> validateCanCommit [
 	
 	self workingCopy referenceCommit first = repository head commit

@@ -27,7 +27,7 @@ IceTipMergeHistoryCommand >> canBeExecuted [
 	^ self commitModel hasMultipleAncestors
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceTipMergeHistoryCommand >> commitModel [
 
 	^ self context selectedCommit

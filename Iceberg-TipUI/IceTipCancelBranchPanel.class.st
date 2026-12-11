@@ -25,7 +25,7 @@ IceTipCancelBranchPanel >> defaultLayout [
 	^ SpBoxLayout newLeftToRight yourself
 ]
 
-{ #category : 'action' }
+{ #category : 'actions' }
 IceTipCancelBranchPanel >> executeFor: aRemoteBranch localBranch: aLocalBranch inRepository: aRepository [
 	"Return nil to indicate cancellation"
 

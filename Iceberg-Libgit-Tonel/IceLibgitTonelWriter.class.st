@@ -19,7 +19,7 @@ IceLibgitTonelWriter class >> description [
 	^ 'Tonel'
 ]
 
-{ #category : 'accessing - ancient preference selectors' }
+{ #category : 'accessing' }
 IceLibgitTonelWriter class >> directoryNameFor: aPackage [
 	^ aPackage name
 ]

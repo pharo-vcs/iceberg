@@ -17,13 +17,13 @@ AbstractIceGitCommandLineAction class >> requiresSubprocessLib [
 	^ true
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 AbstractIceGitCommandLineAction >> execute [
 
 	self subclassResponsibility 
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 AbstractIceGitCommandLineAction >> executeSubProcess: command arguments: arguments workingDirectory: workingDirectory onExit: onExitBlock [
 
 	(OSPlatform current in: [ :aPlatform |
@@ -32,7 +32,7 @@ AbstractIceGitCommandLineAction >> executeSubProcess: command arguments: argumen
 		ifFalse: [ self executeUsingWindowsSubProcess: command arguments: arguments workingDirectory: workingDirectory onExit: onExitBlock ]
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 AbstractIceGitCommandLineAction >> executeUsingUnixSubProcess: command arguments: arguments workingDirectory: workingDirectory onExit: onExitBlock [
 
 	<ignoreNotImplementedSelectors: #(workingDirectory: redirectStdout redirectStderr runAndWaitPollingEvery:doing:onExitDo: )>
@@ -68,7 +68,7 @@ AbstractIceGitCommandLineAction >> executeUsingUnixSubProcess: command arguments
 
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 AbstractIceGitCommandLineAction >> executeUsingWindowsSubProcess: command arguments: arguments workingDirectory: workingDirectory onExit: onExitBlock [
 
 	<ignoreNotImplementedSelectors: #(workingDirectory: shellCommand: exitCode creationFlags:)>
@@ -118,6 +118,6 @@ AbstractIceGitCommandLineAction >> executeUsingWindowsSubProcess: command argume
 	stdoutFile ensureDelete
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 AbstractIceGitCommandLineAction >> updateJobStatus: outputString [
 ]

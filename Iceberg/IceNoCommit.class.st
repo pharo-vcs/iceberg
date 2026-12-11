@@ -65,7 +65,7 @@ IceNoCommit >> description [
 	^ 'No code loaded'
 ]
 
-{ #category : 'accessing - file' }
+{ #category : 'accessing' }
 IceNoCommit >> fileSystem [
 	
 	"This should belong to a Git specific No-Commit only..."

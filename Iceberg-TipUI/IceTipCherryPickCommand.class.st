@@ -35,7 +35,7 @@ IceTipCherryPickCommand >> execute [
 		open
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceTipCherryPickCommand >> selectedCommitish [
 
 	^ self context selectedCommit entity

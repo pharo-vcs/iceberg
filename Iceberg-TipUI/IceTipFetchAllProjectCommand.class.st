@@ -55,7 +55,7 @@ IceTipFetchAllProjectCommand >> iconName [
 	^ #smallUpdate
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceTipFetchAllProjectCommand >> isConfirmed [
 
 	^ self application newConfirm

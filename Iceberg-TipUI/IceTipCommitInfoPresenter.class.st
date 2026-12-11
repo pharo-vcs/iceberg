@@ -96,7 +96,7 @@ IceTipCommitInfoPresenter >> initializePresenters [
 	self initializeCommitPanel
 ]
 
-{ #category : 'private factory' }
+{ #category : 'private - factory' }
 IceTipCommitInfoPresenter >> newDiffPage [
 
 	^ SpNotebookPage 
@@ -105,7 +105,7 @@ IceTipCommitInfoPresenter >> newDiffPage [
 		provider: [ "It will be overriden" ]
 ]
 
-{ #category : 'private factory' }
+{ #category : 'private - factory' }
 IceTipCommitInfoPresenter >> newEmpty [
 
 	^ self newLabel
@@ -113,7 +113,7 @@ IceTipCommitInfoPresenter >> newEmpty [
 		  yourself
 ]
 
-{ #category : 'private factory' }
+{ #category : 'private - factory' }
 IceTipCommitInfoPresenter >> newInfoPage [
 
 	^ SpNotebookPage  

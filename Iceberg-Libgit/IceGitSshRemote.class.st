@@ -21,7 +21,7 @@ IceGitSshRemote class >> defaultPort [
 	^9418
 ]
 
-{ #category : 'patches' }
+{ #category : 'patching' }
 IceGitSshRemote >> httpsUrl [
 	^ 'https://{1}/{2}.git' format: { self host . self projectPath }
 

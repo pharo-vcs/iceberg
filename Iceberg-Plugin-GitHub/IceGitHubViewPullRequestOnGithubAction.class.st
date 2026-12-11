@@ -28,7 +28,7 @@ IceGitHubViewPullRequestOnGithubAction class >> organisation: aString projectNam
 		yourself
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceGitHubViewPullRequestOnGithubAction >> basicExecute [
 
 	[

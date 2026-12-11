@@ -81,7 +81,7 @@ IceRepositoryCreator >> addPropertiesFileTo: aRepository [
 	aRepository properties fileFormat: self formatToUse
 ]
 
-{ #category : 'remotes' }
+{ #category : 'accessing' }
 IceRepositoryCreator >> addRemote: aString [ 
 	
 	self remote: (IceGitRemote url: aString)

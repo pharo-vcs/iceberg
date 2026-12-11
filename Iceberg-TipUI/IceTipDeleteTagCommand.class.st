@@ -39,7 +39,7 @@ IceTipDeleteTagCommand >> iconName [
 	^ #delete
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceTipDeleteTagCommand >> tagModel [
 
 	^ self item

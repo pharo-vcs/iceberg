@@ -21,7 +21,7 @@ IceSBLoadCategoryCommand >> canBeExecuted [
 	^ self categorySelection isNotNil
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceSBLoadCategoryCommand >> categorySelection [
 
 	^ context categorySelection
@@ -41,7 +41,7 @@ IceSBLoadCategoryCommand >> execute [
 	loader load
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceSBLoadCategoryCommand >> methodsForSelectedClassCategory [
 
 	^ context methodsForSelectedClassCategory 

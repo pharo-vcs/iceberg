@@ -156,7 +156,7 @@ IceMemoryCommit >> properties [
 		commitish: self
 ]
 
-{ #category : 'TOMOVE' }
+{ #category : 'accessing' }
 IceMemoryCommit >> snapshotFor: package [
 
 	^ (self repository mcVersionFor: (self versionFor: package)) snapshot

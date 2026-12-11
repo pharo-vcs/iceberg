@@ -47,7 +47,7 @@ IceTipRepairLocateRepository class >> title [
 	^ 'Locate this repository in your file system'
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceTipRepairLocateRepository >> basicExecute [
 
 	| dialog |
@@ -71,7 +71,7 @@ IceTipRepairLocateRepository >> defaultLocation [
 	^ IceLibgitRepository repositoriesLocation
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceTipRepairLocateRepository >> defaultSubdirectory [
 	^ IceLibgitRepository defaultCodeSubdirectory
 ]

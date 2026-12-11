@@ -221,7 +221,7 @@ IceTipEditProjectDialogPresenter >> formats [
 	^ formats
 ]
 
-{ #category : 'format-management' }
+{ #category : 'private' }
 IceTipEditProjectDialogPresenter >> guessFormatFromDirectory: aFileReference [ 
 	
 	"We take as guinea pig a sub-directory to guess what format it is on.

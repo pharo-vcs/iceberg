@@ -35,7 +35,7 @@ IceGitScpRemote class >> isSSHUrl: aUrl [
 	^ aUrl beginsWith: 'ssh://'
 ]
 
-{ #category : 'patches' }
+{ #category : 'patching' }
 IceGitScpRemote >> httpsUrl [
 	^ 'https://{1}/{2}.git' format: { self host . self projectPath }
 

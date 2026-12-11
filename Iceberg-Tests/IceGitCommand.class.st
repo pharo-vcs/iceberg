@@ -48,7 +48,7 @@ IceGitCommand class >> gitCommand [
 	^ OSPlatform current isWindows ifTrue: [ 'git' ] ifFalse: [ '/usr/bin/git' ]
 ]
 
-{ #category : 'execute' }
+{ #category : 'execution' }
 IceGitCommand class >> in: directory execute: commandDescription [
 	"See class comments for the specification of possible command descriptions"
 	^ self new 
@@ -58,7 +58,7 @@ IceGitCommand class >> in: directory execute: commandDescription [
 
 ]
 
-{ #category : 'execute' }
+{ #category : 'execution' }
 IceGitCommand class >> preprocess: commandDescription [
 
 	commandDescription ifNil: [ ^ {  } ].
@@ -68,7 +68,7 @@ IceGitCommand class >> preprocess: commandDescription [
 	self error: ('Unknown argument type in git command: {1}' format: commandDescription)
 ]
 
-{ #category : 'execute' }
+{ #category : 'execution' }
 IceGitCommand class >> preprocessString: commandDescription [
 	^ (commandDescription withoutPrefix: '"') withoutSuffix: '"'
 ]

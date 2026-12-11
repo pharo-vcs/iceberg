@@ -39,7 +39,7 @@ IceTipFetchRemoteCommand >> iconName [
 	^ #smallUpdate
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceTipFetchRemoteCommand >> remoteModel [
 
 	^ self item

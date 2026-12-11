@@ -43,7 +43,7 @@ IceTipRepairCreateSubdirectory class >> title [
 	^ 'Create code subdirectory'
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceTipRepairCreateSubdirectory >> basicExecute [
 
 	self repositoryModel createSourceDirectory.

@@ -106,13 +106,13 @@ IceSnapshotBrowser >> allClassNames [
 
 ]
 
-{ #category : 'listing' }
+{ #category : 'accessing' }
 IceSnapshotBrowser >> categorySelection [
 
 	^ categoriesPresenter selectedItem
 ]
 
-{ #category : 'text' }
+{ #category : 'accessing' }
 IceSnapshotBrowser >> classCommentString [
 	^ items
 		detect: [ :ea | ea isClassDefinition and: [ ea className = self classSelection ] ]
@@ -360,7 +360,7 @@ IceSnapshotBrowser >> methodsForSelectedClass [
 	^ items select: [ :ea | ea className = self classSelection and: [ ea isMethodDefinition and: [ ea classIsMeta = self switchIsClass ] ] ]
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceSnapshotBrowser >> methodsForSelectedClassCategory [
 
 	| visibleClasses |
@@ -473,7 +473,7 @@ IceSnapshotBrowser >> visibleCategories [
 				asSet asSortedCollection
 ]
 
-{ #category : 'listing' }
+{ #category : 'accessing' }
 IceSnapshotBrowser >> visibleClasses [
 
 	^ self categorySelection = self extensionsCategory
@@ -484,7 +484,7 @@ IceSnapshotBrowser >> visibleClasses [
 				thenCollect: [:ea | ea className ] ].
 ]
 
-{ #category : 'listing' }
+{ #category : 'accessing' }
 IceSnapshotBrowser >> visibleMethods [
 
 	^ self classSelection 

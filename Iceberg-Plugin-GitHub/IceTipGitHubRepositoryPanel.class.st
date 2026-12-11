@@ -22,7 +22,7 @@ IceTipGitHubRepositoryPanel >> configureBuilder: aBuilder [
 	aBuilder beGithub
 ]
 
-{ #category : 'querying - github' }
+{ #category : 'querying' }
 IceTipGitHubRepositoryPanel >> getGitHubRepository [
 
 	^ [ [ IceGitHubAPI new

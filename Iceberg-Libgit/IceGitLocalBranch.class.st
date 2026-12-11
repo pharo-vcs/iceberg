@@ -84,7 +84,7 @@ IceGitLocalBranch >> doPushTo: aRemote [
 		self basicPushTo: aRemote ]
 ]
 
-{ #category : 'file-access' }
+{ #category : 'accessing' }
 IceGitLocalBranch >> fileSystem [
 	
 	^ self commit fileSystem

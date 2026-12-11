@@ -62,7 +62,7 @@ IceTipConflictCheckoutReplaceLocalPanel >> descriptionText [
 		  yourself
 ]
 
-{ #category : 'action' }
+{ #category : 'actions' }
 IceTipConflictCheckoutReplaceLocalPanel >> executeFor: aRemoteBranch localBranch: aLocalBranch inRepository: aRepository [
 
 	self validate.

@@ -26,7 +26,7 @@ IceGitRemoteBranch >> delete [
 		self repositoryHandle deleteBranch: found ]
 ]
 
-{ #category : 'filesystem' }
+{ #category : 'accessing' }
 IceGitRemoteBranch >> fileSystem [
 	^ self commit fileSystem
 ]

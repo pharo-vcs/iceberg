@@ -219,7 +219,7 @@ IceLibgitRepository >> addFilesToIndex: aCollection [
 			free ]
 ]
 
-{ #category : 'to-cleanup' }
+{ #category : 'adding' }
 IceLibgitRepository >> addTo: aMCRepositoryGroup [ 
 	"For now do not add me as an MCRepository"
 ]

@@ -119,7 +119,7 @@ IceGitCommit >> datetime: aDateAndTime [
 	datetime := aDateAndTime
 ]
 
-{ #category : 'accessing - file' }
+{ #category : 'accessing' }
 IceGitCommit >> entryByPath: aString [ 
 	
 	repository handleLibgitError: [ ^ (LGitCommit of: self repositoryHandle fromHexString: self id) entryByPath: aString ]
@@ -138,7 +138,7 @@ IceGitCommit >> fetchPackageNames [
 		thenCollect: [ :each | self writerClass packageNameFromDirectory: each ]
 ]
 
-{ #category : 'accessing - file' }
+{ #category : 'accessing' }
 IceGitCommit >> fileSystem [
 	
 	^ (FileSystem onGitCommit: self libgitCommit) root
@@ -229,7 +229,7 @@ IceGitCommit >> resetPackageCache [
 	packageNamesCache := nil.
 ]
 
-{ #category : 'TOMOVE' }
+{ #category : 'accessing' }
 IceGitCommit >> snapshotFor: package [ 
 	^ [ (self repository mcVersionFor: (self versionFor: package)) snapshot ]
 		on: IceVersionDoesNotExist 

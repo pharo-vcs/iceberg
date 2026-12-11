@@ -33,13 +33,13 @@ IceSBLoadClassCommand >> execute [
 			loader load ]
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceSBLoadClassCommand >> methodsForSelectedClass [
 
 	^ context methodsForSelectedClass
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceSBLoadClassCommand >> packageClasses [
 
 	^ context packageClasses
