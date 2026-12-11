@@ -16,7 +16,7 @@ IceExtendedClassDependency >> hash [
 	^ super hash bitXor: self definition name hash
 ]
 
-{ #category : 'adding' }
+{ #category : 'testing' }
 IceExtendedClassDependency >> isDependencyTo: anIceDefinition [
 	^ anIceDefinition name = self definition name
 ]

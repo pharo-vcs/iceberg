@@ -9,13 +9,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipMergeHistoryCommand class >> defaultDescription [
 
 	^ 'Show the merged history of the selected merge commit'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipMergeHistoryCommand class >> defaultName [
 
 	^ 'Browse merge history'

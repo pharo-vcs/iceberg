@@ -9,13 +9,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipLoadPackageCommand class >> defaultDescription [
 
 	^ 'Load selected package in the image'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipLoadPackageCommand class >> defaultName [
 
 	^ 'Load'

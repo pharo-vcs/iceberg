@@ -6,7 +6,7 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipLoadMoreCommand class >> defaultName [ 
 	^ 'Load More'
 ]

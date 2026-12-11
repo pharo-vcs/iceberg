@@ -5,7 +5,7 @@ Class {
 	#package : 'Iceberg-TipUI-SnapshotBrowser'
 }
 
-{ #category : 'default' }
+{ #category : 'defaults' }
 IceSBLoadCategoryCommand class >> defaultName [
 
 	^ 'Load category...'

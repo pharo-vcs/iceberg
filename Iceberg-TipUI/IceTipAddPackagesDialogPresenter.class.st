@@ -135,7 +135,7 @@ IceTipAddPackagesDialogPresenter >> selectedPackage [
 	^ packagesList selectedItem
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing - model' }
 IceTipAddPackagesDialogPresenter >> setModelBeforeInitialization: anObject [
 
 	model := anObject
@@ -147,7 +147,7 @@ IceTipAddPackagesDialogPresenter >> updatePresenter [
 	self refresh
 ]
 
-{ #category : 'accessing' }
+{ #category : 'validation' }
 IceTipAddPackagesDialogPresenter >> validate [
 
 	self
@@ -155,13 +155,13 @@ IceTipAddPackagesDialogPresenter >> validate [
 		description: 'Please select a branch to checkout.'
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipAddPackagesDialogPresenter >> windowIcon [
 
 	^ self iconNamed: #branch
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipAddPackagesDialogPresenter >> windowTitle [
 
 	^ 'Add packages'

@@ -9,12 +9,12 @@ Class {
 	#tag : 'Credentials'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipAddPlainTextCredentialCommand class >> defaultDescription [
 	^ 'Add a new plain text credential'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipAddPlainTextCredentialCommand class >> defaultName [
 	^ 'Plain Text'
 ]

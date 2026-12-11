@@ -13,7 +13,7 @@ IceSinglePackageLocalGitRepositoryWithDotSubdirectoryTest >> newFixture [
 		yourself
 ]
 
-{ #category : 'running' }
+{ #category : 'tests' }
 IceSinglePackageLocalGitRepositoryWithDotSubdirectoryTest >> testCodeSubdirectoryIsRoot [
 
 	self assert: self repository location equals: self repository subdirectoryReference

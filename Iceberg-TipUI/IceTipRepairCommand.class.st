@@ -9,13 +9,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipRepairCommand class >> defaultDescription [
 
 	^ 'Helps you to repair your repository when it is detached.'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipRepairCommand class >> defaultName [
 
 	^ 'Repair repository'

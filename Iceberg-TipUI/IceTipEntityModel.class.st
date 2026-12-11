@@ -47,7 +47,7 @@ IceTipEntityModel >> descriptionDecorator [
 	^ IceTipTextDecorator none
 ]
 
-{ #category : 'accessing' }
+{ #category : 'displaying' }
 IceTipEntityModel >> displayString [
 	^ self entity name
 ]

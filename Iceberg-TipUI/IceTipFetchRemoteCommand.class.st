@@ -9,13 +9,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipFetchRemoteCommand class >> defaultDescription [
 
 	^ 'Fetch commits from this remote'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipFetchRemoteCommand class >> defaultName [
 
 	^ 'Fetch remote'

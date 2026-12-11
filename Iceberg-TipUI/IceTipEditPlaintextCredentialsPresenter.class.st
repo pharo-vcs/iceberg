@@ -32,7 +32,7 @@ IceTipEditPlaintextCredentialsPresenter >> defaultLayout [
 		yourself
 ]
 
-{ #category : 'actions' }
+{ #category : 'accessing' }
 IceTipEditPlaintextCredentialsPresenter >> refreshCredentialsFromPresenter [
 
 	credentials
@@ -47,7 +47,7 @@ IceTipEditPlaintextCredentialsPresenter >> refreshPresenterFromCredentials [
 	passwordInput text: credentials password
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipEditPlaintextCredentialsPresenter >> windowTitle [
 
 	credentials ifNil: [ ^ 'Edit credential' ].

@@ -53,19 +53,19 @@ IceMemoryProject >> isUnbornProject [
 	^ false
 ]
 
-{ #category : 'API-projects' }
+{ #category : 'API - projects' }
 IceMemoryProject >> packageNames [
 	
 	^ commitish packageNames
 ]
 
-{ #category : 'API-projects' }
+{ #category : 'API - projects' }
 IceMemoryProject >> packages [
 	
 	^ commitish packages
 ]
 
-{ #category : 'API-packages' }
+{ #category : 'API - packages' }
 IceMemoryProject >> packagesFrom: anIceMemoryCommit [
 
 	^ anIceMemoryCommit packages

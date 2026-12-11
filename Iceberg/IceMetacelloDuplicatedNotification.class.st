@@ -19,7 +19,7 @@ IceMetacelloDuplicatedNotification >> builder: anObject [
 	builder := anObject
 ]
 
-{ #category : 'accessing' }
+{ #category : 'handling' }
 IceMetacelloDuplicatedNotification >> defaultAction [
     "Default for Upgrade is to allow"
 

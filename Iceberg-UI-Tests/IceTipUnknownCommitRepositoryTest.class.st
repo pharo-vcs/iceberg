@@ -11,7 +11,7 @@ IceTipUnknownCommitRepositoryTest >> newFixture [
 	^ IceWithRemoteAndUnknownCommitFixture inGit
 ]
 
-{ #category : 'running' }
+{ #category : 'tests' }
 IceTipUnknownCommitRepositoryTest >> testRepositoryStatusIsUnknown [
 
 	| model status |

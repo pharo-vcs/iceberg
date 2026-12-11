@@ -9,13 +9,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipUnloadPackageCommand class >> defaultDescription [
 
 	^ 'Unload selected package from the system, but keep it in the repository.'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipUnloadPackageCommand class >> defaultName [
 
 	^ 'Unload'

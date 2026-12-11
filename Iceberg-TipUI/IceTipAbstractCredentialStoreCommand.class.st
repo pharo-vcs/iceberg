@@ -15,7 +15,7 @@ IceTipAbstractCredentialStoreCommand class >> isAbstract [
 	^ self == IceTipAbstractCredentialStoreCommand
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipAbstractCredentialStoreCommand >> iconName [
 
 	^ #add

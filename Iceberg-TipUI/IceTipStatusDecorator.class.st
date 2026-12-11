@@ -6,7 +6,7 @@ Class {
 	#tag : 'Model'
 }
 
-{ #category : 'accessing' }
+{ #category : 'error handling' }
 IceTipStatusDecorator class >> error [
 
 	^ IceTipStatusDecoratorError uniqueInstance

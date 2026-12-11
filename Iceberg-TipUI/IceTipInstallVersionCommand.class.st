@@ -10,13 +10,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipInstallVersionCommand class >> defaultDescription [
 
 	^ 'Revert to the selected version'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipInstallVersionCommand class >> defaultName [
 
 	^ 'Install this version'
@@ -28,7 +28,7 @@ IceTipInstallVersionCommand >> execute [
 	self version newInstallAction executeWithContext: self context
 ]
 
-{ #category : 'activation' }
+{ #category : 'accessing' }
 IceTipInstallVersionCommand >> iconName [
 
 	^ #smallRedo

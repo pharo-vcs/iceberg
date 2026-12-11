@@ -163,7 +163,7 @@ IceTipCommitInfoPresenter >> selectedModel: aModel [
 	self refresh
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing - model' }
 IceTipCommitInfoPresenter >> setModelBeforeInitialization: anObject [
 
 	model := anObject

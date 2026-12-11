@@ -43,7 +43,7 @@ IceAbstractCredentials >> isDefault [
 	^ false
 ]
 
-{ #category : 'accessing' }
+{ #category : 'testing' }
 IceAbstractCredentials >> isPresent [
 	^ self subclassResponsibility
 ]

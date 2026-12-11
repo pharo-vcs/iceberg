@@ -27,7 +27,7 @@ IceAddition >> isAddition [
 	^ true
 ]
 
-{ #category : 'contents' }
+{ #category : 'accessing' }
 IceAddition >> leftContents [
 	
 	^ definition contents

@@ -9,13 +9,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipFetchAllProjectCommand class >> defaultDescription [
 
 	^ 'Fetch (bring new commits) from all repositories in your list.'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipFetchAllProjectCommand class >> defaultName [
 
 	^ 'Fetch all'

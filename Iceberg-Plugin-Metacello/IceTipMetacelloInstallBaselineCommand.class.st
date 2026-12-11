@@ -109,7 +109,7 @@ IceTipMetacelloInstallBaselineCommand >> chooseUpgradePolicyProject: projectName
 		title: 'Duplicated project!'
 ]
 
-{ #category : 'executing' }
+{ #category : 'accessing' }
 IceTipMetacelloInstallBaselineCommand >> iconName [
 
 	^ #smallLoadProject

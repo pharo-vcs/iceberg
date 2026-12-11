@@ -37,7 +37,7 @@ IceMetacelloPharoPlatform >> extractTypeFromDescription: description [
 	^ super extractTypeFromDescription: description
 ]
 
-{ #category : 'enumerating' }
+{ #category : 'execution' }
 IceMetacelloPharoPlatform >> withMetacelloLoadSessionDo: aBlock [ 
 	| context |
 

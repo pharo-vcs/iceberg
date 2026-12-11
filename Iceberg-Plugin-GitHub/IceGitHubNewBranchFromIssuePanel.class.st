@@ -166,7 +166,7 @@ IceGitHubNewBranchFromIssuePanel >> useRemote: aRemoteModel [
 	self validateIssue: issueNumberText text
 ]
 
-{ #category : 'accessing' }
+{ #category : 'validation' }
 IceGitHubNewBranchFromIssuePanel >> validate [
 	
 	self
@@ -214,7 +214,7 @@ IceGitHubNewBranchFromIssuePanel >> wait: time thenDo: aBlock [
 		forkNamed: 'GitHub issue tracker'
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceGitHubNewBranchFromIssuePanel >> windowTitle [
 
 	^ 'New branch from issue'

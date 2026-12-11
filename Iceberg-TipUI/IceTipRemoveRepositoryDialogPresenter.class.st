@@ -98,13 +98,13 @@ IceTipRemoveRepositoryDialogPresenter >> removeMessage [
 	^ 'Also remove repository from file system'
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing - model' }
 IceTipRemoveRepositoryDialogPresenter >> setModelBeforeInitialization: anObject [
 
 	model := anObject
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipRemoveRepositoryDialogPresenter >> windowTitle [
 
 	^ 'Remove repository'

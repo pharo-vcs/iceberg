@@ -6,14 +6,14 @@ Class {
 	#tag : 'Core'
 }
 
-{ #category : 'testing' }
+{ #category : 'writing' }
 IceUnbornRepositoryProperties >> addToChangeBuilder: anIceChangeImporter [ 
 
 	"I'm unborn"
 	^ self
 ]
 
-{ #category : 'testing' }
+{ #category : 'converting' }
 IceUnbornRepositoryProperties >> asBornProperties [
 	
 	^ IceRepositoryProperties

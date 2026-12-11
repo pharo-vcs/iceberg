@@ -6,7 +6,7 @@ Class {
 	#tag : 'WorkingCopy'
 }
 
-{ #category : 'testing' }
+{ #category : 'displaying' }
 IceUnknownVersionWorkingCopy >> description [
 	
 	^ 'Fetch required. ', self referenceCommit description

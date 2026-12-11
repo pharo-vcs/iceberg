@@ -68,7 +68,7 @@ IceTipAddSSHCredentialsPresenter >> newCredentials [
 		yourself 
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipAddSSHCredentialsPresenter >> windowTitle [
 
 	^ 'Add SSH credential'

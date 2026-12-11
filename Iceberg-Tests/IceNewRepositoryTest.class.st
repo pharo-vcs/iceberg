@@ -6,7 +6,7 @@ Class {
 	#tag : 'Common'
 }
 
-{ #category : 'running' }
+{ #category : 'testing' }
 IceNewRepositoryTest class >> isAbstract [
 
 	^ self == IceNewRepositoryTest

@@ -12,7 +12,7 @@ Class {
 	#package : 'Iceberg-ArchitecturalRules'
 }
 
-{ #category : 'testing-interest' }
+{ #category : 'testing - interest' }
 IceShouldHandleLibgitErrors class >> checksNode [
 
 	^ true

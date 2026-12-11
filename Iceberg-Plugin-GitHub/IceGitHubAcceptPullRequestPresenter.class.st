@@ -141,7 +141,7 @@ IceGitHubAcceptPullRequestPresenter >> typeList [
 	^ typeList
 ]
 
-{ #category : 'specs' }
+{ #category : 'accessing' }
 IceGitHubAcceptPullRequestPresenter >> windowTitle [
 
 	^ 'Accept pull request'

@@ -6,7 +6,7 @@ Class {
 	#tag : 'Common-Fixtures'
 }
 
-{ #category : 'running' }
+{ #category : 'testing' }
 IceUnbornProjectFixture >> isUnbornProjectFixture [
 
 	^ true

@@ -5,7 +5,7 @@ Class {
 	#package : 'Iceberg-Memory'
 }
 
-{ #category : 'API-properties' }
+{ #category : 'API - properties' }
 IceMemoryNoCommit >> properties [
 	^ IceRepositoryProperties
 		fromDictionary: Dictionary new

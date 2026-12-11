@@ -9,7 +9,7 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipResetBranchToThisCommitCommand class >> defaultDescription [
 
 	^ 'Resets the selected branch to the selected commit. It does not modify the working copy (!!).'
@@ -44,7 +44,7 @@ IceTipResetBranchToThisCommitCommand >> iconName [
 	^ #bottom
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipResetBranchToThisCommitCommand >> name [
 
 	^ self context

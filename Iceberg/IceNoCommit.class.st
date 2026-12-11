@@ -53,7 +53,7 @@ IceNoCommit >> commit [
 	^ self
 ]
 
-{ #category : 'API - changes' }
+{ #category : 'API - history' }
 IceNoCommit >> commonAncestorWith: aCommitish [
 
 	^ aCommitish

@@ -151,13 +151,13 @@ IceTipRepairRepositoryDialogPresenter >> selectionChanged: selectedItem [
 
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing - model' }
 IceTipRepairRepositoryDialogPresenter >> setModelBeforeInitialization: anObject [
 
 	model := anObject
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipRepairRepositoryDialogPresenter >> windowTitle [
 
 	^ 'Repair repository'

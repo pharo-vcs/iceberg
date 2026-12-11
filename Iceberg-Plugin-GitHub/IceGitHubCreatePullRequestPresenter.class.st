@@ -440,7 +440,7 @@ IceGitHubCreatePullRequestPresenter >> updatePresenter [
 	bodyText text: self proposedComment
 ]
 
-{ #category : 'specs' }
+{ #category : 'accessing' }
 IceGitHubCreatePullRequestPresenter >> windowTitle [
 
 	^ 'New pull request'

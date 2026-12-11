@@ -56,7 +56,7 @@ IceTipRepairFetchRemoteBranch >> basicExecute [
 	self fetchAllRemotes
 ]
 
-{ #category : 'executing' }
+{ #category : 'private' }
 IceTipRepairFetchRemoteBranch >> finishSuccess [
 	super finishSuccess.
 	Iceberg announcer announce: (IceRepositoryModified for: self repository)

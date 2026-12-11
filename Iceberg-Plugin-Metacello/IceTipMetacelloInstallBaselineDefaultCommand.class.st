@@ -8,7 +8,7 @@ Class {
 	#package : 'Iceberg-Plugin-Metacello'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipMetacelloInstallBaselineDefaultCommand class >> defaultName [
 
 	^ 'Install baseline (default)'

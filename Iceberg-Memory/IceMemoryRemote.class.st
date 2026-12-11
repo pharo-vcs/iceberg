@@ -86,7 +86,7 @@ IceMemoryRemote >> fetchCommitsThat: aBlock [
 					ifAbsent: [ localRepository codeRepository storeVersion: (remoteCodeRepository versionWithInfo: dependencyInfo) ] ] ]
 ]
 
-{ #category : 'private-commits' }
+{ #category : 'private - commits' }
 IceMemoryRemote >> latestCommitsOf: aMCDictionaryRepository [ 
 	
 	^ (aMCDictionaryRepository sortedVersionInfos
@@ -96,7 +96,7 @@ IceMemoryRemote >> latestCommitsOf: aMCDictionaryRepository [
 				aMCDictionaryRepository versionWithInfo: versionInfo ]
 ]
 
-{ #category : 'private-commits' }
+{ #category : 'private - commits' }
 IceMemoryRemote >> latestMCVersionForBranchNamed: aName ifPresent: presentBlock ifAbsent: absentBlock [
 	
 	| latestVersionInfo latestVersion branchCommits |

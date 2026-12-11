@@ -9,7 +9,7 @@ Class {
 	#tag : 'WorkingCopy'
 }
 
-{ #category : 'display' }
+{ #category : 'displaying' }
 IceEmptyWorkingCopy >> description [
 	
 	^ 'Nothing loaded'

@@ -100,7 +100,7 @@ IceTipRemovePackageDialogPresenter >> removeFromRepositoryCheckbox [
 	^ removeFromRepositoryCheckbox
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing - model' }
 IceTipRemovePackageDialogPresenter >> setModelBeforeInitialization: anObject [
 
 	model := anObject
@@ -112,7 +112,7 @@ IceTipRemovePackageDialogPresenter >> unloadFromImageCheckbox [
 	^ unloadFromImageCheckbox
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipRemovePackageDialogPresenter >> windowTitle [
 
 	^ 'Remove Package'

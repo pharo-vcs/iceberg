@@ -35,7 +35,7 @@ IceGitCommit >> ancestorIds: aCollection [
 	ancestorIds := aCollection
 ]
 
-{ #category : 'accessing' }
+{ #category : 'API - history' }
 IceGitCommit >> ancestors [
 	
 	^ ancestorIds collect: [ :each | repository lookupCommit: each ]
@@ -165,7 +165,7 @@ IceGitCommit >> libgitCommit [
 	repository handleLibgitError: [ ^ LGitCommit of: self repositoryHandle fromHexString: self id ]
 ]
 
-{ #category : 'accessing' }
+{ #category : 'API - packages' }
 IceGitCommit >> packageNames [
 	
 	^ self repository commitsInPackageCache

@@ -56,7 +56,7 @@ IceTipCancelBranchPanel >> repository [
 	^ self model repository
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipCancelBranchPanel >> windowIcon [
 
 	^ self icon

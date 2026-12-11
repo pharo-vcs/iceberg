@@ -35,7 +35,7 @@ IceGitScpRemote class >> isSSHUrl: aUrl [
 	^ aUrl beginsWith: 'ssh://'
 ]
 
-{ #category : 'private - patches' }
+{ #category : 'patches' }
 IceGitScpRemote >> httpsUrl [
 	^ 'https://{1}/{2}.git' format: { self host . self projectPath }
 
@@ -53,7 +53,7 @@ IceGitScpRemote >> isSSHUrl: aString [
 	^ self class isSSHUrl: aString
 ]
 
-{ #category : 'private - patches' }
+{ #category : 'private' }
 IceGitScpRemote >> parseUrl [
 	| urlStream restSegments |
 	

@@ -6,13 +6,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipFetchInPullCommand class >> defaultDescription [
 
 	^ 'Fetch from the selected remote'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipFetchInPullCommand class >> defaultName [
 
 	^ 'Fetch'

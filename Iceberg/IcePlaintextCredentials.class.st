@@ -13,12 +13,12 @@ Class {
 	#tag : 'Security'
 }
 
-{ #category : 'printing' }
+{ #category : 'accessing' }
 IcePlaintextCredentials >> description [
 	^ 'User: ' , username
 ]
 
-{ #category : 'printing' }
+{ #category : 'accessing' }
 IcePlaintextCredentials >> hostDescription [
 	^ host
 ]

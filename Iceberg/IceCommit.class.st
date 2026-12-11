@@ -322,7 +322,7 @@ IceCommit >> validateIsBranch [
 	IceNotInBranch signal
 ]
 
-{ #category : 'private - changes' }
+{ #category : 'private - monticello' }
 IceCommit >> versionFor: aPackage [
 	
 	^ IceSavedPackageVersion fromCommit: self package: aPackage

@@ -9,13 +9,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipRefreshCommitCommand class >> defaultDescription [
 
 	^ 'Refresh this change tree'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipRefreshCommitCommand class >> defaultName [
 
 	^ 'Refresh'
@@ -36,7 +36,7 @@ IceTipRefreshCommitCommand >> iconName [
 	^ #refresh
 ]
 
-{ #category : 'accessing' }
+{ #category : 'testing' }
 IceTipRefreshCommitCommand >> shouldBeDisplayedOnRightSideInToolbar [
 
 	^ true

@@ -55,7 +55,7 @@ IceTipDiscardAllChangesPreviewBrowser >> newActionButton [
 		yourself
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipDiscardAllChangesPreviewBrowser >> windowTitle [
 	
 	^ 'Preview Changes to Discard'

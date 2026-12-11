@@ -8,7 +8,7 @@ Class {
 	#package : 'Iceberg-TipUI-SnapshotBrowser'
 }
 
-{ #category : 'default' }
+{ #category : 'defaults' }
 IceSBBrowseMethodInheritanceCommand class >> defaultName [
 
 	^ 'Browse (in image) inheritance'

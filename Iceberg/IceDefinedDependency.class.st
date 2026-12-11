@@ -22,7 +22,7 @@ IceDefinedDependency >> = anObject [
 	^ definition className = anObject definition className
 ]
 
-{ #category : 'dependencies' }
+{ #category : 'adding' }
 IceDefinedDependency >> addTransitiveDependenciesFrom: anIceDiff to: anIceCherrypicker [
 	| asDependencyVisitor |
 	asDependencyVisitor := IceAsDependencyVisitor new.

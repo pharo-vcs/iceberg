@@ -107,7 +107,7 @@ IceTipCherrypickPreviewBrowser >> newActionButton [
 		yourself
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipCherrypickPreviewBrowser >> windowTitle [
 
 	^ 'Preview result of Cherrypick'

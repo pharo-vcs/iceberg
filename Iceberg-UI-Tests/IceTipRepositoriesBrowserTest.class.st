@@ -11,7 +11,7 @@ Class {
 	#tag : 'Browsers'
 }
 
-{ #category : 'factory' }
+{ #category : 'running' }
 IceTipRepositoriesBrowserTest >> newFixture [
 	
 	^ IceSinglePackageFixture inGit

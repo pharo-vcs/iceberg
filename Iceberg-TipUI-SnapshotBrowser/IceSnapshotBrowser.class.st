@@ -502,7 +502,7 @@ IceSnapshotBrowser >> visibleProtocols [
 	^ (methods collect: [ :ea | ea category ]) asSet asSortedCollection
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceSnapshotBrowser >> windowTitle [
 
 	^ 'Snapshot Browser for: ' , (items detect: #isOrganizationDefinition) packageName

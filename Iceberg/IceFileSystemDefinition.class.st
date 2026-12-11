@@ -48,7 +48,7 @@ IceFileSystemDefinition >> path: anObject [
 	path := anObject
 ]
 
-{ #category : 'visiting' }
+{ #category : 'patching' }
 IceFileSystemDefinition >> removeFrom: aVisitor [
 	
 	aVisitor removeFileReferenceInPath: self path

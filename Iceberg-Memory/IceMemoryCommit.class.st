@@ -22,7 +22,7 @@ IceMemoryCommit >> = aCommit [
 	^ self mcCommit dependencies asSet = aCommit mcCommit dependencies asSet
 ]
 
-{ #category : 'accessing' }
+{ #category : 'API - history' }
 IceMemoryCommit >> ancestors [
 	
 	^ self mcCommit info ancestors collect: [ :parentMcCommitInfo | | iceCommit parentMcCommit |
@@ -39,7 +39,7 @@ IceMemoryCommit >> author [
 	^ mcCommit info author
 ]
 
-{ #category : 'private-changes' }
+{ #category : 'private - changes' }
 IceMemoryCommit >> changedPackagesToCommitInfo: aCommit [
 	
 	| otherDependencies |
@@ -51,7 +51,7 @@ IceMemoryCommit >> changedPackagesToCommitInfo: aCommit [
 			collect: [ :each | each package ] as: Array
 ]
 
-{ #category : 'private-changes' }
+{ #category : 'API - changes' }
 IceMemoryCommit >> changesFromCommit: anIceCommit [ 
 
 	^ (anIceCommit changedPackagesToCommitInfo: self)
@@ -78,13 +78,13 @@ IceMemoryCommit >> commonAncestorWithCommit: anIceMemoryCommit [
 		yourself
 ]
 
-{ #category : 'private-monticello' }
+{ #category : 'private - monticello' }
 IceMemoryCommit >> commonMCAncestorWith: anIceMemoryCommit [ 
 	
 	^ mcCommit info commonAncestorWith: anIceMemoryCommit mcCommit info
 ]
 
-{ #category : 'API-tags' }
+{ #category : 'API - tags' }
 IceMemoryCommit >> createTag: aString [ 
 	
 	(self repository hasTagNamed: aString) ifTrue: [ 
@@ -137,19 +137,19 @@ IceMemoryCommit >> mergeWith: anIceMemoryCommit [
 	^ repository workingCopy mergeCommit: anIceMemoryCommit
 ]
 
-{ #category : 'accessing' }
+{ #category : 'API - packages' }
 IceMemoryCommit >> packageNames [
 	
 	^ (mcCommit dependencies collect: [ :each | each package name ]) asArray
 ]
 
-{ #category : 'API-project' }
+{ #category : 'API - project' }
 IceMemoryCommit >> project [
 	
 	^ IceMemoryProject onRepository: self repository commitish: self
 ]
 
-{ #category : 'API-properties' }
+{ #category : 'API - properties' }
 IceMemoryCommit >> properties [
 
 	^ IceRepositoryProperties

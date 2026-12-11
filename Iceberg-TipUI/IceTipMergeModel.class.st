@@ -10,7 +10,7 @@ Class {
 	#tag : 'Model'
 }
 
-{ #category : 'actions' }
+{ #category : 'accessing' }
 IceTipMergeModel >> calculateDiff [
 
 	^ self mergeAction

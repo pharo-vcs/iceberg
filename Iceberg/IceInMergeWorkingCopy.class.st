@@ -9,7 +9,7 @@ Class {
 	#tag : 'WorkingCopy'
 }
 
-{ #category : 'display' }
+{ #category : 'displaying' }
 IceInMergeWorkingCopy >> description [
 	
 	^ ', ' join: (self referenceCommits collect: #description)

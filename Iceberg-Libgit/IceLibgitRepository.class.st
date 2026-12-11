@@ -638,7 +638,7 @@ IceLibgitRepository >> locationIfPresent: aBlock ifAbsent: absentBlock [
 		ifFalse: [ absentBlock value ]
 ]
 
-{ #category : 'API - accessing' }
+{ #category : 'accessing' }
 IceLibgitRepository >> log [
 	^ self logClass for: self
 ]
@@ -649,7 +649,7 @@ IceLibgitRepository >> logClass [
 		detect: [ :each | each isAvailableFor: self ]
 ]
 
-{ #category : 'API - commits' }
+{ #category : 'API - history' }
 IceLibgitRepository >> lookupCommit: commitId ifAbsent: aBlock [
 	^ [ self revparse: commitId ]
 		on: NotFound
@@ -687,13 +687,13 @@ IceLibgitRepository >> mergeBaseBetween: aCommitId and: anotherCommitId [
 			and: (LGitId fromHexString: anotherCommitId)) hexString ]
 ]
 
-{ #category : 'API - accessing' }
+{ #category : 'accessing' }
 IceLibgitRepository >> name [
 
 	^ name ifNil: [ name := self obtainRepositoryName ]
 ]
 
-{ #category : 'API - accessing' }
+{ #category : 'API - history' }
 IceLibgitRepository >> newCommitWalk [
 	^ IceLibgitCommitWalk forRepository: self
 ]
@@ -768,13 +768,13 @@ IceLibgitRepository >> readerClass [
 	^ self properties readerClass
 ]
 
-{ #category : 'API - remotes' }
+{ #category : 'private - remotes' }
 IceLibgitRepository >> remoteAt: aString put: aRemote [
 
 	self handleLibgitError: [ self repositoryHandle addRemote: aRemote name url: aRemote url ]
 ]
 
-{ #category : 'API - remotes' }
+{ #category : 'API - branches' }
 IceLibgitRepository >> remoteBranchNamed: aString ifPresent: presentBlock ifAbsent: absentBlock [
 	
 	self handleLibgitError: [ | branchRef |
@@ -794,7 +794,7 @@ IceLibgitRepository >> remoteNamed: aName ifAbsent: aBlockClosure [
 		do: [ ^ aBlockClosure value ] ]
 ]
 
-{ #category : 'API - remotes' }
+{ #category : 'API - branches' }
 IceLibgitRepository >> remoteTrackedBranches [
 	
 	self handleLibgitError: [

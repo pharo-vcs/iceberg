@@ -54,13 +54,13 @@ IceAbstractCommitWalk >> firstCommit [
 	^ self commitsDo: [ :commit | ^ commit ] 
 ]
 
-{ #category : 'instance creation' }
+{ #category : 'walk definition' }
 IceAbstractCommitWalk >> fromCommit: aCommit [
 
 	self subclassResponsibility
 ]
 
-{ #category : 'instance creation' }
+{ #category : 'walk definition' }
 IceAbstractCommitWalk >> fromTag: anIceTag [ 
 	
 	self subclassResponsibility

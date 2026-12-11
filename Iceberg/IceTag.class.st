@@ -18,7 +18,7 @@ IceTag class >> named: aTagName inRepository: anIceRepository [
 	^ self new name: aTagName; repository: anIceRepository; yourself
 ]
 
-{ #category : 'querying' }
+{ #category : 'accessing' }
 IceTag >> commit [
 	^ commit ifNil: [ commit := self repository peelTag: self ]
 ]
@@ -98,7 +98,7 @@ IceTag >> semanticVersion [
 	^ IceSemanticVersion fromString: name allButFirst
 ]
 
-{ #category : 'querying' }
+{ #category : 'private - monticello' }
 IceTag >> versionFor: package [
 	^ self commit versionFor: package
 ]

@@ -358,7 +358,7 @@ IceTipEditProjectDialogPresenter >> selectedFileFormat [
 	^ formatList selectedItem
 ]
 
-{ #category : 'events' }
+{ #category : 'accessing - model' }
 IceTipEditProjectDialogPresenter >> setModelBeforeInitialization: anObject [
 
 	model := anObject
@@ -407,7 +407,7 @@ Changing the format in here will not migrate your code to another format.
 If you want to migrate your code from Filetree to Tonel, use the migration option in the context menu (Extra >> Convert repository sources to Tonel).'
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipEditProjectDialogPresenter >> windowTitle [
 
 	^ 'Edit Project'

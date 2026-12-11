@@ -9,7 +9,7 @@ Class {
 	#tag : 'Manifest'
 }
 
-{ #category : 'meta-data' }
+{ #category : 'meta data' }
 ManifestIcebergLibgitFiletree class >> description [
 
 	^ 'I contain the libgit binding for the FileTree export format. 

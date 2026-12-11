@@ -30,7 +30,7 @@ IceLibgitFiletreeLogReader >> fileName: aString [
 	fileName := aString
 ]
 
-{ #category : 'utilities' }
+{ #category : 'loading' }
 IceLibgitFiletreeLogReader >> loadDefinitions [
  	| entry segments className classIsMeta entryPath packageIndex |	
 	

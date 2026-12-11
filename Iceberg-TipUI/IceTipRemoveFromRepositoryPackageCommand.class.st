@@ -9,13 +9,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipRemoveFromRepositoryPackageCommand class >> defaultDescription [
 
 	^ 'Removes the current repository from the repository, without removing it from the system'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipRemoveFromRepositoryPackageCommand class >> defaultName [
 
 	^ 'Remove from repository'

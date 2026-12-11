@@ -9,13 +9,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipInspectCommand class >> defaultDescription [
 
 	^ 'Inspect the selected element'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipInspectCommand class >> defaultName [
 
 	^ 'Inspect...'

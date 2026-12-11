@@ -188,7 +188,7 @@ IceRepositoryCreator >> doEnsureProject [
 	self repository workingCopy refreshPackages.
 ]
 
-{ #category : 'API-project' }
+{ #category : 'API - project' }
 IceRepositoryCreator >> ensureProjectFile [
 	ensureProjectFile := true
 ]

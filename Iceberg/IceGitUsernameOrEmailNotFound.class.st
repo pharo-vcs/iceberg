@@ -23,7 +23,7 @@ IceGitUsernameOrEmailNotFound >> acceptError: anObject [
 	anObject visitMissingCredentialsError: self
 ]
 
-{ #category : 'visiting' }
+{ #category : 'testing' }
 IceGitUsernameOrEmailNotFound >> isResumable [
 
 	^ true

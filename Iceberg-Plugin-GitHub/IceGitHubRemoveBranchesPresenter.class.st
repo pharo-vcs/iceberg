@@ -131,7 +131,7 @@ IceGitHubRemoveBranchesPresenter >> triggerAcceptAction [
 	acceptBlock value: selectedItems
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceGitHubRemoveBranchesPresenter >> windowTitle [
 
 	^ 'Select branches to remove on remote {1}' format:

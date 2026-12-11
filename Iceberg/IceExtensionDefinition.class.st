@@ -50,7 +50,7 @@ IceExtensionDefinition >> addToPatcher: aMCPatcher [
 	"Monticello does not reify extensions"
 ]
 
-{ #category : 'visiting' }
+{ #category : 'accessing' }
 IceExtensionDefinition >> contents [
 
 	^ ''

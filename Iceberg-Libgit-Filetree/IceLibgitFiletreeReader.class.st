@@ -76,7 +76,7 @@ IceLibgitFiletreeReader >> iceVersion: anObject [
 					   repository: iceVersion commit repository))) pathString
 ]
 
-{ #category : 'accessing' }
+{ #category : 'loading' }
 IceLibgitFiletreeReader >> loadVersionInfo [
 	^ info := self iceVersion info
 ]

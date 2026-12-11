@@ -155,7 +155,7 @@ IceTipAbstractCredentialsPresenter >> okButton [
 	^ self window buttons first
 ]
 
-{ #category : 'API - opening' }
+{ #category : 'showing' }
 IceTipAbstractCredentialsPresenter >> open [
 
 	self openModal.

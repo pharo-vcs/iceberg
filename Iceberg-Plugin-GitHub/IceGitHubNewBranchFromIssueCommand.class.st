@@ -6,13 +6,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'testing' }
+{ #category : 'defaults' }
 IceGitHubNewBranchFromIssueCommand class >> defaultName [
 
 	^ 'Create new branch for issue...'
 ]
 
-{ #category : 'testing' }
+{ #category : 'accessing - defaults' }
 IceGitHubNewBranchFromIssueCommand class >> defaultToolbarItemName [
 
 	^ 'New issue'
@@ -32,7 +32,7 @@ IceGitHubNewBranchFromIssueCommand >> execute [
 		openDialog
 ]
 
-{ #category : 'testing' }
+{ #category : 'accessing' }
 IceGitHubNewBranchFromIssueCommand >> iconName [
 
 	^ #github

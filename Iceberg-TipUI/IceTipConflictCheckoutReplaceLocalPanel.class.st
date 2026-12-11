@@ -104,13 +104,13 @@ IceTipConflictCheckoutReplaceLocalPanel >> repository [
 	^ self model repository
 ]
 
-{ #category : 'accessing' }
+{ #category : 'validation' }
 IceTipConflictCheckoutReplaceLocalPanel >> validate [
 
 	(self confirmDeletionOf: existingBranch) ifFalse: [ ^ nil ]
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipConflictCheckoutReplaceLocalPanel >> windowIcon [
 
 	^ self icon

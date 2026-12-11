@@ -9,7 +9,7 @@ Class {
 	#package : 'Iceberg-Memory'
 }
 
-{ #category : 'initialize-release' }
+{ #category : 'initialization' }
 IceMemoryCommitWalk >> close [
 	"Nothing to do in memory"
 
@@ -27,13 +27,13 @@ IceMemoryCommitWalk >> fromBranch: aBranch [
 	self fromCommit: aBranch commit
 ]
 
-{ #category : 'instance creation' }
+{ #category : 'walk definition' }
 IceMemoryCommitWalk >> fromCommit: anIceMemoryCommit [ 
 	
 	queue add: anIceMemoryCommit
 ]
 
-{ #category : 'instance creation' }
+{ #category : 'walk definition' }
 IceMemoryCommitWalk >> fromTag: anIceTag [ 
 	self shouldBeImplemented.
 ]

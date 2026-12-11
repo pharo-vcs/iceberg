@@ -6,13 +6,13 @@ Class {
 	#tag : 'Credentials'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipAddTokenCredentialCommand class >> defaultDescription [
 
 	^ 'Add a new token credential'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipAddTokenCredentialCommand class >> defaultName [
 	^ 'Token'
 ]
