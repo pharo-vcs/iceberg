@@ -76,26 +76,26 @@ IceGitHubNewBranchFromIssuePanel >> initializePresenters [
 	super initializePresenters.
 	self initializeCurrentBranchLabel.
 	remoteLabel := self newLabel
-		label: 'Remote';
-		yourself.
+		               label: 'Remote';
+		               yourself.
 	remotePanel := self instantiate: IceTipSelectRemotePresenter on: self selectRemoteModel.
-	remotePanel remoteList
-		whenSelectedItemChangedDo: [ :remoteModel | self useRemote: remoteModel ].
+	"Refreshing the remote list (e.g. after adding a remote) clears the selection first: ignore it."
+	remotePanel remoteList whenSelectedItemChangedDo: [ :remoteModel | remoteModel ifNotNil: [ self useRemote: remoteModel ] ].
 	branchLabel := self newLabel
-		label: 'Issue number';
-		yourself.
+		               label: 'Issue number';
+		               yourself.
 	issueNumberText := self newTextInput
-		placeholder: 'e.g., 123';
-		autoAccept: true;
-		yourself.
+		                   placeholder: 'e.g., 123';
+		                   autoAccept: true;
+		                   yourself.
 	issueLabel := self newLabel
-		label: 'Branch name';
-		yourself.
+		              label: 'Branch name';
+		              yourself.
 	issueText := self newTextInput
-		placeholder: 'Generated-from-title-after-issue-number-is-completed';
-		disable;
-		yourself.
-		
+		             placeholder: 'Generated-from-title-after-issue-number-is-completed';
+		             disable;
+		             yourself.
+
 	issueNumberText whenTextChangedDo: [ :text | self validateIssue: text ]
 ]
 
