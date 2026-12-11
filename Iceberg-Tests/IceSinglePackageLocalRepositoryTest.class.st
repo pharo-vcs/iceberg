@@ -580,12 +580,10 @@ IceSinglePackageLocalRepositoryTest >> testCreateClassInImageMakesChangesContain
 
 { #category : 'tests - changes' }
 IceSinglePackageLocalRepositoryTest >> testCreateClassInImageMakesChangesNonEmpty [
-
 	"This is a Ring working copy"
-	self repository workingCopy
-		createClass: 'IceGeneratedClassForTesting' 
-		inPackage: self packageName1 asSymbol.
-	self deny: self repository workingCopyDiff isEmpty
+
+	self repository workingCopy createClass: 'IceGeneratedClassForTesting' inPackage: self packageName1 asSymbol.
+	self denyEmpty: self repository workingCopyDiff
 ]
 
 { #category : 'tests - changes' }
@@ -673,7 +671,7 @@ IceSinglePackageLocalRepositoryTest >> testListPackagesListExistingPackage [
 { #category : 'tests - changes' }
 IceSinglePackageLocalRepositoryTest >> testNoChangesInImageMakesChangesEmpty [
 
-	self assert: self repository workingCopyDiff isEmpty
+	self assertEmpty: self repository workingCopyDiff
 ]
 
 { #category : 'tests - changes' }
@@ -1090,6 +1088,6 @@ IceSinglePackageLocalRepositoryTest >> testUnloadDoesNotRemovePackage [
 	| package |
 	package := self repository workingCopy packageNamed: self packageName1.
 	package unload.
-	
-	self assert: self repository workingCopyDiff isEmpty
+
+	self assertEmpty: self repository workingCopyDiff
 ]

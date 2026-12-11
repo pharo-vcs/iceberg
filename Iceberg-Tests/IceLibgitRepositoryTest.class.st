@@ -58,7 +58,7 @@ IceLibgitRepositoryTest >> testOutgoingCommitsWithoutCommitIsEmpty [
 			              createNewRepositoryNamed: 'unborn'.
 		repository addRemote: (IceGitRemote name: 'origin' url: 'git@github.com:owner/unborn.git').
 
-		self assert: (repository outgoingCommitsTo: repository remotes first) isEmpty ] ensure: [ directory ensureDeleteAll ]
+		self assertEmpty: (repository outgoingCommitsTo: repository remotes first) ] ensure: [ directory ensureDeleteAll ]
 ]
 
 { #category : 'tests' }

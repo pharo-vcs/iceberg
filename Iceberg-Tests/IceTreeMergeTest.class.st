@@ -111,7 +111,7 @@ IceTreeMergeTest >> testMergeEmptyRootNodesReturnsNewEmptyRootNode [
 	leftTree := rightTree := IceEmptyNode new.
 	mergedTree := IceTreeMerger new merge: leftTree into: rightTree.
 
-	self assert: mergedTree isEmpty.
+	self assertEmpty: mergedTree
 ]
 
 { #category : 'tests - removals' }
@@ -119,27 +119,27 @@ IceTreeMergeTest >> testMergeTwoEqualAdditionsIsNoModification [
 
 	| rightTree leftTree mergedTree operation |
 	leftTree := rightTree := self buildTestTreeWithOperation: (IceAddition definition: (IceTestDefinition named: 'new')).
-	
+
 	mergedTree := IceTreeMerger new merge: leftTree into: rightTree.
 	operation := (mergedTree / 'new') value.
-	
-	self assert: (mergedTree / 'new') isEmpty.
+
+	self assertEmpty: mergedTree / 'new'.
 	self deny: operation isConflict.
-	self deny: operation chosenOperation isModification.
+	self deny: operation chosenOperation isModification
 ]
 
 { #category : 'tests - removals' }
 IceTreeMergeTest >> testMergeTwoEqualRemovalsIsNoModification [
 
 	| rightTree leftTree mergedTree operation |
-	leftTree := rightTree := self buildTestTreeWithOperation: (IceRemoval definition: (IceTestDefinition named: 'old') ).
-	
+	leftTree := rightTree := self buildTestTreeWithOperation: (IceRemoval definition: (IceTestDefinition named: 'old')).
+
 	mergedTree := IceTreeMerger new merge: leftTree into: rightTree.
 	operation := (mergedTree / 'old') value.
-	
-	self assert: (mergedTree / 'old') isEmpty.
+
+	self assertEmpty: mergedTree / 'old'.
 	self deny: operation isConflict.
-	self deny: operation chosenOperation isModification.
+	self deny: operation chosenOperation isModification
 ]
 
 { #category : 'tests - modifications' }
@@ -186,11 +186,11 @@ IceTreeMergeTest >> testMergeTwoModificationsToTheSameDefinitionIsNoModification
 
 	| rightTree leftTree mergedTree operation |
 	leftTree := rightTree := self buildTestTreeWithOperation: (IceModification left: (IceTestDefinition named: 'm1' contents: 'old') right: (IceTestDefinition named: 'm1' contents: 'new')).
-	
+
 	mergedTree := IceTreeMerger new merge: leftTree into: rightTree.
 	operation := (mergedTree / 'm1') value.
-	
-	self assert: (mergedTree / 'm1') isEmpty.
+
+	self assertEmpty: mergedTree / 'm1'.
 	self deny: operation isConflict.
-	self assert: operation chosenOperation isModification.
+	self assert: operation chosenOperation isModification
 ]

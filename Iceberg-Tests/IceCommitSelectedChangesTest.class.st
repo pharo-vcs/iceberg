@@ -94,7 +94,7 @@ IceCommitSelectedChangesTest >> testSelectingOnlyContainersKeepsNoChange [
 		             (self nodeNamed: #IceSelectedChangesPackage).
 		             (self nodeNamed: #IceSelectedChangesClass) }.
 
-	self assert: selection isEmpty
+	self assertEmpty: selection
 ]
 
 { #category : 'accessing' }

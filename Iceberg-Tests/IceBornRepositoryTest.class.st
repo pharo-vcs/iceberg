@@ -133,12 +133,12 @@ IceBornRepositoryTest >> testDeleteTagDoesNotListListsDeletedTag [
 
 	| tagName |
 	self repository head isUnbornBranch ifTrue: [ ^ self skip ].
-	
+
 	tagName := 'new'.
 	self repository createTag: tagName.
-	
+
 	(self repository tagNamed: tagName) delete.
-	self assert: self repository tags isEmpty
+	self assertEmpty: self repository tags
 ]
 
 { #category : 'tests - branch' }
@@ -202,8 +202,8 @@ IceBornRepositoryTest >> testListTagsListsNewTag [
 IceBornRepositoryTest >> testListTagsOfACommitWithNoTagsReturnsEmptyCollection [
 
 	self repository head isUnbornBranch ifTrue: [ ^ self skip ].
-	
-	self assert: self repository headCommit tags isEmpty
+
+	self assertEmpty: self repository headCommit tags
 ]
 
 { #category : 'tests - tags' }
@@ -236,7 +236,7 @@ IceBornRepositoryTest >> testNewBranchWithSlashReferencesCurrentCommitAtBranchTi
 { #category : 'tests - remotes' }
 IceBornRepositoryTest >> testNewRepositoryHasNoRemotes [
 
-	self assert: self repository remotes isEmpty
+	self assertEmpty: self repository remotes
 ]
 
 { #category : 'tests - remotes' }

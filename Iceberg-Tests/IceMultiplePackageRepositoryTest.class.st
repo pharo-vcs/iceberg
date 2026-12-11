@@ -307,12 +307,10 @@ IceMultiplePackageRepositoryTest >> testCommitWithDetachedHeadRaisesException [
 
 { #category : 'tests - changes' }
 IceMultiplePackageRepositoryTest >> testCreateClassInImageInNotManagedPackageKeepChangesEmpty [
-
 	"This is a Ring working copy"
-	self repository workingCopy
-		createClass: 'IceAnotherGeneratedClassForTesting' 
-		inPackage: (self packageName1 , 'NonManaged') asSymbol.
-	self assert: self repository workingCopyDiff isEmpty
+
+	self repository workingCopy createClass: 'IceAnotherGeneratedClassForTesting' inPackage: (self packageName1 , 'NonManaged') asSymbol.
+	self assertEmpty: self repository workingCopyDiff
 ]
 
 { #category : 'tests - changes' }
@@ -334,12 +332,10 @@ IceMultiplePackageRepositoryTest >> testCreateClassInImageMakesChangesContainCla
 
 { #category : 'tests - changes' }
 IceMultiplePackageRepositoryTest >> testCreateClassInImageMakesChangesNonEmpty [
-
 	"This is a Ring working copy"
-	self repository workingCopy
-		createClass: 'IceAnotherGeneratedClassForTesting' 
-		inPackage: self packageName1 asSymbol.
-	self deny: self repository workingCopyDiff isEmpty
+
+	self repository workingCopy createClass: 'IceAnotherGeneratedClassForTesting' inPackage: self packageName1 asSymbol.
+	self denyEmpty: self repository workingCopyDiff
 ]
 
 { #category : 'tests - changes' }
@@ -407,7 +403,7 @@ IceMultiplePackageRepositoryTest >> testListPackagesListExistingPackage [
 { #category : 'tests - changes' }
 IceMultiplePackageRepositoryTest >> testNoChangesInImageMakesChangesEmpty [
 
-	self assert: self repository workingCopyDiff isEmpty
+	self assertEmpty: self repository workingCopyDiff
 ]
 
 { #category : 'tests - changes' }

@@ -203,11 +203,10 @@ IceTipRepositoriesBrowserTest >> testListHasContextMenuHasRepairRepositoryOption
 IceTipRepositoriesBrowserTest >> testListHasContextMenuOnSelection [
 
 	| menu |
-
 	presenter projectsPanelRepositoryList selectIndex: 1.
 	menu := presenter projectsPanelRepositoryList actions.
-	
-	self assert: (menu allCommands select: [ :each | each canBeExecuted ]) isNotEmpty
+
+	self denyEmpty: (menu allCommands select: [ :each | each canBeExecuted ])
 ]
 
 { #category : 'tests - table' }

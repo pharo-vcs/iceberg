@@ -33,8 +33,8 @@ IceSemanticVersionTest >> testEqualityWithAnotherObject [
 
 	| version |
 	version := IceSemanticVersion major: 1 minor: 0 patch: 0.
-	self assert: version = nil equals: false.
-	self assert: version = '1.0.0' equals: false
+	self deny: version = nil.
+	self deny: version = '1.0.0'
 ]
 
 { #category : 'tests' }

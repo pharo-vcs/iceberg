@@ -13,5 +13,6 @@ IceTipCommitBrowserTestWithoutRemoteSetTest >> newFixture [
 
 { #category : 'tests' }
 IceTipCommitBrowserTestWithoutRemoteSetTest >> testPushSettingCheckbox [
-	self assert: presenter commentPanel isPushing equals: false
+
+	self deny: presenter commentPanel isPushing
 ]
