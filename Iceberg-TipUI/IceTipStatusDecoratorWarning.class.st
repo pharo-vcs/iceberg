@@ -7,7 +7,7 @@ Class {
 }
 
 { #category : 'accessing' }
-IceTipStatusDecoratorWarning >> color [
+IceTipStatusDecoratorWarning >> colorRole [
 
-	^ Smalltalk ui theme warningTextColor
+	^ #warning
 ]
