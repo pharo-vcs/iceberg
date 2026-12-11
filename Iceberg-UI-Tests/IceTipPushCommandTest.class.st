@@ -8,32 +8,9 @@ I check when `IceTipPushCommand` can be executed.
 Class {
 	#name : 'IceTipPushCommandTest',
 	#superclass : 'TestCase',
-	#instVars : [
-		'directory',
-		'repository'
-	],
 	#category : 'Iceberg-UI-Tests',
 	#package : 'Iceberg-UI-Tests'
 }
-
-{ #category : 'running' }
-IceTipPushCommandTest >> setUp [
-
-	super setUp.
-	directory := FileLocator temp asFileReference / ('iceberg-push-' , UUID new asString).
-	repository := IceRepositoryCreator new
-		              location: directory;
-		              subdirectory: 'src';
-		              createNewRepositoryNamed: 'push-test'.
-	repository addRemote: (IceGitRemote name: 'origin' url: 'git@github.com:owner/push-test.git')
-]
-
-{ #category : 'running' }
-IceTipPushCommandTest >> tearDown [
-
-	directory ensureDeleteAll.
-	super tearDown
-]
 
 { #category : 'tests' }
 IceTipPushCommandTest >> testCanBeExecutedAfterCommit [
@@ -51,10 +28,13 @@ IceTipPushCommandTest >> testCanBeExecutedAfterCommit [
 { #category : 'tests' }
 IceTipPushCommandTest >> testCannotBeExecutedOnUnbornBranch [
 
-	| command |
-	command := IceTipPushCommand new.
-	command context: (IceTipRepositoryModel on: repository).
+	| fixture command |
+	fixture := IceWithRemoteFixture inGit.
+	fixture setUp.
+	[
+		command := IceTipPushCommand new.
+		command context: (IceTipRepositoryModel on: fixture repository).
 
-	self assert: (command isRepositoryOperational and: [ command repositoryModel hasRemotes ]).
-	self deny: command canBeExecuted
+		self assert: (command isRepositoryOperational and: [ command repositoryModel hasRemotes ]).
+		self deny: command canBeExecuted ] ensure: [ fixture tearDown ]
 ]
