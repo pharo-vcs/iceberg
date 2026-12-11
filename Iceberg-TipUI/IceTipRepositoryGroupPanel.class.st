@@ -142,13 +142,15 @@ IceTipRepositoryGroupPanel >> initializeRepositoryFilter [
 { #category : 'initialization' }
 IceTipRepositoryGroupPanel >> initializeRepositoryList [
 
+	| palette |
+	palette := IceTipColorPalette new.
 	repositoryList
 		showColumnHeaders;
 		beResizable;
 		addColumn: (SpStringTableColumn new
 			title: 'Repositories';
 			evaluated: #description;
-			displayColor: [ :each | each descriptionDecorator color ];
+			displayColor: [ :each | palette colorFor: each descriptionDecorator colorRole ];
 			displayBold: [ :each | each descriptionDecorator isBold ];
 			displayItalic: [ :each | each descriptionDecorator isItalic ];
 			width: 200;
@@ -157,7 +159,7 @@ IceTipRepositoryGroupPanel >> initializeRepositoryList [
 		addColumn: (SpStringTableColumn new
 			title: 'Status';
 			evaluated: #status;
-			displayColor: [ :each | each statusDecorator color ];
+			displayColor: [ :each | palette colorFor: each statusDecorator colorRole ];
 			displayBold: [ :each | each statusDecorator isBold ];
 			displayItalic: [ :each | each statusDecorator isItalic ];
 			width: 200;
