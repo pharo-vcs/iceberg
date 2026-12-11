@@ -8,8 +8,6 @@ IceNonConflictingOperation >> operationIconName [
 
 { #category : '*Iceberg-TipUI' }
 IceNonConflictingOperation >> preferredColor [
-	
-	^ self isResolved
-		ifTrue: [ Color gray ]
-		ifFalse: [ nil ]
+
+	^ self isResolved ifTrue: [ Color gray ]
 ]

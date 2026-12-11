@@ -124,15 +124,15 @@ IceSnapshotBrowser >> classCommentString [
 IceSnapshotBrowser >> classDefinitionString [
 
 	| defs |
-	defs := items select: [:ea | (ea isClassDefinition or: [ea isClassDefinitionExtension])
-			and: [ea className = self classSelection]].
+	defs := items select: [ :ea | (ea isClassDefinition or: [ ea isClassDefinitionExtension ]) and: [ ea className = self classSelection ] ].
 
-	defs isEmpty ifTrue: [^ 'This class is defined elsewhere.'].
+	defs ifEmpty: [ ^ 'This class is defined elsewhere.' ].
 
-	^ String streamContents: [:stream | 
-		defs asArray sort 
-			do: [:ea | ea printDefinitionOn: stream]
-			separatedBy: [stream nextPut: $.; cr] ].
+	^ String streamContents: [ :stream |
+		  defs asArray sort do: [ :ea | ea printDefinitionOn: stream ] separatedBy: [
+			  stream
+				  nextPut: $.;
+				  cr ] ]
 ]
 
 { #category : 'initialization' }
@@ -341,16 +341,17 @@ IceSnapshotBrowser >> isClassSide [
 
 { #category : 'initialization' }
 IceSnapshotBrowser >> metaclassDefinitionString [
+
 	| defs |
-	defs := items select: [:ea | (ea isClassDefinition or: [ea isClassDefinitionExtension])
-			and: [ea className = self classSelection]].
+	defs := items select: [ :ea | (ea isClassDefinition or: [ ea isClassDefinitionExtension ]) and: [ ea className = self classSelection ] ].
 
-	defs isEmpty ifTrue: [^ 'This class is defined elsewhere.'].
+	defs ifEmpty: [ ^ 'This class is defined elsewhere.' ].
 
-	^ String streamContents: [:stream | 
-		defs asArray sort 
-			do: [:ea | ea printClassDefinitionOn: stream]
-			separatedBy: [stream nextPut: $.; cr] ].
+	^ String streamContents: [ :stream |
+		  defs asArray sort do: [ :ea | ea printClassDefinitionOn: stream ] separatedBy: [
+			  stream
+				  nextPut: $.;
+				  cr ] ]
 ]
 
 { #category : 'initialization' }

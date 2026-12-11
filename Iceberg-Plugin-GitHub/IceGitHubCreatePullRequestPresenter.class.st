@@ -353,21 +353,20 @@ IceGitHubCreatePullRequestPresenter >> onAccept: aBlock [
 
 { #category : 'private' }
 IceGitHubCreatePullRequestPresenter >> proposedComment [
+
 	| lines firstLine remainingLines |
-	
 	lines := self lastCommitMessage lines.
 	remainingLines := lines allButFirst.
-	firstLine := lines first size > self class titleSize
-		ifTrue: [ '...', (lines first allButFirst: (self class titleSize - 3)) ]
-		ifFalse: [ nil ].
-		
+	firstLine := lines first size > self class titleSize ifTrue: [ '...' , (lines first allButFirst: self class titleSize - 3) ].
+
 	^ String streamContents: [ :stream |
-		firstLine 
-			ifNotNil: [ stream << firstLine; cr ]
-			ifNil: [ remainingLines ifNotEmpty: [ stream << '...' ] ].
-			remainingLines 
-				do: [ :each | stream << each ]
-				separatedBy: [ stream cr ] ]
+		  firstLine
+			  ifNotNil: [
+				  stream
+					  << firstLine;
+					  cr ]
+			  ifNil: [ remainingLines ifNotEmpty: [ stream << '...' ] ].
+		  remainingLines do: [ :each | stream << each ] separatedBy: [ stream cr ] ]
 ]
 
 { #category : 'private' }
