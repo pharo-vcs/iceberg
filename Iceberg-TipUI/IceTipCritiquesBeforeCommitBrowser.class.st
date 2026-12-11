@@ -108,16 +108,6 @@ IceTipCritiquesBeforeCommitBrowser >> defaultLayout [
 			yourself
 ]
 
-{ #category : 'updating' }
-IceTipCritiquesBeforeCommitBrowser >> disableCommitAfterChanges [
-
-	self withWindowDo: [ :window | 
-		window buttons second 
-			label: 'Commit';
-			enabled: false.
-		window buttons third label: 'Close' ]
-]
-
 { #category : 'actions' }
 IceTipCritiquesBeforeCommitBrowser >> doAutofix [
 
@@ -128,18 +118,16 @@ IceTipCritiquesBeforeCommitBrowser >> doAutofix [
 		 icon: (critique iconNamed: #repair);
 		 description: 'Automatically resolve the issue';
 		 action: [ :crit |
-				 | changesBrowser |
-				 changesBrowser := ((self application toolNamed: #changesBrowser)
-					                    changes: { crit change })
-					                   extent: 500 @ 400;
-					                   yourself.
+			 | changesBrowser |
+			 changesBrowser := ((self application toolNamed: #changesBrowser) changes: { crit change })
+				                   extent: 500 @ 400;
+				                   yourself.
 
-				 changesBrowser openModal
-					 okAction: [
-							 changesBrowser accept.
-							 self disableCommitAfterChanges.
-							 self updatePresenter ];
-					 centered ]) actOnCritic: critique ofEntity: critique entity
+			 changesBrowser openModal
+				 okAction: [
+					 changesBrowser accept.
+					 self updatePresenter ];
+				 centered ]) actOnCritic: critique ofEntity: critique entity
 ]
 
 { #category : 'actions' }

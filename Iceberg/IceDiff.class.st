@@ -121,19 +121,20 @@ IceDiff >> codeSubdirectoryNode [
 ]
 
 { #category : 'copying' }
-IceDiff >> copyWithOnly: aCollection [ 
-	"Answer a copy of me with only the selected operations that change something.
+IceDiff >> copyWithOnly: aCollection [
+	"Answer a copy of me with only the selected nodes that change something.
+	A selected node is found by its path, so a change selected in an earlier diff is found again with its current contents, for example after fixing critiques before committing.
 	A selected node without change of its own (a package or a class around changed methods) stays only to group a selected change below it, so a selection without change gives an empty diff."
-	
-	| treeCopy selectedOperations |
-	selectedOperations := aCollection collect: #value.
-	treeCopy := tree select: [ :node | node hasChanges and: [ selectedOperations includes: node ] ].
-	
+
+	| selectedPaths treeCopy |
+	selectedPaths := aCollection collect: [ :node | node path ] as: Set.
+	treeCopy := tree selectWithPath: [ :operation :path | operation hasChanges and: [ selectedPaths includes: path ] ].
+
 	^ self class new
-		sourceVersion: source;
-		targetVersion: target;
-		diffTree: treeCopy;
-		yourself
+		  sourceVersion: source;
+		  targetVersion: target;
+		  diffTree: treeCopy;
+		  yourself
 ]
 
 { #category : 'accessing' }
