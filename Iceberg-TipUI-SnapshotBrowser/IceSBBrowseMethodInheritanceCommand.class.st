@@ -4,8 +4,9 @@ I am a method to be able to see a method inheritance hierarchy
 Class {
 	#name : 'IceSBBrowseMethodInheritanceCommand',
 	#superclass : 'IceSBBrowserAbstractMethodCommand',
-	#category : 'Iceberg-TipUI-SnapshotBrowser',
-	#package : 'Iceberg-TipUI-SnapshotBrowser'
+	#category : 'Iceberg-TipUI-SnapshotBrowser-Commands',
+	#package : 'Iceberg-TipUI-SnapshotBrowser',
+	#tag : 'Commands'
 }
 
 { #category : 'defaults' }

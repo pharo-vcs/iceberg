@@ -1,8 +1,9 @@
 Class {
 	#name : 'IceConvertFormatActionTest',
 	#superclass : 'IceAbstractTestCase',
-	#category : 'Iceberg-Plugin-Migration-Tests',
-	#package : 'Iceberg-Plugin-Migration-Tests'
+	#category : 'Iceberg-Plugin-Migration-Tests-Tests',
+	#package : 'Iceberg-Plugin-Migration-Tests',
+	#tag : 'Tests'
 }
 
 { #category : 'tests' }

@@ -4,8 +4,9 @@ I am a command to copy the selector of a method in the snapshot browser.
 Class {
 	#name : 'IceSBCopySelectorCommand',
 	#superclass : 'IceSBBrowserAbstractMethodCommand',
-	#category : 'Iceberg-TipUI-SnapshotBrowser',
-	#package : 'Iceberg-TipUI-SnapshotBrowser'
+	#category : 'Iceberg-TipUI-SnapshotBrowser-Commands',
+	#package : 'Iceberg-TipUI-SnapshotBrowser',
+	#tag : 'Commands'
 }
 
 { #category : 'defaults' }

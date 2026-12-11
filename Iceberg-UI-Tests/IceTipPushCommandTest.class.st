@@ -8,8 +8,9 @@ I check when `IceTipPushCommand` can be executed.
 Class {
 	#name : 'IceTipPushCommandTest',
 	#superclass : 'TestCase',
-	#category : 'Iceberg-UI-Tests',
-	#package : 'Iceberg-UI-Tests'
+	#category : 'Iceberg-UI-Tests-Commands',
+	#package : 'Iceberg-UI-Tests',
+	#tag : 'Commands'
 }
 
 { #category : 'tests' }

@@ -1,8 +1,9 @@
 Class {
 	#name : 'IceTipPresenterMetaTest',
 	#superclass : 'TestCase',
-	#category : 'Iceberg-UI-Tests',
-	#package : 'Iceberg-UI-Tests'
+	#category : 'Iceberg-UI-Tests-Meta',
+	#package : 'Iceberg-UI-Tests',
+	#tag : 'Meta'
 }
 
 { #category : 'running' }

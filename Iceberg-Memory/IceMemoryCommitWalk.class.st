@@ -5,8 +5,9 @@ Class {
 		'queue',
 		'hiddenCommits'
 	],
-	#category : 'Iceberg-Memory',
-	#package : 'Iceberg-Memory'
+	#category : 'Iceberg-Memory-Core',
+	#package : 'Iceberg-Memory',
+	#tag : 'Core'
 }
 
 { #category : 'initialization' }

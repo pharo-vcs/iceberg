@@ -1,8 +1,9 @@
 Class {
 	#name : 'IceTipMetacelloInstallCommandBuilder',
 	#superclass : 'Object',
-	#category : 'Iceberg-Plugin-Metacello',
-	#package : 'Iceberg-Plugin-Metacello'
+	#category : 'Iceberg-Plugin-Metacello-Commands',
+	#package : 'Iceberg-Plugin-Metacello',
+	#tag : 'Commands'
 }
 
 { #category : 'builder' }

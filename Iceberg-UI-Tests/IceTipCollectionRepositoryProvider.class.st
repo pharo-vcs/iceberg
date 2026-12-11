@@ -4,8 +4,9 @@ Class {
 	#instVars : [
 		'collection'
 	],
-	#category : 'Iceberg-UI-Tests',
-	#package : 'Iceberg-UI-Tests'
+	#category : 'Iceberg-UI-Tests-Browsers',
+	#package : 'Iceberg-UI-Tests',
+	#tag : 'Browsers'
 }
 
 { #category : 'accessing' }

@@ -4,8 +4,9 @@ Class {
 	#instVars : [
 		'model'
 	],
-	#category : 'Iceberg-TipUI-SnapshotBrowser-Tests',
-	#package : 'Iceberg-TipUI-SnapshotBrowser-Tests'
+	#category : 'Iceberg-TipUI-SnapshotBrowser-Tests-Tests',
+	#package : 'Iceberg-TipUI-SnapshotBrowser-Tests',
+	#tag : 'Tests'
 }
 
 { #category : 'private' }

@@ -1,8 +1,9 @@
 Class {
 	#name : 'IceGitRepositoryTypeTest',
 	#superclass : 'TestCase',
-	#category : 'Iceberg-Tests',
-	#package : 'Iceberg-Tests'
+	#category : 'Iceberg-Tests-Git',
+	#package : 'Iceberg-Tests',
+	#tag : 'Git'
 }
 
 { #category : 'accessing' }

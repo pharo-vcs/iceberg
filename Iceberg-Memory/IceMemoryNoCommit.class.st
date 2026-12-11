@@ -1,8 +1,9 @@
 Class {
 	#name : 'IceMemoryNoCommit',
 	#superclass : 'IceNoCommit',
-	#category : 'Iceberg-Memory',
-	#package : 'Iceberg-Memory'
+	#category : 'Iceberg-Memory-Core',
+	#package : 'Iceberg-Memory',
+	#tag : 'Core'
 }
 
 { #category : 'API - properties' }

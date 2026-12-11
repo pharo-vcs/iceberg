@@ -1,8 +1,9 @@
 Class {
 	#name : 'IceSBLoadProtocolCommand',
 	#superclass : 'IceSnapshotBrowserCommand',
-	#category : 'Iceberg-TipUI-SnapshotBrowser',
-	#package : 'Iceberg-TipUI-SnapshotBrowser'
+	#category : 'Iceberg-TipUI-SnapshotBrowser-Commands',
+	#package : 'Iceberg-TipUI-SnapshotBrowser',
+	#tag : 'Commands'
 }
 
 { #category : 'defaults' }

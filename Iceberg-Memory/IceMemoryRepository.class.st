@@ -9,8 +9,9 @@ Class {
 		'remoteBranchRepository',
 		'tagDictionary'
 	],
-	#category : 'Iceberg-Memory',
-	#package : 'Iceberg-Memory'
+	#category : 'Iceberg-Memory-Core',
+	#package : 'Iceberg-Memory',
+	#tag : 'Core'
 }
 
 { #category : 'examples' }

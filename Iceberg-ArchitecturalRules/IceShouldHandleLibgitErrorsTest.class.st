@@ -1,8 +1,9 @@
 Class {
 	#name : 'IceShouldHandleLibgitErrorsTest',
 	#superclass : 'TestCase',
-	#category : 'Iceberg-ArchitecturalRules',
-	#package : 'Iceberg-ArchitecturalRules'
+	#category : 'Iceberg-ArchitecturalRules-Tests',
+	#package : 'Iceberg-ArchitecturalRules',
+	#tag : 'Tests'
 }
 
 { #category : 'rules' }

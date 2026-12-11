@@ -17,8 +17,9 @@ Class {
 		'commentPresenter',
 		'classDefinitionPresenter'
 	],
-	#category : 'Iceberg-TipUI-SnapshotBrowser',
-	#package : 'Iceberg-TipUI-SnapshotBrowser'
+	#category : 'Iceberg-TipUI-SnapshotBrowser-Browser',
+	#package : 'Iceberg-TipUI-SnapshotBrowser',
+	#tag : 'Browser'
 }
 
 { #category : 'commands' }
