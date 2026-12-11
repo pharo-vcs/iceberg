@@ -1,3 +1,6 @@
+"
+I am the command that opens the selected pull request in the web browser.
+"
 Class {
 	#name : 'IceTipOpenGitHubPullRequestInBrowserCommand',
 	#superclass : 'IceTipCommand',
@@ -6,13 +9,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipOpenGitHubPullRequestInBrowserCommand class >> defaultDescription [
 
 	^ 'Open the Pull Request in your default web browser'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipOpenGitHubPullRequestInBrowserCommand class >> defaultName [
 
 	^ 'Open pull request in GitHub.com'

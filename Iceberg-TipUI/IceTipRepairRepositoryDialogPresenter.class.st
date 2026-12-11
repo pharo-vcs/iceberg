@@ -1,3 +1,16 @@
+"
+I am the dialog that lists the ways to repair a repository in a bad state, such as a detached working copy, and runs the one the user chooses.
+
+## Variables
+
+### Instance variables
+
+- **optionsList** (`SpTablePresenter`): the repair options.
+- **detailPanel** (`SpTextPresenter`): explains the selected option.
+- **model** (`Object`): the repository model to repair.
+- **selectedOption** (`IceTipRepairAction`): the option selected.
+- **reasonPanel** (`SpLabelPresenter`): explains why the repository needs a repair.
+"
 Class {
 	#name : 'IceTipRepairRepositoryDialogPresenter',
 	#superclass : 'IceTipDialogPresenter',
@@ -69,20 +82,18 @@ IceTipRepairRepositoryDialogPresenter >> initializeOptionsList [
 	optionsList
 		hideColumnHeaders;
 		addColumn: (SpCompositeTableColumn new
-				 addColumn: (SpImageTableColumn new
-						  evaluated: #icon;
-						  beNotExpandable;
-						  yourself);
-				 addColumn: (SpStringTableColumn new
-						  evaluated: #title;
-						  yourself);
-				 yourself);
+			 addColumn: (SpImageTableColumn new
+				  evaluated: #icon;
+				  beNotExpandable;
+				  yourself);
+			 addColumn: (SpStringTableColumn new
+				  evaluated: #title;
+				  yourself);
+			 yourself);
 		items: self model availableRepairOptions;
-		whenSelectionChangedDo: [ :selection |
-		self selectionChanged: selection selectedItem ];
+		whenSelectionChangedDo: [ :selection | self selectionChanged: selection selectedItem ];
 		whenActivatedDo: [ :selection | selection ifNotNil: [ self accept ] ].
-	optionsList items isEmpty ifFalse: [
-		optionsList selectItem: optionsList items first ]
+	optionsList items ifNotEmpty: [ optionsList selectItem: optionsList items first ]
 ]
 
 { #category : 'initialization' }
@@ -151,13 +162,13 @@ IceTipRepairRepositoryDialogPresenter >> selectionChanged: selectedItem [
 
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing - model' }
 IceTipRepairRepositoryDialogPresenter >> setModelBeforeInitialization: anObject [
 
 	model := anObject
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipRepairRepositoryDialogPresenter >> windowTitle [
 
 	^ 'Repair repository'

@@ -1,3 +1,6 @@
+"
+I decorate the name of a tag in italic and with a color.
+"
 Class {
 	#name : 'IceTipTagDecorator',
 	#superclass : 'IceTipTextDecorator',

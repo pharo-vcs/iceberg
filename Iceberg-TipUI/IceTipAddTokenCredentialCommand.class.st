@@ -1,3 +1,6 @@
+"
+I am the command of the credentials store browser that adds a token credential for a host.
+"
 Class {
 	#name : 'IceTipAddTokenCredentialCommand',
 	#superclass : 'IceTipAbstractCredentialStoreCommand',
@@ -6,13 +9,13 @@ Class {
 	#tag : 'Credentials'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipAddTokenCredentialCommand class >> defaultDescription [
 
 	^ 'Add a new token credential'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipAddTokenCredentialCommand class >> defaultName [
 	^ 'Token'
 ]

@@ -174,7 +174,7 @@ IceOperation >> name [
 	^ definition name
 ]
 
-{ #category : 'accessing' }
+{ #category : 'printing' }
 IceOperation >> printOn: aStream [
 
 	super printOn: aStream .

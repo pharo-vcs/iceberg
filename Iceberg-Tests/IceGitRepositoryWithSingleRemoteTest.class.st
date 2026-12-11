@@ -12,7 +12,7 @@ IceGitRepositoryWithSingleRemoteTest >> newFixture [
 		remoteBranchName: 'newBranch'
 ]
 
-{ #category : 'running' }
+{ #category : 'tests' }
 IceGitRepositoryWithSingleRemoteTest >> testPushPushesTags [
 
 	"We can only push if the repository is bare"

@@ -77,7 +77,7 @@ IceTipGitRepositoryPanel >> remoteUrl [
 	^ self remoteInputText text asString trimBoth
 ]
 
-{ #category : 'accessing' }
+{ #category : 'validation' }
 IceTipGitRepositoryPanel >> validate [
 
 	| remoteString |
@@ -94,13 +94,13 @@ IceTipGitRepositoryPanel >> validate [
 		'Project location must be defined (if it does not exists, it will be created).'
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipGitRepositoryPanel >> windowIcon [
 
 	^ self iconNamed: #git
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipGitRepositoryPanel >> windowTitle [
 
 	^ 'Clone remote repository'

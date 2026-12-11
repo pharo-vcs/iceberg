@@ -110,7 +110,7 @@ IceTipAddRemoteDialogPresenter >> remoteUrl [
 	^ self urlText text trimBoth
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing - model' }
 IceTipAddRemoteDialogPresenter >> setModelBeforeInitialization: anObject [
 
 	model := anObject
@@ -128,7 +128,7 @@ IceTipAddRemoteDialogPresenter >> urlText [
 	^ urlText
 ]
 
-{ #category : 'actions' }
+{ #category : 'validation' }
 IceTipAddRemoteDialogPresenter >> validate [
 
 	self
@@ -140,7 +140,7 @@ IceTipAddRemoteDialogPresenter >> validate [
 
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipAddRemoteDialogPresenter >> windowTitle [
 
 	^ 'Add remote'

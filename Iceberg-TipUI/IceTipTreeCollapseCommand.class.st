@@ -10,13 +10,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipTreeCollapseCommand class >> defaultDescription [
 
 	^ 'Collapse selected item'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipTreeCollapseCommand class >> defaultName [
 
 	^ 'Collapse'

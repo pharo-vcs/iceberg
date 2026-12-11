@@ -111,7 +111,7 @@ IceTipCredentialsStoreBrowser >> updatePresenter [
 	self refresh
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipCredentialsStoreBrowser >> windowTitle [
 
 	^ model isCurrent

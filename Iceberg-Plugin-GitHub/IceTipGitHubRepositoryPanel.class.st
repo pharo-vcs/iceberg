@@ -16,13 +16,13 @@ IceTipGitHubRepositoryPanel class >> order [
 	^ 100
 ]
 
-{ #category : 'accessing' }
+{ #category : 'actions' }
 IceTipGitHubRepositoryPanel >> configureBuilder: aBuilder [
 
 	aBuilder beGithub
 ]
 
-{ #category : 'querying - github' }
+{ #category : 'querying' }
 IceTipGitHubRepositoryPanel >> getGitHubRepository [
 
 	^ [ [ IceGitHubAPI new
@@ -66,13 +66,13 @@ IceTipGitHubRepositoryPanel >> providerName [
 	^ 'GitHub'
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipGitHubRepositoryPanel >> windowIcon [
 
 	^ (self iconNamed: #github) lighter: 0.50 "just to be sure is visible in all themes"
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipGitHubRepositoryPanel >> windowTitle [
 
 	^ 'Clone from github.com'

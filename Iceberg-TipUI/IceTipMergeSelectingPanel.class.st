@@ -1,3 +1,13 @@
+"
+I am the diff panel of a merge or a cherry-pick, where the user checks the changes to apply and chooses, for each one, the left or the right side.
+
+## Variables
+
+### Instance variables
+
+- **codePanel** (`SpCodePresenter`): shows the code of the selected change.
+- **checkedIceNodes** (`Set` of `IceNode`): the changes checked.
+"
 Class {
 	#name : 'IceTipMergeSelectingPanel',
 	#superclass : 'IceTipDiffPanel',

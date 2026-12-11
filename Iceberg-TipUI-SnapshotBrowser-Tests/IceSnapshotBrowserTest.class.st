@@ -4,8 +4,9 @@ Class {
 	#instVars : [
 		'model'
 	],
-	#category : 'Iceberg-TipUI-SnapshotBrowser-Tests',
-	#package : 'Iceberg-TipUI-SnapshotBrowser-Tests'
+	#category : 'Iceberg-TipUI-SnapshotBrowser-Tests-Tests',
+	#package : 'Iceberg-TipUI-SnapshotBrowser-Tests',
+	#tag : 'Tests'
 }
 
 { #category : 'private' }
@@ -207,7 +208,7 @@ IceSnapshotBrowserTest >> setUp [
 
 ]
 
-{ #category : 'testing' }
+{ #category : 'tests' }
 IceSnapshotBrowserTest >> testCategorySelected [
 	self clickOnListItem: self mockCategoryName.
 	
@@ -218,7 +219,7 @@ IceSnapshotBrowserTest >> testCategorySelected [
 	self assertTextIs: ''.
 ]
 
-{ #category : 'testing' }
+{ #category : 'tests' }
 IceSnapshotBrowserTest >> testClassSelected [
 	self selectMockClassA.
 	
@@ -231,7 +232,7 @@ IceSnapshotBrowserTest >> testClassSelected [
 		equals: self classADefinitionString.
 ]
 
-{ #category : 'testing' }
+{ #category : 'tests' }
 IceSnapshotBrowserTest >> testClassSideClassSelected [
 
 	self selectMockClassA.
@@ -246,7 +247,7 @@ IceSnapshotBrowserTest >> testClassSideClassSelected [
 		equals: self classAclassDefinitionString.
 ]
 
-{ #category : 'testing' }
+{ #category : 'tests' }
 IceSnapshotBrowserTest >> testComment [
 
 	self 
@@ -264,13 +265,13 @@ IceSnapshotBrowserTest >> testComment [
 		equals: self classAComment.
 ]
 
-{ #category : 'testing' }
+{ #category : 'tests' }
 IceSnapshotBrowserTest >> testFourColumns [
 
 	self assert: self presenterLists size equals: 4
 ]
 
-{ #category : 'testing' }
+{ #category : 'tests' }
 IceSnapshotBrowserTest >> testMethodIsCleared [
 	self clickOnListItem: self mockCategoryName.
 	self clickOnListItem: 'MCMockClassA'.
@@ -281,7 +282,7 @@ IceSnapshotBrowserTest >> testMethodIsCleared [
 	self denyAListHasSelection: 'falsehood'.
 ]
 
-{ #category : 'testing' }
+{ #category : 'tests' }
 IceSnapshotBrowserTest >> testMethodSelected [
 	self clickOnListItem: self mockCategoryName.
 	self clickOnListItem: 'MCMockClassA'.
@@ -295,7 +296,7 @@ IceSnapshotBrowserTest >> testMethodSelected [
 	self assertTextIs: self falsehoodMethodSource.
 ]
 
-{ #category : 'testing' }
+{ #category : 'tests' }
 IceSnapshotBrowserTest >> testNoSelection [
 
 	self assertAListMatches: self allCategories.
@@ -305,7 +306,7 @@ IceSnapshotBrowserTest >> testNoSelection [
 
 ]
 
-{ #category : 'testing' }
+{ #category : 'tests' }
 IceSnapshotBrowserTest >> testProtocolIsCleared [
 
 	self clickOnListItem: self mockCategoryName.
@@ -316,7 +317,7 @@ IceSnapshotBrowserTest >> testProtocolIsCleared [
 	self denyAListHasSelection: Protocol unclassified
 ]
 
-{ #category : 'testing' }
+{ #category : 'tests' }
 IceSnapshotBrowserTest >> testProtocolSelected [
 	self clickOnListItem: self mockCategoryName.
 	self clickOnListItem: 'MCMockClassA'.
@@ -329,7 +330,7 @@ IceSnapshotBrowserTest >> testProtocolSelected [
 	self assertTextIs: ''.		
 ]
 
-{ #category : 'testing' }
+{ #category : 'tests' }
 IceSnapshotBrowserTest >> testSwitchClassButton [
 
 	self deny: (self findButtonWithLabel: 'Class') isNil.

@@ -37,8 +37,9 @@ Class {
 		'directory',
 		'command'
 	],
-	#category : 'Iceberg-Tests',
-	#package : 'Iceberg-Tests'
+	#category : 'Iceberg-Tests-Git',
+	#package : 'Iceberg-Tests',
+	#tag : 'Git'
 }
 
 { #category : 'accessing' }
@@ -47,7 +48,7 @@ IceGitCommand class >> gitCommand [
 	^ OSPlatform current isWindows ifTrue: [ 'git' ] ifFalse: [ '/usr/bin/git' ]
 ]
 
-{ #category : 'execute' }
+{ #category : 'execution' }
 IceGitCommand class >> in: directory execute: commandDescription [
 	"See class comments for the specification of possible command descriptions"
 	^ self new 
@@ -57,20 +58,17 @@ IceGitCommand class >> in: directory execute: commandDescription [
 
 ]
 
-{ #category : 'execute' }
+{ #category : 'execution' }
 IceGitCommand class >> preprocess: commandDescription [
-	commandDescription ifNil: [ ^ {} ]. 
-	commandDescription isString ifTrue: [ 
-		(commandDescription beginsWith: '"')
-			ifTrue: [ ^ { self preprocessString: commandDescription } ]
-			ifFalse: [ ^ ' ' split: commandDescription ]].
-	commandDescription isCollection ifTrue: [ 
-		^ commandDescription flatCollect: [ :elem | self preprocess: elem ]].
-	
+
+	commandDescription ifNil: [ ^ {  } ].
+	commandDescription isString ifTrue: [ ^ (commandDescription beginsWith: '"') ifTrue: [ { (self preprocessString: commandDescription) } ] ifFalse: [ ' ' split: commandDescription ] ].
+	commandDescription isCollection ifTrue: [ ^ commandDescription flatCollect: [ :elem | self preprocess: elem ] ].
+
 	self error: ('Unknown argument type in git command: {1}' format: commandDescription)
 ]
 
-{ #category : 'execute' }
+{ #category : 'execution' }
 IceGitCommand class >> preprocessString: commandDescription [
 	^ (commandDescription withoutPrefix: '"') withoutSuffix: '"'
 ]

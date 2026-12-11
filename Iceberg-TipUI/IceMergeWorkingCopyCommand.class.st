@@ -9,7 +9,7 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'execute' }
+{ #category : 'execution' }
 IceMergeWorkingCopyCommand >> execute [
 	| commit |
 	commit := self repository headCommit.

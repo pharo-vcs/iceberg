@@ -8,11 +8,12 @@ Otherwise, libgit errors may be thrown to the user and produce ugly effects. E.g
 Class {
 	#name : 'IceShouldHandleLibgitErrors',
 	#superclass : 'ReAbstractRule',
-	#category : 'Iceberg-ArchitecturalRules',
-	#package : 'Iceberg-ArchitecturalRules'
+	#category : 'Iceberg-ArchitecturalRules-Rules',
+	#package : 'Iceberg-ArchitecturalRules',
+	#tag : 'Rules'
 }
 
-{ #category : 'testing-interest' }
+{ #category : 'testing - interest' }
 IceShouldHandleLibgitErrors class >> checksNode [
 
 	^ true

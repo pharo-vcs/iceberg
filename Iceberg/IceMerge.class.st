@@ -26,7 +26,7 @@ Class {
 	#tag : 'Changes'
 }
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceMerge >> calculateChanges [
 
 	| commonAncestor sourceDiff targetDiff |
@@ -60,7 +60,7 @@ IceMerge >> conflictsDo: aBlockClosure [
 		each isConflict ifTrue: [ aBlockClosure value: each value ] ]
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceMerge >> execute [
 	"at begining of this, there is a possibility that imageCommit needs to be 'fixed' to use."
 	| commitToAdvance |
@@ -162,7 +162,7 @@ IceMerge >> repository: anIceRepository [
 	repository := anIceRepository
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceMerge >> resolveConflicts [
 	self hasConflicts
 		ifTrue: [ | resolved |
@@ -176,7 +176,7 @@ IceMerge >> resolveConflicts [
 				ifFalse: [ IceMergeAborted signal ] ]
 ]
 
-{ #category : 'descriptions' }
+{ #category : 'accessing' }
 IceMerge >> sourceDescription [
 	^ 'Working Copy version: ' , self repository workingCopy description
 ]
@@ -189,7 +189,7 @@ IceMerge >> sourceVersion [
 	^ mergeCommit
 ]
 
-{ #category : 'descriptions' }
+{ #category : 'accessing' }
 IceMerge >> targetDescription [
 	^ 'Merging commit: ' , self sourceVersion description
 ]
@@ -222,7 +222,7 @@ IceMerge >> unresolvedConflictCount [
 		operation isConflict and: [ operation isResolved not ] ]
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceMerge >> updateHead [
 	" 2 - Update HEAD.
 	If the merged commits are from diverging branches, generate a merge commit.
@@ -245,7 +245,7 @@ IceMerge >> updateHead [
 	repository branch commit: commitToAdvance
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceMerge >> updateWorkingCopy [
 
 	" 3 - Load changes in the image.

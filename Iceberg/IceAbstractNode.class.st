@@ -15,13 +15,13 @@ IceAbstractNode class >> isAbstract [
 	^ self == IceAbstractNode
 ]
 
-{ #category : 'accessing' }
+{ #category : 'visiting' }
 IceAbstractNode >> accept: aVisitor [
 
 	^ self subclassResponsibility
 ]
 
-{ #category : 'accessing' }
+{ #category : 'adding' }
 IceAbstractNode >> addTo: anotherNode [
 
 	^ self subclassResponsibility
@@ -36,7 +36,7 @@ IceAbstractNode >> allChildren [
 	^ children
 ]
 
-{ #category : 'accessing' }
+{ #category : 'enumerating' }
 IceAbstractNode >> allChildrenDo: aBlockClosure [
 	"Evaluate aBlockClosure with my direct and indirect children."
 	
@@ -45,7 +45,7 @@ IceAbstractNode >> allChildrenDo: aBlockClosure [
 		each allChildrenDo: aBlockClosure ]
 ]
 
-{ #category : 'accessing' }
+{ #category : 'enumerating' }
 IceAbstractNode >> anySatisfy: aBlockClosure [
 
 	^ self subclassResponsibility
@@ -64,39 +64,39 @@ IceAbstractNode >> childrenDo: aBlockClosure [
 	self children do: aBlockClosure
 ]
 
-{ #category : 'accessing' }
+{ #category : 'enumerating' }
 IceAbstractNode >> collect: aBlockClosure [
 	"Collect the results of aBlockClosure on my value and the values of my children."
 
 	^ self subclassResponsibility
 ]
 
-{ #category : 'accessing' }
+{ #category : 'enumerating' }
 IceAbstractNode >> collectWithPath: aBlockClosure [
 
 	^ self subclassResponsibility
 ]
 
-{ #category : 'accessing' }
+{ #category : 'enumerating' }
 IceAbstractNode >> do: aBlockClosure [
 	"Evaluate aBlockClosure on my value and the values of my children."
 
 	^ self subclassResponsibility
 ]
 
-{ #category : 'accessing' }
+{ #category : 'enumerating' }
 IceAbstractNode >> firstNodeSuchThat: conditionBlock [ 
 	
 	^ self firstNodeSuchThat: conditionBlock ifNone: [ NotFound signalFor: conditionBlock ]
 ]
 
-{ #category : 'accessing' }
+{ #category : 'enumerating' }
 IceAbstractNode >> firstNodeSuchThat: foundBlock ifNone: noneBlock [
 
 	^ self subclassResponsibility
 ]
 
-{ #category : 'accessing' }
+{ #category : 'testing' }
 IceAbstractNode >> hasChanges [
 
 	^ self subclassResponsibility
@@ -108,31 +108,31 @@ IceAbstractNode >> includesKey: anObject [
 	^ self subclassResponsibility
 ]
 
-{ #category : 'accessing' }
+{ #category : 'testing' }
 IceAbstractNode >> isEmpty [
 
 	^ self subclassResponsibility
 ]
 
-{ #category : 'accessing' }
+{ #category : 'testing' }
 IceAbstractNode >> isEmptyNode [
 
 	^ self subclassResponsibility
 ]
 
-{ #category : 'accessing' }
+{ #category : 'testing' }
 IceAbstractNode >> isNotEmpty [
 
 	^ self isEmpty not
 ]
 
-{ #category : 'accessing' }
+{ #category : 'merging' }
 IceAbstractNode >> mergeWith: anotherNode onLeft: leftBlock onRight: rightBlock onMerge: mergeBlock [
 
 	^ self subclassResponsibility
 ]
 
-{ #category : 'accessing' }
+{ #category : 'testing' }
 IceAbstractNode >> notEmpty [
 	self deprecated: 'Use isNotEmpty' in: #Pharo15 transformWith: '`@rec notEmpty' ->  '`@rec isNotEmpty'.
 	^ self isNotEmpty
@@ -151,7 +151,7 @@ IceAbstractNode >> resolve: aRelativePath ifPresent: presentBlock ifAbsent: abse
 	^ self subclassResponsibility
 ]
 
-{ #category : 'accessing' }
+{ #category : 'enumerating' }
 IceAbstractNode >> select: aBlockClosure [
 
 	^ self subclassResponsibility

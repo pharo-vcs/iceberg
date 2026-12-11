@@ -1,3 +1,6 @@
+"
+I am a fixture whose working copy is detached: the code loaded in the image comes from a commit that is not the HEAD of the repository.
+"
 Class {
 	#name : 'IceDetachedWorkingCopyFixture',
 	#superclass : 'IceBasicRepositoryFixture',

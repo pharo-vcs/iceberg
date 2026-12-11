@@ -26,7 +26,7 @@ IceGitLibGitPush >> branch: anIceGitLocalBranch [
 	branch := anIceGitLocalBranch
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceGitLibGitPush >> execute [
 	
 	branch doPushTo: remote

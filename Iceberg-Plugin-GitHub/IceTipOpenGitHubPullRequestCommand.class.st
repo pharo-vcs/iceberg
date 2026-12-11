@@ -12,13 +12,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipOpenGitHubPullRequestCommand class >> defaultDescription [
 
 	^ 'Open the Pull Request review tool'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipOpenGitHubPullRequestCommand class >> defaultName [
 
 	^ 'Review pull request'

@@ -316,13 +316,13 @@ IceCommit >> timeStamp [
 	self subclassResponsibility
 ]
 
-{ #category : 'validating' }
+{ #category : 'validation' }
 IceCommit >> validateIsBranch [
 	"Operation not permitted in a detached commit state"
 	IceNotInBranch signal
 ]
 
-{ #category : 'private - changes' }
+{ #category : 'private - monticello' }
 IceCommit >> versionFor: aPackage [
 	
 	^ IceSavedPackageVersion fromCommit: self package: aPackage

@@ -231,7 +231,7 @@ IceTipCreateTagPanel >> minorButton [
 	^ minorButton
 ]
 
-{ #category : 'accessing' }
+{ #category : 'showing' }
 IceTipCreateTagPanel >> openDialog [
 
 	^ self asDialogWindow
@@ -245,7 +245,7 @@ IceTipCreateTagPanel >> patchButton [
 	^ patchButton
 ]
 
-{ #category : 'accessing' }
+{ #category : 'accessing - model' }
 IceTipCreateTagPanel >> setModelBeforeInitialization: aCommitish [
 
 	self commitish: aCommitish
@@ -269,7 +269,7 @@ IceTipCreateTagPanel >> tagNameLabel [
 	^ tagNameLabel
 ]
 
-{ #category : 'accessing' }
+{ #category : 'validation' }
 IceTipCreateTagPanel >> validate [
 
 	self 
@@ -288,13 +288,13 @@ IceTipCreateTagPanel >> versionPartsOf: aTagName [
 	^ (((aTagName withoutPrefix: 'v') copyUpTo: $-) splitOn: '.') collect: [ :each | NumberParser parse: each onError: [ 0 ] ]
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipCreateTagPanel >> windowIcon [
 
 	^ self iconNamed: #smallNew
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipCreateTagPanel >> windowTitle [
 
 	^ 'New tag of ' , commitishToTag name

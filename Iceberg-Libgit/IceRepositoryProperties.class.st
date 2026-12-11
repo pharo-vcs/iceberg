@@ -108,7 +108,7 @@ IceRepositoryProperties >> contentsString [
 				nextPut: self properties ]
 ]
 
-{ #category : 'initialization-release' }
+{ #category : 'initialization' }
 IceRepositoryProperties >> ensureDefaultProperties [
 	
 	properties at: #format ifAbsentPut: [ 

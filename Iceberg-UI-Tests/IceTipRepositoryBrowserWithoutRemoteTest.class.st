@@ -6,7 +6,7 @@ Class {
 	#tag : 'Browsers'
 }
 
-{ #category : 'factory' }
+{ #category : 'running' }
 IceTipRepositoryBrowserWithoutRemoteTest >> newFixture [
 	
 	^ IceSinglePackageFixture inGit
@@ -27,7 +27,7 @@ IceTipRepositoryBrowserWithoutRemoteTest >> tearDown [
 	super tearDown
 ]
 
-{ #category : 'testing' }
+{ #category : 'tests' }
 IceTipRepositoryBrowserWithoutRemoteTest >> testHasNoFetchButtonOnTheLeft [
 	self
 		deny:
@@ -35,7 +35,7 @@ IceTipRepositoryBrowserWithoutRemoteTest >> testHasNoFetchButtonOnTheLeft [
 				anySatisfy: [ :aButton | aButton label = 'Fetch' ])
 ]
 
-{ #category : 'testing' }
+{ #category : 'tests' }
 IceTipRepositoryBrowserWithoutRemoteTest >> testHasNoPullButtonOnTheLeft [
 	self
 		deny:
@@ -43,7 +43,7 @@ IceTipRepositoryBrowserWithoutRemoteTest >> testHasNoPullButtonOnTheLeft [
 				anySatisfy: [ :aButton | aButton label = 'Pull' ])
 ]
 
-{ #category : 'testing' }
+{ #category : 'tests' }
 IceTipRepositoryBrowserWithoutRemoteTest >> testHasNoPushButtonOnTheLeft [
 	self
 		deny:

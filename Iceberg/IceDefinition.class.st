@@ -134,7 +134,7 @@ IceDefinition >> name: aString [
 	name := aString
 ]
 
-{ #category : 'visiting' }
+{ #category : 'patching' }
 IceDefinition >> removeFrom: aVisitor [
 	
 	self subclassResponsibility

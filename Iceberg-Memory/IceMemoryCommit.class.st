@@ -8,8 +8,9 @@ Class {
 	#instVars : [
 		'mcCommit'
 	],
-	#category : 'Iceberg-Memory',
-	#package : 'Iceberg-Memory'
+	#category : 'Iceberg-Memory-Core',
+	#package : 'Iceberg-Memory',
+	#tag : 'Core'
 }
 
 { #category : 'comparing' }
@@ -22,7 +23,7 @@ IceMemoryCommit >> = aCommit [
 	^ self mcCommit dependencies asSet = aCommit mcCommit dependencies asSet
 ]
 
-{ #category : 'accessing' }
+{ #category : 'API - history' }
 IceMemoryCommit >> ancestors [
 	
 	^ self mcCommit info ancestors collect: [ :parentMcCommitInfo | | iceCommit parentMcCommit |
@@ -39,7 +40,7 @@ IceMemoryCommit >> author [
 	^ mcCommit info author
 ]
 
-{ #category : 'private-changes' }
+{ #category : 'private - changes' }
 IceMemoryCommit >> changedPackagesToCommitInfo: aCommit [
 	
 	| otherDependencies |
@@ -51,7 +52,7 @@ IceMemoryCommit >> changedPackagesToCommitInfo: aCommit [
 			collect: [ :each | each package ] as: Array
 ]
 
-{ #category : 'private-changes' }
+{ #category : 'API - changes' }
 IceMemoryCommit >> changesFromCommit: anIceCommit [ 
 
 	^ (anIceCommit changedPackagesToCommitInfo: self)
@@ -78,13 +79,13 @@ IceMemoryCommit >> commonAncestorWithCommit: anIceMemoryCommit [
 		yourself
 ]
 
-{ #category : 'private-monticello' }
+{ #category : 'private - monticello' }
 IceMemoryCommit >> commonMCAncestorWith: anIceMemoryCommit [ 
 	
 	^ mcCommit info commonAncestorWith: anIceMemoryCommit mcCommit info
 ]
 
-{ #category : 'API-tags' }
+{ #category : 'API - tags' }
 IceMemoryCommit >> createTag: aString [ 
 	
 	(self repository hasTagNamed: aString) ifTrue: [ 
@@ -104,13 +105,11 @@ IceMemoryCommit >> datetime [
 { #category : 'comparing' }
 IceMemoryCommit >> hash [
 
-	self mcCommit dependencies isEmpty ifTrue: [ ^ 0 hash ].
-	self mcCommit dependencies size = 1 ifTrue: [ 
-		^ self mcCommit dependencies anyOne hash ].
-	
+	self mcCommit dependencies ifEmpty: [ ^ 0 hash ].
+	self mcCommit dependencies size = 1 ifTrue: [ ^ self mcCommit dependencies anyOne hash ].
+
 	"Fold only works for collection of >=2 elements"
-	^ (self mcCommit dependencies asArray sort: [ :a :b | a timeStamp > b timeStamp ])
-			fold: [ :a :b | a hash bitXor: b hash ]
+	^ (self mcCommit dependencies asArray sort: [ :a :b | a timeStamp > b timeStamp ]) fold: [ :a :b | a hash bitXor: b hash ]
 ]
 
 { #category : 'accessing' }
@@ -137,19 +136,19 @@ IceMemoryCommit >> mergeWith: anIceMemoryCommit [
 	^ repository workingCopy mergeCommit: anIceMemoryCommit
 ]
 
-{ #category : 'accessing' }
+{ #category : 'API - packages' }
 IceMemoryCommit >> packageNames [
 	
 	^ (mcCommit dependencies collect: [ :each | each package name ]) asArray
 ]
 
-{ #category : 'API-project' }
+{ #category : 'API - project' }
 IceMemoryCommit >> project [
 	
 	^ IceMemoryProject onRepository: self repository commitish: self
 ]
 
-{ #category : 'API-properties' }
+{ #category : 'API - properties' }
 IceMemoryCommit >> properties [
 
 	^ IceRepositoryProperties
@@ -157,7 +156,7 @@ IceMemoryCommit >> properties [
 		commitish: self
 ]
 
-{ #category : 'TOMOVE' }
+{ #category : 'accessing' }
 IceMemoryCommit >> snapshotFor: package [
 
 	^ (self repository mcVersionFor: (self versionFor: package)) snapshot

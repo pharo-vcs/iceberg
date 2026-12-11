@@ -300,7 +300,7 @@ IceTipCritiquesBeforeCommitBrowser >> updateSelectedCritique [
 			browseButton enabled: true ]
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipCritiquesBeforeCommitBrowser >> windowTitle [
 
 	^ 'Critiques for Commit on {1} branch {2}' format: { 

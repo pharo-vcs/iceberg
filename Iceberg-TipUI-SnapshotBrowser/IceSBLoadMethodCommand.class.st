@@ -4,11 +4,12 @@ I am a command to load a method from the Snapshot browser
 Class {
 	#name : 'IceSBLoadMethodCommand',
 	#superclass : 'IceSBBrowserAbstractMethodCommand',
-	#category : 'Iceberg-TipUI-SnapshotBrowser',
-	#package : 'Iceberg-TipUI-SnapshotBrowser'
+	#category : 'Iceberg-TipUI-SnapshotBrowser-Commands',
+	#package : 'Iceberg-TipUI-SnapshotBrowser',
+	#tag : 'Commands'
 }
 
-{ #category : 'default' }
+{ #category : 'defaults' }
 IceSBLoadMethodCommand class >> defaultName [
 
 	^ 'Load method...'

@@ -15,7 +15,7 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceTipCommitAction >> basicExecute [
 	self validateCanCommit.
 	self application
@@ -58,19 +58,19 @@ IceTipCommitAction >> message: anObject [
 	message := anObject
 ]
 
-{ #category : 'validating' }
+{ #category : 'validation' }
 IceTipCommitAction >> validateCanCommit [
 	self validateMessageNotEmpty
 ]
 
-{ #category : 'validating' }
+{ #category : 'validation' }
 IceTipCommitAction >> validateChangeListNotEmpty [
 	"If there are no selected changed, no point on committing :)"
 	
 	items ifEmpty: [ IceNothingToCommit signal ]
 ]
 
-{ #category : 'validating' }
+{ #category : 'validation' }
 IceTipCommitAction >> validateMessageNotEmpty [
 	self message ifEmpty: [ IceNoCommitMessage signal ]
 ]

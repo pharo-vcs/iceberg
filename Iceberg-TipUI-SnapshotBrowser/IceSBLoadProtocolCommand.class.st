@@ -1,11 +1,15 @@
+"
+I am the snapshot browser command that loads the methods of the selected protocol.
+"
 Class {
 	#name : 'IceSBLoadProtocolCommand',
 	#superclass : 'IceSnapshotBrowserCommand',
-	#category : 'Iceberg-TipUI-SnapshotBrowser',
-	#package : 'Iceberg-TipUI-SnapshotBrowser'
+	#category : 'Iceberg-TipUI-SnapshotBrowser-Commands',
+	#package : 'Iceberg-TipUI-SnapshotBrowser',
+	#tag : 'Commands'
 }
 
-{ #category : 'default' }
+{ #category : 'defaults' }
 IceSBLoadProtocolCommand class >> defaultName [
 
 	^ 'Load protocol...'

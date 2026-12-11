@@ -9,13 +9,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipDeleteTagCommand class >> defaultDescription [
 
 	^ 'Delete this tag for this repository'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipDeleteTagCommand class >> defaultName [
 
 	^ 'Delete tag'
@@ -39,7 +39,7 @@ IceTipDeleteTagCommand >> iconName [
 	^ #delete
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceTipDeleteTagCommand >> tagModel [
 
 	^ self item

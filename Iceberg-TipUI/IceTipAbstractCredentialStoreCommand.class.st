@@ -15,7 +15,7 @@ IceTipAbstractCredentialStoreCommand class >> isAbstract [
 	^ self == IceTipAbstractCredentialStoreCommand
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipAbstractCredentialStoreCommand >> iconName [
 
 	^ #add
@@ -27,7 +27,7 @@ IceTipAbstractCredentialStoreCommand >> shouldBeDisplayedOnRightSideInToolbar [
 	^ true
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceTipAbstractCredentialStoreCommand >> store [
 
 	^ self context store

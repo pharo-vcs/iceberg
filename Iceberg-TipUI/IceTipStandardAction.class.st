@@ -26,7 +26,7 @@ IceTipStandardAction >> action: aBlock [
 	actionBlock := aBlock
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceTipStandardAction >> basicExecute [
 	| result |
 
@@ -39,7 +39,7 @@ IceTipStandardAction >> basicExecute [
 	^ result
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceTipStandardAction >> do: aBlock [
 
 	self action: aBlock.

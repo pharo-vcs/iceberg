@@ -1,3 +1,14 @@
+"
+I build the URL of a remote repository from its host, owner and project, with the HTTPS or SSH protocol.
+
+## Variables
+
+### Instance variables
+
+- **host** (`String`): the host of the repository.
+- **protocol** (`IceUrlProtocol`): the protocol of the URL, HTTPS by default.
+- **path** (`String`): the owner and project, as `owner/project`.
+"
 Class {
 	#name : 'IceUrlBuilder',
 	#superclass : 'Object',

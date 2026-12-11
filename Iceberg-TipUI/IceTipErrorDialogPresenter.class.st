@@ -28,7 +28,7 @@ IceTipErrorDialogPresenter class >> defaultPreferredExtent [
 		))
 ]
 
-{ #category : 'initialization' }
+{ #category : 'actions' }
 IceTipErrorDialogPresenter >> accept [
 	
 	self closeWindow.
@@ -89,13 +89,13 @@ IceTipErrorDialogPresenter >> initializePresenters [
 	errorLabel editable: false
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing - model' }
 IceTipErrorDialogPresenter >> setModelBeforeInitialization: aDomainObject [
 
 	self exception: aDomainObject
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipErrorDialogPresenter >> windowTitle [
 
 	^ 'Error'

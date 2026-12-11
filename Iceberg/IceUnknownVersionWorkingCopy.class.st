@@ -1,3 +1,6 @@
+"
+I am the state of a working copy whose loaded commit is not in the repository, for example after the history was rewritten.
+"
 Class {
 	#name : 'IceUnknownVersionWorkingCopy',
 	#superclass : 'IceWorkingCopyState',
@@ -6,7 +9,7 @@ Class {
 	#tag : 'WorkingCopy'
 }
 
-{ #category : 'testing' }
+{ #category : 'displaying' }
 IceUnknownVersionWorkingCopy >> description [
 	
 	^ 'Fetch required. ', self referenceCommit description

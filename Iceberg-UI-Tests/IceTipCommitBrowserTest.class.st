@@ -205,9 +205,9 @@ IceTipCommitBrowserTest >> testSelectAllSelectsEveryChange [
 { #category : 'tests' }
 IceTipCommitBrowserTest >> testUnselectAllLeavesNoChangeSelected [
 
-	self deny: presenter diffPanel selectedItems isEmpty.
+	self denyEmpty: presenter diffPanel selectedItems.
 
 	(IceTipUnselectAllChangesCommand forSpecContext: presenter) execute.
 
-	self assert: presenter diffPanel selectedItems isEmpty
+	self assertEmpty: presenter diffPanel selectedItems
 ]

@@ -9,13 +9,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipDiscardChangesCommand class >> defaultDescription [
 
 	^ 'Discard all changes in this working copy.'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipDiscardChangesCommand class >> defaultName [
 
 	^ 'Discard all'

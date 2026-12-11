@@ -1,3 +1,14 @@
+"
+I am the presenter that chooses a remote of a repository, with a button to add one.
+
+## Variables
+
+### Instance variables
+
+- **remoteList** (`SpDropListPresenter`): the remotes.
+- **addButton** (`SpButtonPresenter`): adds a remote.
+- **model** (`Object`): the repository model whose remotes I list.
+"
 Class {
 	#name : 'IceTipSelectRemotePresenter',
 	#superclass : 'SpPresenter',

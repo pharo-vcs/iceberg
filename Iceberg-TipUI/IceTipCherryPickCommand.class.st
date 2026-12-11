@@ -9,13 +9,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipCherryPickCommand class >> defaultDescription [
 
 	^ 'Cherrypick this commit and apply changes to the working copy'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipCherryPickCommand class >> defaultName [
 
 	^ 'Cherrypick'
@@ -35,7 +35,7 @@ IceTipCherryPickCommand >> execute [
 		open
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceTipCherryPickCommand >> selectedCommitish [
 
 	^ self context selectedCommit entity

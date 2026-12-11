@@ -1,3 +1,6 @@
+"
+I am a local branch of a git repository, read and changed through libgit.
+"
 Class {
 	#name : 'IceGitLocalBranch',
 	#superclass : 'IceLocalBranch',
@@ -49,7 +52,7 @@ IceGitLocalBranch >> commit [
 		^ self repository commitFromGitCommit: gitCommit ]
 ]
 
-{ #category : 'accessing' }
+{ #category : 'API - commits' }
 IceGitLocalBranch >> commit: anIceGitCommit [
 	"Update the branch to point to a commit.
 	If the branch is HEAD, check it out in disk also."
@@ -81,7 +84,7 @@ IceGitLocalBranch >> doPushTo: aRemote [
 		self basicPushTo: aRemote ]
 ]
 
-{ #category : 'file-access' }
+{ #category : 'accessing' }
 IceGitLocalBranch >> fileSystem [
 	
 	^ self commit fileSystem
@@ -93,14 +96,14 @@ IceGitLocalBranch >> gitRef [
 	^ self name
 ]
 
-{ #category : 'private - tracking' }
+{ #category : 'API - remotes' }
 IceGitLocalBranch >> hasUpstream [
 	
 	self upstreamIfNone: [ ^ false ].
 	^ true
 ]
 
-{ #category : 'merging' }
+{ #category : 'API - merging' }
 IceGitLocalBranch >> mergeWithBranch: anIceGitRemoteBranch [ 
 	self shouldBeImplemented.
 ]
@@ -222,13 +225,13 @@ IceGitLocalBranch >> trackedBranch [
 	^ upstream
 ]
 
-{ #category : 'tracking' }
+{ #category : 'API - remotes' }
 IceGitLocalBranch >> tracksRemoteBranch [
 	
 	^ self hasUpstream
 ]
 
-{ #category : 'private - tracking' }
+{ #category : 'API - remotes' }
 IceGitLocalBranch >> upstream [
 	
 	^ self upstreamIfNone: [ IceUpstreamNotConfigured signal ]

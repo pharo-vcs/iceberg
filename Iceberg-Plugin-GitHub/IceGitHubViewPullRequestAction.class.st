@@ -9,7 +9,7 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceGitHubViewPullRequestAction >> basicExecute [
 	credentials := IceGitHubAPI ensureCredentials.
 	

@@ -26,7 +26,7 @@ IceTipAction >> application [
 	^ context application
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceTipAction >> basicExecute [
 	self subclassResponsibility
 
@@ -44,7 +44,7 @@ IceTipAction >> context: aContext [
 	context := aContext
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceTipAction >> execute [
 
 	| result |
@@ -56,7 +56,7 @@ IceTipAction >> execute [
 	^ result.
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceTipAction >> executeWithContext: aContext [
 
 	self context: aContext.

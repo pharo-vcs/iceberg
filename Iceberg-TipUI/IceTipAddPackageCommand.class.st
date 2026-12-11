@@ -9,13 +9,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipAddPackageCommand class >> defaultDescription [
 
 	^ 'Adds an existing package to this repository'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipAddPackageCommand class >> defaultName [
 
 	^ 'Add package'

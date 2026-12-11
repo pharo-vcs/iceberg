@@ -1,3 +1,13 @@
+"
+I am the root of the browsers of the actions on a remote, such as pull and push: I show the history of the operation with the remote to use.
+
+## Variables
+
+### Instance variables
+
+- **remotePanel** (`SpPresenter`): chooses the remote.
+- **remoteLabel** (`SpLabelPresenter`): the label of the remote panel.
+"
 Class {
 	#name : 'IceTipRemoteActionBrowser',
 	#superclass : 'IceTipHistoryActionBrowser',

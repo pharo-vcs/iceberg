@@ -243,13 +243,13 @@ IceTipCommentPanel >> saveOnCommit: aBoolean [
 	IceTipCommitSettings saveImageOnCommit: aBoolean
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing - model' }
 IceTipCommentPanel >> setModelBeforeInitialization: aRepositoryModel [
 
 	repositoryModel := aRepositoryModel
 ]
 
-{ #category : 'specs' }
+{ #category : 'accessing' }
 IceTipCommentPanel >> windowTitle [
 
 	^ 'Comment'

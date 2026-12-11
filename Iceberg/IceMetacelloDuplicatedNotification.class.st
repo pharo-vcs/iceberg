@@ -1,3 +1,12 @@
+"
+I am signaled when Metacello loads a project that is already registered, so Iceberg can choose between the loaded and the incoming one. `MCGitBasedNetworkRepository>>#createIcebergRepositoryFor:` signals me.
+
+## Variables
+
+### Instance variables
+
+- **builder** (`Object`): the builder of the repository being created.
+"
 Class {
 	#name : 'IceMetacelloDuplicatedNotification',
 	#superclass : 'MetacelloAllowProjectUpgrade',
@@ -19,7 +28,7 @@ IceMetacelloDuplicatedNotification >> builder: anObject [
 	builder := anObject
 ]
 
-{ #category : 'accessing' }
+{ #category : 'handling' }
 IceMetacelloDuplicatedNotification >> defaultAction [
     "Default for Upgrade is to allow"
 

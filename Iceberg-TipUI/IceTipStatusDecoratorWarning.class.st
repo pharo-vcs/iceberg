@@ -1,3 +1,6 @@
+"
+I decorate a status that is a warning with a color.
+"
 Class {
 	#name : 'IceTipStatusDecoratorWarning',
 	#superclass : 'IceTipStatusDecorator',

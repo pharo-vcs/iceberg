@@ -1,3 +1,6 @@
+"
+I represent a change to the `.properties` file Cypress keeps at the root of the code directory. `IceWorkingCopy>>#changesTo:` creates me.
+"
 Class {
 	#name : 'IceCypressPropertiesChange',
 	#superclass : 'IceChange',

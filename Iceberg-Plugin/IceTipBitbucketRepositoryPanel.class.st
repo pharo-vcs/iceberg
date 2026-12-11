@@ -27,13 +27,13 @@ IceTipBitbucketRepositoryPanel >> providerName [
 	^ 'Bitbucket'
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipBitbucketRepositoryPanel >> windowIcon [
 
 	^ self iconNamed: #bitbucket
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipBitbucketRepositoryPanel >> windowTitle [
 
 	^ 'Clone from bitbucket.org'

@@ -10,13 +10,13 @@ Class {
 	#tag : 'View'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipOpenCheckUrlCommand class >> defaultDescription [
 
 	^ 'Open a internet browser to look for the url of the check'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipOpenCheckUrlCommand class >> defaultName [
 
 	^ 'Open url'

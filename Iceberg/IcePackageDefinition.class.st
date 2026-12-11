@@ -101,7 +101,7 @@ IcePackageDefinition >> path: aRelativePath [
 	path := aRelativePath
 ]
 
-{ #category : 'operations' }
+{ #category : 'patching' }
 IcePackageDefinition >> removeFrom: aVisitor [ 
 	aVisitor removePackage: self
 ]

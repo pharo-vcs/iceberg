@@ -9,13 +9,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipDeleteRemoteCommand class >> defaultDescription [
 
 	^ 'Delete this remote for this repository'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipDeleteRemoteCommand class >> defaultName [
 
 	^ 'Delete remote'
@@ -39,7 +39,7 @@ IceTipDeleteRemoteCommand >> iconName [
 	^ #delete
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceTipDeleteRemoteCommand >> remoteModel [
 
 	^ self item

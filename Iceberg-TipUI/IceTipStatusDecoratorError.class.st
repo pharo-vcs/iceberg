@@ -1,3 +1,6 @@
+"
+I decorate a status that is an error, in bold and with a color.
+"
 Class {
 	#name : 'IceTipStatusDecoratorError',
 	#superclass : 'IceTipStatusDecorator',

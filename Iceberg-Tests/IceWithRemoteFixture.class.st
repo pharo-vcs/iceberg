@@ -1,3 +1,13 @@
+"
+I am a fixture with a remote and no commit yet.
+
+## Variables
+
+### Instance variables
+
+- **remote** (`IceRemote`): the remote of the repository.
+- **remoteBranchName** (`String`): the name of the branch on the remote.
+"
 Class {
 	#name : 'IceWithRemoteFixture',
 	#superclass : 'IceBasicRepositoryFixture',

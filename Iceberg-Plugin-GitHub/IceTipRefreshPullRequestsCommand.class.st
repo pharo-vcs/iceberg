@@ -12,13 +12,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing' }
+{ #category : 'defaults' }
 IceTipRefreshPullRequestsCommand class >> defaultDescription [
 
 	^ 'Refresh the pull requests availables'
 ]
 
-{ #category : 'accessing' }
+{ #category : 'defaults' }
 IceTipRefreshPullRequestsCommand class >> defaultName [
 
 	^ 'Refresh'
@@ -38,7 +38,7 @@ IceTipRefreshPullRequestsCommand >> iconName [
 	^ #refresh
 ]
 
-{ #category : 'accessing' }
+{ #category : 'testing' }
 IceTipRefreshPullRequestsCommand >> shouldBeDisplayedOnRightSideInToolbar [
 
 	^ true

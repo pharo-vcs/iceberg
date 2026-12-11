@@ -138,7 +138,7 @@ IceBranch >> snapshotFor: anIceSavedPackage [
 	^ self commit snapshotFor: anIceSavedPackage
 ]
 
-{ #category : 'private - changes' }
+{ #category : 'private - monticello' }
 IceBranch >> versionFor: anIcePackage [ 
 	
 	^ self commit versionFor: anIcePackage

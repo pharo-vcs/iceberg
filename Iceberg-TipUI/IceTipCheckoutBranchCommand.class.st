@@ -9,13 +9,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipCheckoutBranchCommand class >> defaultDescription [
 
 	^ 'Checkout a new or existing branch.'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipCheckoutBranchCommand class >> defaultName [
 
 	^ 'Checkout branch'

@@ -1,3 +1,15 @@
+"
+I am a fixture with a repository cloned from a bare repository that plays the remote, so the tests can fetch, pull and push without network.
+
+## Variables
+
+### Instance variables
+
+- **remote** (`IceRemote`): the remote of the cloned repository, pointing to the bare repository.
+- **remoteBranchName** (`String`): the branch of the remote the clone checks out.
+- **repository** (`IceRepository`): the cloned repository.
+- **pushRepository** (`IceRepository`): the bare repository used as remote.
+"
 Class {
 	#name : 'IceClonedFromRemoteFixture',
 	#superclass : 'IceNotYetClonedRepositoryFixture',

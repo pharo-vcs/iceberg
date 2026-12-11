@@ -30,7 +30,7 @@ IceRemoteDesynchronized >> initialize [
 	resumable := false
 ]
 
-{ #category : 'private' }
+{ #category : 'testing' }
 IceRemoteDesynchronized >> isResumable [
 	^ resumable
 ]

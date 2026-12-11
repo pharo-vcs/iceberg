@@ -10,19 +10,19 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipPushCommand class >> defaultDescription [
 
 	^ 'Pushes pending commits to the origin repository (in current branch)'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipPushCommand class >> defaultName [
 
 	^ 'Push'
 ]
 
-{ #category : 'executing' }
+{ #category : 'accessing' }
 IceTipPushCommand >> badge [
 
 	| result |

@@ -25,12 +25,12 @@ IceRepositoryCommand >> beSuccess [
 	success := true
 ]
 
-{ #category : 'execute' }
+{ #category : 'execution' }
 IceRepositoryCommand >> execute [ 
 	self subclassResponsibility
 ]
 
-{ #category : 'execute' }
+{ #category : 'execution' }
 IceRepositoryCommand >> executeWithContext: aContext [
 
 	context := aContext.

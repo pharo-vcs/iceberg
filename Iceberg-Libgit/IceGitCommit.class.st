@@ -1,3 +1,19 @@
+"
+I am a commit of a git repository, read through libgit. I keep the data of the commit, so I can answer it without opening the repository again.
+
+## Variables
+
+### Instance variables
+
+- **id** (`String`): the SHA of the commit.
+- **author** (`String`): the name of the author.
+- **datetime** (`DateAndTime`): the date of the commit.
+- **ancestorIds** (`Collection` of `String`): the SHAs of the parent commits.
+- **comment** (`String`): the commit message.
+- **packageNamesCache** (`Collection` of `String`): the names of the packages of the commit, computed when first asked.
+- **writerClass** (`Class`): the writer of the file format of the commit.
+- **readerClass** (`Class`): the reader of the file format of the commit.
+"
 Class {
 	#name : 'IceGitCommit',
 	#superclass : 'IceCommit',
@@ -35,7 +51,7 @@ IceGitCommit >> ancestorIds: aCollection [
 	ancestorIds := aCollection
 ]
 
-{ #category : 'accessing' }
+{ #category : 'API - history' }
 IceGitCommit >> ancestors [
 	
 	^ ancestorIds collect: [ :each | repository lookupCommit: each ]
@@ -103,7 +119,7 @@ IceGitCommit >> datetime: aDateAndTime [
 	datetime := aDateAndTime
 ]
 
-{ #category : 'accessing - file' }
+{ #category : 'accessing' }
 IceGitCommit >> entryByPath: aString [ 
 	
 	repository handleLibgitError: [ ^ (LGitCommit of: self repositoryHandle fromHexString: self id) entryByPath: aString ]
@@ -122,7 +138,7 @@ IceGitCommit >> fetchPackageNames [
 		thenCollect: [ :each | self writerClass packageNameFromDirectory: each ]
 ]
 
-{ #category : 'accessing - file' }
+{ #category : 'accessing' }
 IceGitCommit >> fileSystem [
 	
 	^ (FileSystem onGitCommit: self libgitCommit) root
@@ -165,7 +181,7 @@ IceGitCommit >> libgitCommit [
 	repository handleLibgitError: [ ^ LGitCommit of: self repositoryHandle fromHexString: self id ]
 ]
 
-{ #category : 'accessing' }
+{ #category : 'API - packages' }
 IceGitCommit >> packageNames [
 	
 	^ self repository commitsInPackageCache
@@ -213,7 +229,7 @@ IceGitCommit >> resetPackageCache [
 	packageNamesCache := nil.
 ]
 
-{ #category : 'TOMOVE' }
+{ #category : 'accessing' }
 IceGitCommit >> snapshotFor: package [ 
 	^ [ (self repository mcVersionFor: (self versionFor: package)) snapshot ]
 		on: IceVersionDoesNotExist 

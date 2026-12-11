@@ -9,7 +9,7 @@ Class {
 	#tag : 'WorkingCopy'
 }
 
-{ #category : 'display' }
+{ #category : 'displaying' }
 IceEmptyWorkingCopy >> description [
 	
 	^ 'Nothing loaded'
@@ -27,7 +27,7 @@ IceEmptyWorkingCopy >> referenceCommit [
 	^ repository head commit
 ]
 
-{ #category : 'validating' }
+{ #category : 'validation' }
 IceEmptyWorkingCopy >> validateCanCommit [
 	
 	"I've no packages loaded. I can always commit.

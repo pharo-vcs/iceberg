@@ -166,7 +166,7 @@ IceGitHubNewBranchFromIssuePanel >> useRemote: aRemoteModel [
 	self validateIssue: issueNumberText text
 ]
 
-{ #category : 'accessing' }
+{ #category : 'validation' }
 IceGitHubNewBranchFromIssuePanel >> validate [
 	
 	self
@@ -182,22 +182,20 @@ IceGitHubNewBranchFromIssuePanel >> validateIssue: aString [
 
 	| number remote |
 	fetched := false.
-	aString trimBoth isEmpty ifTrue: [ ^ self ].
+	aString trimBoth ifEmpty: [ ^ self ].
 	aString isAllDigits ifFalse: [ ^ self ].
 	number := aString asNumber.
 	(issue isNil or: [ (issue at: 'number') ~= number ]) ifFalse: [ ^ self ].
 	remote := self selectRemoteModel remote.
 
 	self wait: 500 milliSeconds thenDo: [
-			[
-				issue := IceGitHubAPI new
-					         beAnonymous;
-					         getIssue: remote owner project: remote projectName number: number.
-				self defer: [ self updateText: (self sanitizeTitle: (issue at: 'title')) ] ]
-				on: IceGitHubError
-				do: [ :e |
-						e messageText = 'Not Found' ifFalse: [ e pass ].
-						self defer: [ self updateText: self unknownTitle ] ] ]
+		[
+			issue := IceGitHubAPI new
+				         beAnonymous;
+				         getIssue: remote owner project: remote projectName number: number.
+			self defer: [ self updateText: (self sanitizeTitle: (issue at: 'title')) ] ] on: IceGitHubError do: [ :e |
+				e messageText = 'Not Found' ifFalse: [ e pass ].
+				self defer: [ self updateText: self unknownTitle ] ] ]
 ]
 
 { #category : 'private' }
@@ -214,7 +212,7 @@ IceGitHubNewBranchFromIssuePanel >> wait: time thenDo: aBlock [
 		forkNamed: 'GitHub issue tracker'
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceGitHubNewBranchFromIssuePanel >> windowTitle [
 
 	^ 'New branch from issue'

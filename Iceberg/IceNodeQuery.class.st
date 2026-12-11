@@ -21,7 +21,7 @@ IceNodeQuery >> className: aString [
 	entityName := aString
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceNodeQuery >> execute [
 	
 	root accept: self

@@ -1,3 +1,6 @@
+"
+I am a fixture with a remote, a local commit not pushed, and the branch tracking its remote branch.
+"
 Class {
 	#name : 'IceWithRemoteAndLocalCommitAndUpstreamFixture',
 	#superclass : 'IceWithRemoteAndLocalCommitFixture',

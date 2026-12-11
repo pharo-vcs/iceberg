@@ -20,7 +20,7 @@ IceGitCommandLinePush >> branch: anIceGitLocalBranch [
 	branch := anIceGitLocalBranch
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceGitCommandLinePush >> execute [
 
 	| args succedded stdOut stdErr |

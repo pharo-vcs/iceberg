@@ -1,3 +1,6 @@
+"
+I am a branch in the tree of the repository browser, and I accept the commands on branches.
+"
 Class {
 	#name : 'IceTipTreeBranch',
 	#superclass : 'IceTipTreeItem',

@@ -51,7 +51,7 @@ IceTipMergePreviewBrowser >> newActionButton [
 		yourself
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipMergePreviewBrowser >> windowTitle [
 
 	^ 'Preview merge of {1}/{2}' format: { 

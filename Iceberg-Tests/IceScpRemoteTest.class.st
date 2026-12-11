@@ -43,34 +43,37 @@ IceScpRemoteTest >> testCanHandleSSHProtocol [
 
 { #category : 'tests' }
 IceScpRemoteTest >> testGitHubURL [
+
 	| remote |
 	remote := IceGitRemote url: 'git@github.com:owner/repo.git'.
-	self 
+	self
 		assert: remote host equals: 'github.com';
 		assert: remote owner equals: 'owner';
-		assert: remote path isEmpty;
-		assert: remote projectName equals: 'repo'.
+		assertEmpty: remote path;
+		assert: remote projectName equals: 'repo'
 ]
 
 { #category : 'tests' }
 IceScpRemoteTest >> testGitoliteURL1 [
+
 	| remote |
 	remote := IceGitRemote url: self gitoliteUrl1.
 	self
 		assert: remote host equals: 'server.bogus.edu';
 		assert: remote owner equals: nil;
-		assert: remote path isEmpty;
+		assertEmpty: remote path;
 		assert: remote projectName equals: 'reponame'
 ]
 
 { #category : 'tests' }
 IceScpRemoteTest >> testGitoliteURL2 [
+
 	| remote |
 	remote := IceGitRemote url: self gitoliteUrl2.
 	self
 		assert: remote host equals: 'server.bogus.edu';
 		assert: remote owner equals: nil;
-		assert: remote path isEmpty;
+		assertEmpty: remote path;
 		assert: remote projectName equals: 'reponame'
 ]
 

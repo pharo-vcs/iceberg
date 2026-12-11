@@ -1,11 +1,21 @@
+"
+I visit a diff and apply its changes to the Ring environment of an `IceRingWorkingCopy`.
+
+## Variables
+
+### Instance variables
+
+- **workingCopy** (`IceRingWorkingCopy`): the working copy I change.
+"
 Class {
 	#name : 'IceRingWorkingCopyChangerVisitor',
 	#superclass : 'IceTreeVisitor',
 	#instVars : [
 		'workingCopy'
 	],
-	#category : 'Iceberg-Memory',
-	#package : 'Iceberg-Memory'
+	#category : 'Iceberg-Memory-Core',
+	#package : 'Iceberg-Memory',
+	#tag : 'Core'
 }
 
 { #category : 'instance creation' }

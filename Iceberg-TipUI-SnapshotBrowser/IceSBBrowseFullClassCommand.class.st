@@ -4,11 +4,12 @@ I am a command used to browse a selected class of the snapshot browser.
 Class {
 	#name : 'IceSBBrowseFullClassCommand',
 	#superclass : 'IceSBBrowserAbstractClassCommand',
-	#category : 'Iceberg-TipUI-SnapshotBrowser',
-	#package : 'Iceberg-TipUI-SnapshotBrowser'
+	#category : 'Iceberg-TipUI-SnapshotBrowser-Commands',
+	#package : 'Iceberg-TipUI-SnapshotBrowser',
+	#tag : 'Commands'
 }
 
-{ #category : 'default' }
+{ #category : 'defaults' }
 IceSBBrowseFullClassCommand class >> defaultName [
 
 	^ 'Browse full'

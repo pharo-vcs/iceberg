@@ -19,17 +19,17 @@ Class {
 	#tag : 'Security'
 }
 
-{ #category : 'printing' }
+{ #category : 'accessing' }
 IceTokenCredentials >> description [
 	^ 'User: ', username
 ]
 
-{ #category : 'printing' }
+{ #category : 'accessing' }
 IceTokenCredentials >> hostDescription [
 	^ host
 ]
 
-{ #category : 'accessing' }
+{ #category : 'testing' }
 IceTokenCredentials >> isPresent [
 	^ self token isNotEmpty
 ]

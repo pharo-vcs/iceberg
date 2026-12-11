@@ -4,11 +4,12 @@ I am a command to browse the hierarchy of a class.
 Class {
 	#name : 'IceSBBrowseHierarchyClassCommand',
 	#superclass : 'IceSBBrowserAbstractClassCommand',
-	#category : 'Iceberg-TipUI-SnapshotBrowser',
-	#package : 'Iceberg-TipUI-SnapshotBrowser'
+	#category : 'Iceberg-TipUI-SnapshotBrowser-Commands',
+	#package : 'Iceberg-TipUI-SnapshotBrowser',
+	#tag : 'Commands'
 }
 
-{ #category : 'default' }
+{ #category : 'defaults' }
 IceSBBrowseHierarchyClassCommand class >> defaultName [
 
 	^ 'Browse hierarchy'

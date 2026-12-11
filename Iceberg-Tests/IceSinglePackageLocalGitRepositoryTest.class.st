@@ -11,7 +11,7 @@ IceSinglePackageLocalGitRepositoryTest >> newFixture [
 	^ IceSinglePackageFixture inGit
 ]
 
-{ #category : 'tests-branch' }
+{ #category : 'tests - branch' }
 IceSinglePackageLocalGitRepositoryTest >> testCreateBranchOnUnknownCommitSignalsUnknownCommitError [
 
 	| unknownCommit |
@@ -21,7 +21,7 @@ IceSinglePackageLocalGitRepositoryTest >> testCreateBranchOnUnknownCommitSignals
 		self fail ] on: IceUnknownCommitError do: [ :error | self assert: error commitId equals: unknownCommit id ]
 ]
 
-{ #category : 'tests-branch' }
+{ #category : 'tests - branch' }
 IceSinglePackageLocalGitRepositoryTest >> testResolveKnownCommitAnswersTheCommit [
 
 	| headCommit |

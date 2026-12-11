@@ -151,7 +151,7 @@ IceTipRepositoriesBrowser >> currentGroupPanel [
 	^ currentGroupPanel ifNil: [ currentGroupPanel := self layout children first ]
 ]
 
-{ #category : 'accessing - ui' }
+{ #category : 'api - focus' }
 IceTipRepositoriesBrowser >> defaultKeyboardFocus [
 
 	^ repositoryNotebook
@@ -166,7 +166,7 @@ IceTipRepositoriesBrowser >> defaultLayout [
 		yourself
 ]
 
-{ #category : 'initialization' }
+{ #category : 'testing' }
 IceTipRepositoriesBrowser >> hasSelectedItem [
 	
 	^ repositoryNotebook selectedPage 
@@ -229,7 +229,7 @@ IceTipRepositoriesBrowser >> projectsPanelRepositoryModels [
 	^ self projectsPanelRepositoryList items
 ]
 
-{ #category : 'private' }
+{ #category : 'accessing' }
 IceTipRepositoriesBrowser >> refresh [
 
 	"In case we added a project that is an a different group than a group we already have, we update the full presenter to refresh the whole notebook."
@@ -300,13 +300,13 @@ IceTipRepositoriesBrowser >> visibleRootCommandsGroup [
 	^ self rootCommandsGroup
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipRepositoriesBrowser >> windowIcon [
 
 	^ self class iconForWorldMenu
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipRepositoriesBrowser >> windowTitle [
 
 	^ 'Repositories'

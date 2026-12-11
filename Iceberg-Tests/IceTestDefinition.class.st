@@ -1,3 +1,12 @@
+"
+I am a definition with a name and text contents, used by the tests of diffs and merges instead of real code definitions.
+
+## Variables
+
+### Instance variables
+
+- **contents** (`String`): the contents compared between versions.
+"
 Class {
 	#name : 'IceTestDefinition',
 	#superclass : 'IceDefinition',
