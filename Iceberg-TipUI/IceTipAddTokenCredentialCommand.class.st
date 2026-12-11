@@ -1,3 +1,6 @@
+"
+I am the command of the credentials store browser that adds a token credential for a host.
+"
 Class {
 	#name : 'IceTipAddTokenCredentialCommand',
 	#superclass : 'IceTipAbstractCredentialStoreCommand',

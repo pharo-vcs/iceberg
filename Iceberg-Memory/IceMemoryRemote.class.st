@@ -1,3 +1,13 @@
+"
+I am a remote of an `IceMemoryRepository`: another repository in memory that I fetch from.
+
+## Variables
+
+### Instance variables
+
+- **remoteRepository** (`IceMemoryRepository`): the repository I point to.
+- **branchRepository** (`MCDictionaryRepository`): the versions of the remote branches I fetched.
+"
 Class {
 	#name : 'IceMemoryRemote',
 	#superclass : 'IceRemote',

@@ -1,3 +1,13 @@
+"
+I am a local branch of an `IceMemoryRepository`.
+
+## Variables
+
+### Instance variables
+
+- **commit** (`IceCommit`): the commit the branch points to.
+- **upstream** (`IceMemoryRemoteBranch`): the remote branch I track, or nil.
+"
 Class {
 	#name : 'IceMemoryLocalBranch',
 	#superclass : 'IceLocalBranch',

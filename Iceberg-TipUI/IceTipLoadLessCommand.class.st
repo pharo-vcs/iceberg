@@ -1,3 +1,6 @@
+"
+I am the history command that shows fewer commits.
+"
 Class {
 	#name : 'IceTipLoadLessCommand',
 	#superclass : 'IceTipRepositoryCommand',

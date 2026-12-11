@@ -1,3 +1,13 @@
+"
+I am a remote tracking branch of an `IceMemoryRepository`.
+
+## Variables
+
+### Instance variables
+
+- **remote** (`IceMemoryRemote`): the remote of the branch.
+- **commit** (`IceMemoryCommit`): the commit the branch points to.
+"
 Class {
 	#name : 'IceMemoryRemoteBranch',
 	#superclass : 'IceRemoteBranch',

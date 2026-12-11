@@ -1,3 +1,6 @@
+"
+I am a fixture with a repository whose project is not configured yet.
+"
 Class {
 	#name : 'IceUnbornProjectFixture',
 	#superclass : 'IceSinglePackageFixture',

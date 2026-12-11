@@ -1,3 +1,6 @@
+"
+I am the command that creates a branch from a GitHub issue, named after its number and title.
+"
 Class {
 	#name : 'IceGitHubNewBranchFromIssueCommand',
 	#superclass : 'IceTipCommand',

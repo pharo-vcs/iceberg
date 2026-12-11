@@ -1,3 +1,13 @@
+"
+I am the browser that previews a cherry-pick, lets the user select the changes to apply and applies them.
+
+## Variables
+
+### Instance variables
+
+- **diffPanel** (`IceTipMergeSelectingPanel`): shows the changes to select.
+- **buttonBar** (`SpButtonBarPresenter`): holds the button that applies the cherry-pick.
+"
 Class {
 	#name : 'IceTipCherrypickPreviewBrowser',
 	#superclass : 'IceTipBrowser',

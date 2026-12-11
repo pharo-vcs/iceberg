@@ -1,3 +1,13 @@
+"
+I walk the history of an `IceMemoryRepository`, from a commit, branch or tag to its ancestors. `IceMemoryRepository>>#newCommitWalk` creates me.
+
+## Variables
+
+### Instance variables
+
+- **queue** (`OrderedCollection` of `IceCommit`): the commits still to visit.
+- **hiddenCommits** (`OrderedCollection` of `IceCommit`): the commits not to answer, set by `uptoCommit:`.
+"
 Class {
 	#name : 'IceMemoryCommitWalk',
 	#superclass : 'IceAbstractCommitWalk',

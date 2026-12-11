@@ -1,3 +1,12 @@
+"
+I am the index of an `IceMemoryRepository`: I keep the package versions of the next commit in memory. `IceMemoryRepository>>#newIndex` creates me.
+
+## Variables
+
+### Instance variables
+
+- **modifiedVersions** (`Set` of `MCVersion`): the package versions to commit.
+"
 Class {
 	#name : 'IceMemoryIndex',
 	#superclass : 'IceIndex',

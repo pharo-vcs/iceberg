@@ -1,3 +1,6 @@
+"
+I am the branch of a git repository that has no commit yet. `IceLibgitRepository>>#lookupHead` answers me.
+"
 Class {
 	#name : 'IceGitUnbornBranch',
 	#superclass : 'IceUnbornBranch',

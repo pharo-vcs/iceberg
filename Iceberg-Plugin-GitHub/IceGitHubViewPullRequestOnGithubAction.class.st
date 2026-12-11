@@ -1,3 +1,13 @@
+"
+I open the pull requests page of a GitHub project in the web browser.
+
+## Variables
+
+### Instance variables
+
+- **organisation** (`String`): the owner of the project on GitHub.
+- **projectName** (`String`): the name of the project on GitHub.
+"
 Class {
 	#name : 'IceGitHubViewPullRequestOnGithubAction',
 	#superclass : 'IceGitHubAction',

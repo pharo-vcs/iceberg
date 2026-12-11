@@ -1,3 +1,17 @@
+"
+I am the dialog shown when a remote branch is checked out while a local branch with the same name exists: the user chooses how to resolve the conflict, and I answer the branch to use.
+
+## Variables
+
+### Instance variables
+
+- **existingBranch** (`IceLocalBranch`): the local branch with the same name.
+- **types** (`Collection`): the ways to resolve the conflict the user can choose.
+- **model** (`Object`): the repository model of the dialog.
+- **reasonPanel** (`SpLabelPresenter`): explains the conflict.
+- **resultBranch** (`IceBranch`): the branch chosen, set when the user accepts.
+- **remoteBranch** (`IceRemoteBranch`): the remote branch to check out.
+"
 Class {
 	#name : 'IceTipBranchConflictResolutionDialog',
 	#superclass : 'IceTipOptionDialogPresenter',

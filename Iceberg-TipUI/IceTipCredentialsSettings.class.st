@@ -1,3 +1,6 @@
+"
+I declare the credentials settings of Iceberg in the settings browser, with a button that opens the credentials store browser.
+"
 Class {
 	#name : 'IceTipCredentialsSettings',
 	#superclass : 'Object',

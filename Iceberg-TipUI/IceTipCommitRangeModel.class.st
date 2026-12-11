@@ -1,3 +1,12 @@
+"
+I am the model of a range of commits, between my commit and another one.
+
+## Variables
+
+### Instance variables
+
+- **toCommit** (`IceCommit`): the commit that ends the range.
+"
 Class {
 	#name : 'IceTipCommitRangeModel',
 	#superclass : 'IceTipCommitishModel',

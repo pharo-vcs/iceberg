@@ -1,3 +1,6 @@
+"
+I add the Metacello commands, such as installing a baseline, to the command groups of the package of a baseline.
+"
 Class {
 	#name : 'IceTipMetacelloInstallCommandBuilder',
 	#superclass : 'Object',

@@ -1,3 +1,6 @@
+"
+I am a local branch of a git repository, read and changed through libgit.
+"
 Class {
 	#name : 'IceGitLocalBranch',
 	#superclass : 'IceLocalBranch',

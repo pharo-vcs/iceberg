@@ -1,3 +1,12 @@
+"
+I provide the repositories of the repositories browser from a collection I am given, so its tests do not list the repositories of the image.
+
+## Variables
+
+### Instance variables
+
+- **collection** (`Collection` of `IceRepository`): the repositories I answer.
+"
 Class {
 	#name : 'IceTipCollectionRepositoryProvider',
 	#superclass : 'Object',

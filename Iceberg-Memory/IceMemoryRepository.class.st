@@ -1,3 +1,17 @@
+"
+I am a repository kept in memory with Monticello repositories instead of git, so tests of Iceberg can run without git and without disk.
+
+## Variables
+
+### Instance variables
+
+- **branchRepository** (`MCRepository`): the versions of the branches.
+- **codeRepository** (`MCRepository`): the versions of the code.
+- **head** (`IceCommitish`): the current branch or commit.
+- **remotes** (`Dictionary` of `IceMemoryRemote`): the remotes, by name.
+- **remoteBranchRepository** (`MCRepository`): the versions of the remote branches.
+- **tagDictionary** (`Dictionary`): the tags, by name.
+"
 Class {
 	#name : 'IceMemoryRepository',
 	#superclass : 'IceRepository',

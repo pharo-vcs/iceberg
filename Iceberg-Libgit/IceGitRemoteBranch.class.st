@@ -1,3 +1,6 @@
+"
+I am a remote tracking branch of a git repository, read through libgit.
+"
 Class {
 	#name : 'IceGitRemoteBranch',
 	#superclass : 'IceRemoteBranch',

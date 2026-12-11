@@ -1,3 +1,25 @@
+"
+I am the dialog that edits the project of a repository: its source directory and its file format.
+
+## Variables
+
+### Instance variables
+
+- **nameInput** (`SpLabelPresenter`): shows the name of the project.
+- **model** (`Object`): the project model to edit.
+- **acceptCallback** (`BlockClosure`): evaluated when the user accepts.
+- **sourceDirectoryTree** (`SpTreeTablePresenter`): the directories of the repository, to choose the source directory.
+- **selectedDirectoryPath** (`RelativePath`): the source directory chosen.
+- **formatList** (`SpDropListPresenter`): the file formats to choose.
+- **formats** (`Collection` of `Class`): the file formats, sorted by description.
+- **defaultFormat** (`Class`): the format selected when the project has none.
+- **messageIcon** (`SpImagePresenter`): the icon of the message.
+- **messageText** (`SpLabelPresenter`): a message about the selection.
+- **removeButton** (`SpButtonPresenter`): removes the selected directory.
+- **addButton** (`SpButtonPresenter`): adds a directory.
+- **tabList** (`SpDropListPresenter`): chooses the page of the dialog.
+- **addTabButton** (`SpButtonPresenter`): adds a page.
+"
 Class {
 	#name : 'IceTipEditProjectDialogPresenter',
 	#superclass : 'IceTipDialogPresenter',

@@ -1,3 +1,6 @@
+"
+I am the command that opens the selected pull request in the web browser.
+"
 Class {
 	#name : 'IceTipOpenGitHubPullRequestInBrowserCommand',
 	#superclass : 'IceTipCommand',

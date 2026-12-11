@@ -1,3 +1,16 @@
+"
+I am the dialog that lists the ways to repair a repository in a bad state, such as a detached working copy, and runs the one the user chooses.
+
+## Variables
+
+### Instance variables
+
+- **optionsList** (`SpTablePresenter`): the repair options.
+- **detailPanel** (`SpTextPresenter`): explains the selected option.
+- **model** (`Object`): the repository model to repair.
+- **selectedOption** (`IceTipRepairAction`): the option selected.
+- **reasonPanel** (`SpLabelPresenter`): explains why the repository needs a repair.
+"
 Class {
 	#name : 'IceTipRepairRepositoryDialogPresenter',
 	#superclass : 'IceTipDialogPresenter',

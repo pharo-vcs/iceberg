@@ -1,3 +1,6 @@
+"
+I am the command of the pull browser that fetches the remote before pulling.
+"
 Class {
 	#name : 'IceTipFetchInPullCommand',
 	#superclass : 'IceTipRepositoryCommand',

@@ -1,3 +1,6 @@
+"
+I am a repository whose methods break or respect the rule `IceShouldHandleLibgitErrors` on purpose, so its tests check what the rule reports.
+"
 Class {
 	#name : 'IceLibgitRuleBreakerRepository',
 	#superclass : 'IceLibgitRepository',

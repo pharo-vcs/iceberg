@@ -1,3 +1,6 @@
+"
+I am the snapshot browser command that loads the methods of the selected protocol.
+"
 Class {
 	#name : 'IceSBLoadProtocolCommand',
 	#superclass : 'IceSnapshotBrowserCommand',

@@ -1,3 +1,12 @@
+"
+I am a working copy that keeps its code in a Ring environment instead of the image, so tests can create and change classes without changing the system.
+
+## Variables
+
+### Instance variables
+
+- **ringEnvironment** (`RGEnvironment`): the environment holding the code of the working copy.
+"
 Class {
 	#name : 'IceRingWorkingCopy',
 	#superclass : 'IceWorkingCopy',

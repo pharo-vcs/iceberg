@@ -1,3 +1,6 @@
+"
+I am the absence of commit in an `IceMemoryRepository`, used before its first commit.
+"
 Class {
 	#name : 'IceMemoryNoCommit',
 	#superclass : 'IceNoCommit',

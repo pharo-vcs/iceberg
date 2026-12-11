@@ -1,3 +1,6 @@
+"
+I am the history command that loads more commits.
+"
 Class {
 	#name : 'IceTipLoadMoreCommand',
 	#superclass : 'IceTipRepositoryCommand',

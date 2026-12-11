@@ -1,3 +1,6 @@
+"
+I build the SSH URLs of remote repositories for `IceUrlBuilder`.
+"
 Class {
 	#name : 'IceSSHProtocol',
 	#superclass : 'IceUrlProtocol',

@@ -1,3 +1,6 @@
+"
+I am the dependency of an extension definition on the class it extends, so cherry-picking an extension also brings that class.
+"
 Class {
 	#name : 'IceExtendedClassDependency',
 	#superclass : 'IceDefinedDependency',

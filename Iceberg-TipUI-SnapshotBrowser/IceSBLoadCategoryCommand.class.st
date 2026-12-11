@@ -1,3 +1,6 @@
+"
+I am the snapshot browser command that loads the methods of the selected class category.
+"
 Class {
 	#name : 'IceSBLoadCategoryCommand',
 	#superclass : 'IceSnapshotBrowserCommand',

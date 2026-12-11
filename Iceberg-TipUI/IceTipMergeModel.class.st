@@ -1,3 +1,13 @@
+"
+I am the model of the preview before a merge: I compute its diff and run it.
+
+## Variables
+
+### Instance variables
+
+- **mergeType** (`IceMergeType`): the kind of merge chosen.
+- **mergeAction** (`IceMerge`): the merge to preview and run.
+"
 Class {
 	#name : 'IceTipMergeModel',
 	#superclass : 'IceTipDiffPreviewModel',

@@ -1,3 +1,17 @@
+"
+I am the root of the repository fixtures of the tests: I know where to put the repository and the names of its project and packages, but I create no repository. Tests create me with `inGit` or `inMemory`, which give me the factory that creates the repositories, and call `setUp` and `tearDown`.
+
+## Variables
+
+### Instance variables
+
+- **factory** (`IceAbstractTestFactory`): creates the repositories and the remotes.
+- **projectName** (`String`): the name of the project.
+- **packageName1** (`String`): the name of the first package.
+- **packageName2** (`String`): the name of the second package.
+- **remoteRepository** (`Object`): the repository playing the remote, created by the factory.
+- **location** (`FileReference`): the directory of the repository.
+"
 Class {
 	#name : 'IceNotYetClonedRepositoryFixture',
 	#superclass : 'Object',

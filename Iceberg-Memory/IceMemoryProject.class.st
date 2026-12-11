@@ -1,3 +1,13 @@
+"
+I am the project of a commit of an `IceMemoryRepository`.
+
+## Variables
+
+### Instance variables
+
+- **repository** (`IceMemoryRepository`): the repository of the project.
+- **commitish** (`IceCommitish`): the version the project is read from.
+"
 Class {
 	#name : 'IceMemoryProject',
 	#superclass : 'Object',
