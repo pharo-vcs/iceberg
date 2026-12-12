@@ -9,14 +9,21 @@ Class {
 	#tag : 'Git'
 }
 
+{ #category : 'fixtures' }
+IceLibgitTonelLogTest class >> classSideMethod [
+	"The method whose definitions the tests look for. Its selector has no method on the instance side."
+
+	^ self
+]
+
 { #category : 'helpers' }
-IceLibgitTonelLogTest >> definitionOf: aSelector inClassNamed: aString meta: aBoolean [
+IceLibgitTonelLogTest >> definitionOf: aSelector meta: aBoolean [
 
 	^ MCMethodDefinition
-		  className: aString
+		  className: self class name
 		  classIsMeta: aBoolean
 		  selector: aSelector
-		  category: #accessing
+		  category: #fixtures
 		  timeStamp: nil
 		  source: aSelector
 ]
@@ -27,23 +34,27 @@ IceLibgitTonelLogTest >> log [
 	^ IceLibgitTonelLog for: IceLibgitRepository new
 ]
 
+{ #category : 'helpers' }
+IceLibgitTonelLogTest >> method [
+
+	^ self class class >> #classSideMethod
+]
+
 { #category : 'tests' }
 IceLibgitTonelLogTest >> testADefinitionOfAnotherSelectorIsNotTheMethod [
 
-	self deny: (self log isDefinition: (self definitionOf: #new inClassNamed: #Object meta: true) of: Object class >> #newFrom:)
+	self deny: (self log isDefinition: (self definitionOf: #anotherSelector meta: true) of: self method)
 ]
 
 { #category : 'tests' }
 IceLibgitTonelLogTest >> testADefinitionOnTheOtherSideThatNoLongerExistsIsNotTheMethod [
-	"A commit can hold the selector on the instance side, where the image no longer has it (Object has no #newFrom:): telling the sides apart must not look it up in the image"
+	"A commit can hold the selector on the instance side, where the image no longer has it: telling the sides apart must not look it up in the image"
 
-	self deny:
-		(self log isDefinition: (self definitionOf: #newFrom: inClassNamed: #Object meta: false) of: Object class >> #newFrom:)
+	self deny: (self log isDefinition: (self definitionOf: #classSideMethod meta: false) of: self method)
 ]
 
 { #category : 'tests' }
 IceLibgitTonelLogTest >> testADefinitionOnTheSameSideIsTheMethod [
 
-	self assert:
-		(self log isDefinition: (self definitionOf: #newFrom: inClassNamed: #Object meta: true) of: Object class >> #newFrom:)
+	self assert: (self log isDefinition: (self definitionOf: #classSideMethod meta: true) of: self method)
 ]
