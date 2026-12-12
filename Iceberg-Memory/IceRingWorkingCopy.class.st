@@ -70,7 +70,7 @@ IceRingWorkingCopy >> createMethod: source extendingClass: aClassName inPackage:
 	| class method package |
 	package := ringEnvironment ensurePackageNamed: packageName.
 	class := ringEnvironment ensureClassNamed: aClassName.
-	method := class ensureLocalMethodNamed: (RBParser parseMethod: source) selector.
+	method := class ensureLocalMethodNamed: (OCParser parseMethod: source) selector.
 	method protocol: '*', packageName.
 	method sourceCode: source.
 	method package: method parent package.
@@ -85,7 +85,7 @@ IceRingWorkingCopy >> createMethod: source inClass: aClassName [
 	
 	| class method |
 	class := ringEnvironment ensureClassNamed: aClassName.
-	method := class ensureLocalMethodNamed: (RBParser parseMethod: source) selector.
+	method := class ensureLocalMethodNamed: (OCParser parseMethod: source) selector.
 	method sourceCode: source.
 	method package: class package.
 	self markAsDirtyPackageNamed: class package name.
@@ -98,7 +98,7 @@ IceRingWorkingCopy >> createMethod: source inClass: aClassName isMeta: aBoolean 
 	class := ringEnvironment ensureClassNamed: aClassName.
 	package := class package.
 	aBoolean ifTrue: [ class := class classSide ].
-	method := class ensureLocalMethodNamed: (RBParser parseMethod: source) selector.
+	method := class ensureLocalMethodNamed: (OCParser parseMethod: source) selector.
 	method sourceCode: source.
 	method package: package.
 	self markAsDirtyPackageNamed: package name.
@@ -110,7 +110,7 @@ IceRingWorkingCopy >> createMethod: source tagged: tagName extendingClass: aClas
 
   	package := ringEnvironment ensurePackageNamed: packageName.
  	class := ringEnvironment ensureClassNamed: aClassName.
- 	method := class ensureLocalMethodNamed: (RBParser parseMethod: source) selector.
+ 	method := class ensureLocalMethodNamed: (OCParser parseMethod: source) selector.
  	method protocol: '*', packageName, '-', tagName.
  	method sourceCode: source.
  	method package: method parent package.

@@ -28,7 +28,7 @@ IceTipPresenterMetaTest >> allMethodsInPresenters [
 IceTipPresenterMetaTest >> allMethodsInPresentersThatMatch: aRBPattern [
 
 	| searcher |
-	searcher := RBParseTreeSearcher new
+	searcher := OCParseTreeSearcher new
 		matches: aRBPattern do: [ :node :answer | true ];
 		yourself.
 
