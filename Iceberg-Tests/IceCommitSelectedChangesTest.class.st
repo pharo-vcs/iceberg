@@ -51,6 +51,19 @@ IceCommitSelectedChangesTest >> tearDown [
 ]
 
 { #category : 'tests' }
+IceCommitSelectedChangesTest >> testCommittingASelectedChangeChangedSinceCommitsItsCurrentVersion [
+	"The commit browser keeps the nodes the user checked, while the code can change before the commit, for example when fixing critiques. The commit takes a new diff, where the checked changes must still be found."
+
+	| selectedNode |
+	selectedNode := self nodeNamed: #foo.
+	self workingCopy createMethod: 'foo ^ 2' inClass: 'IceSelectedChangesClass'.
+
+	self workingCopy commitChanges: (self workingCopy diffToReferenceCommit copyWithOnly: { selectedNode }) withMessage: 'Add foo'.
+
+	self assertEmpty: self workingCopy diffToReferenceCommit
+]
+
+{ #category : 'tests' }
 IceCommitSelectedChangesTest >> testCommittingASelectedChangeCreatesACommit [
 
 	| parent |

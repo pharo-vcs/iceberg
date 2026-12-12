@@ -102,3 +102,9 @@ IceEmptyNode >> select: aBlockClosure [
 	
 	^ self
 ]
+
+{ #category : 'enumerating' }
+IceEmptyNode >> selectWithPath: aBlock [
+
+	^ self
+]

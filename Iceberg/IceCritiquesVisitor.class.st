@@ -49,13 +49,9 @@ IceCritiquesVisitor >> visitDirectoryDefinition: anIceDirectoryDefinition [
 ]
 
 { #category : 'visiting' }
-IceCritiquesVisitor >> visitExtensionDefinition: anIceExtension [ 
-	"^ anIceExtension definition accept: self"
-	| actualClass methods |
-	actualClass := anIceExtension actualClass.
-	methods := actualClass methodsInProtocol: '*', anIceExtension packageName.
-	methods do: [ :method | critiques addAll: method critiques ].
-	
+IceCritiquesVisitor >> visitExtensionDefinition: anIceExtension [
+	"Each extension method is a node of its own, visited only when it is selected: reporting the critiques of every method of the extension here would show the critiques of methods not selected"
+
 	
 ]
 
