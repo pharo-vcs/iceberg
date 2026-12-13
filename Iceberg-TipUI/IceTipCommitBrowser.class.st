@@ -128,7 +128,9 @@ IceTipCommitBrowser >> doCommit [
 		 model: selectedItems
 		 commitModel: self model
 		 acceptBlock: commitBlock
-		 cancelBlock: cancelBlock) openIfCritiques
+		 cancelBlock: cancelBlock)
+		onRefresh: [ self refreshKeepingSelection ];
+		openIfCritiques
 ]
 
 { #category : 'actions' }
@@ -216,6 +218,13 @@ IceTipCommitBrowser >> mainListActions: anActionGroup [
 IceTipCommitBrowser >> refresh [
 
 	diffPanel refresh
+]
+
+{ #category : 'updating' }
+IceTipCommitBrowser >> refreshKeepingSelection [
+
+	self model reset.
+	diffPanel refreshKeepingSelection
 ]
 
 { #category : 'private' }

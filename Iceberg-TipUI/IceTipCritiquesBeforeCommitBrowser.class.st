@@ -14,7 +14,8 @@ Class {
 		'detailPanel',
 		'browseButton',
 		'autofixButton',
-		'onCancelAction'
+		'onCancelAction',
+		'onRefreshAction'
 	],
 	#category : 'Iceberg-TipUI-View-Commit',
 	#package : 'Iceberg-TipUI',
@@ -108,16 +109,6 @@ IceTipCritiquesBeforeCommitBrowser >> defaultLayout [
 			yourself
 ]
 
-{ #category : 'updating' }
-IceTipCritiquesBeforeCommitBrowser >> disableCommitAfterChanges [
-
-	self withWindowDo: [ :window | 
-		window buttons second 
-			label: 'Commit';
-			enabled: false.
-		window buttons third label: 'Close' ]
-]
-
 { #category : 'actions' }
 IceTipCritiquesBeforeCommitBrowser >> doAutofix [
 
@@ -128,18 +119,16 @@ IceTipCritiquesBeforeCommitBrowser >> doAutofix [
 		 icon: (critique iconNamed: #repair);
 		 description: 'Automatically resolve the issue';
 		 action: [ :crit |
-				 | changesBrowser |
-				 changesBrowser := ((self application toolNamed: #changesBrowser)
-					                    changes: { crit change })
-					                   extent: 500 @ 400;
-					                   yourself.
+			 | changesBrowser |
+			 changesBrowser := ((self application toolNamed: #changesBrowser) changes: { crit change })
+				                   extent: 500 @ 400;
+				                   yourself.
 
-				 changesBrowser openModal
-					 okAction: [
-							 changesBrowser accept.
-							 self disableCommitAfterChanges.
-							 self updatePresenter ];
-					 centered ]) actOnCritic: critique ofEntity: critique entity
+			 changesBrowser openModal
+				 okAction: [
+					 changesBrowser accept.
+					 self refreshCritiques ];
+				 centered ]) actOnCritic: critique ofEntity: critique entity
 ]
 
 { #category : 'actions' }
@@ -188,20 +177,20 @@ IceTipCritiquesBeforeCommitBrowser >> initializeDialogWindow: aWindow [
 
 	super initializeDialogWindow: aWindow.
 
-	aWindow initialExtent: 600@400.
+	aWindow initialExtent: 600 @ 400.
 
-	aWindow buttons addFirst: (SpButtonPresenter new 
-		owner: aWindow;
-		label: 'Update';
-		icon: (self iconNamed: #refresh);
-		action: (MessageSend receiver: self selector: #updatePresenter);
-		yourself).
+	aWindow buttons addFirst: (SpButtonPresenter new
+		 owner: aWindow;
+		 label: 'Update';
+		 icon: (self iconNamed: #refresh);
+		 action: (MessageSend receiver: self selector: #refreshCritiques);
+		 yourself).
 
 	aWindow buttons second label: 'Cancel'.
 	aWindow buttons third label: 'Commit'.
-	
-	aWindow 
-		addShortcutWith: [ :action | action 
+
+	aWindow addShortcutWith: [ :action |
+		action
 			shortcutKey: KeyboardKey enter asKeyCombination;
 			action: [ self accept ] ]
 ]
@@ -252,6 +241,13 @@ IceTipCritiquesBeforeCommitBrowser >> onCancel: aFullBlockClosure [
 	onCancelAction := aFullBlockClosure 
 ]
 
+{ #category : 'accessing' }
+IceTipCritiquesBeforeCommitBrowser >> onRefresh: aBlock [
+	"aBlock is evaluated when the code may have changed while I am open, to update the presenter that opened me"
+
+	onRefreshAction := aBlock
+]
+
 { #category : 'actions' }
 IceTipCritiquesBeforeCommitBrowser >> openIfCritiques [
 
@@ -263,6 +259,14 @@ IceTipCritiquesBeforeCommitBrowser >> openIfCritiques [
 		centeredRelativeTo: self window;
 		open
 	
+]
+
+{ #category : 'updating' }
+IceTipCritiquesBeforeCommitBrowser >> refreshCritiques [
+	"The code may have changed since I was opened, by an autofix or in a browser"
+
+	onRefreshAction ifNotNil: [ :action | action value ].
+	self updatePresenter
 ]
 
 { #category : 'accessing - model' }

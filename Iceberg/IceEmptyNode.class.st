@@ -98,7 +98,7 @@ IceEmptyNode >> resolve: aRelativePath ifPresent: presentBlock ifAbsent: absentB
 ]
 
 { #category : 'enumerating' }
-IceEmptyNode >> select: aBlockClosure [ 
-	
+IceEmptyNode >> selectNodes: aBlock [
+
 	^ self
 ]
