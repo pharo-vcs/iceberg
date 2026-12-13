@@ -464,33 +464,15 @@ IceNode >> rootNode [
 ]
 
 { #category : 'enumerating' }
-IceNode >> select: aBlock [
+IceNode >> selectNodes: aBlock [
 
 	| selectedChildren newNode |
-	selectedChildren := self children collect: [ :childNode | 
-		childNode select: aBlock ].
-	
-	((selectedChildren anySatisfy: [ :each | each isEmptyNode not ])
-		or: [ aBlock value: self value ])
-			ifFalse: [ ^ IceEmptyNode new ].
-		
-	newNode := self class value: self value.
-	selectedChildren do: [ :e |
-		e addTo: newNode ].
-	^ newNode
-]
+	selectedChildren := self children collect: [ :childNode | childNode selectNodes: aBlock ].
 
-{ #category : 'enumerating' }
-IceNode >> selectWithPath: aBlock [
-	"Answer a copy of me with the nodes for which aBlock answers true, given their value and their path, and the nodes above them. Selecting by path finds a node again in another tree of the same entities, where values can differ"
-
-	| selectedChildren newNode |
-	selectedChildren := self children collect: [ :childNode | childNode selectWithPath: aBlock ].
-
-	((selectedChildren anySatisfy: [ :each | each isEmptyNode not ]) or: [ aBlock value: self value value: self path ]) ifFalse: [ ^ IceEmptyNode new ].
+	((selectedChildren anySatisfy: [ :childNode | childNode isEmptyNode not ]) or: [ aBlock value: self ]) ifFalse: [ ^ IceEmptyNode new ].
 
 	newNode := self class value: self value.
-	selectedChildren do: [ :each | each addTo: newNode ].
+	selectedChildren do: [ :childNode | childNode addTo: newNode ].
 	^ newNode
 ]
 

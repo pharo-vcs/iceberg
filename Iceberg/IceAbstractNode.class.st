@@ -151,8 +151,16 @@ IceAbstractNode >> resolve: aRelativePath ifPresent: presentBlock ifAbsent: abse
 	^ self subclassResponsibility
 ]
 
-{ #category : 'accessing' }
-IceAbstractNode >> select: aBlockClosure [
+{ #category : 'enumerating' }
+IceAbstractNode >> select: aBlock [
+	"Answer a copy of me with the nodes whose value satisfies aBlock, and the nodes above them"
+
+	^ self selectNodes: [ :node | aBlock value: node value ]
+]
+
+{ #category : 'enumerating' }
+IceAbstractNode >> selectNodes: aBlock [
+	"Answer a copy of me with the nodes that satisfy aBlock, and the nodes above them. Unlike in #select:, aBlock receives the node and not its value, so it can use its path"
 
 	^ self subclassResponsibility
 ]

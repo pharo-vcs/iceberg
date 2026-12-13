@@ -128,7 +128,7 @@ IceDiff >> copyWithOnly: aCollection [
 
 	| selectedPaths treeCopy |
 	selectedPaths := aCollection collect: [ :node | node path ] as: Set.
-	treeCopy := tree selectWithPath: [ :operation :path | operation hasChanges and: [ selectedPaths includes: path ] ].
+	treeCopy := tree selectNodes: [ :node | node value hasChanges and: [ selectedPaths includes: node path ] ].
 
 	^ self class new
 		  sourceVersion: source;
