@@ -189,6 +189,53 @@ IceTipCommitBrowserTest >> testIsNotCommittingUncheckedItems [
 ]
 
 { #category : 'tests' }
+IceTipCommitBrowserTest >> testRefreshKeepingSelectionDoesNotCheckOtherChanges [
+	"m1 was unchecked by the user, and m2 was not there when the user selected the changes"
+
+	| panel shownNames |
+	panel := presenter diffPanel.
+	panel deactivateItem: (panel selectedItems detect: [ :node | node value description = #m1 ]).
+	self workingCopy createMethod: 'm2 ^ 1' inClass: 'TestClass2'.
+
+	presenter refreshKeepingSelection.
+
+	shownNames := panel model tree allChildren collect: [ :node | node value description ].
+	self assert: (shownNames includesAll: #( m1 m2 )).
+	self denyEmpty: panel selectedItems.
+	self deny: (panel selectedItems anySatisfy: [ :node | #( m1 m2 ) includes: node value description ])
+]
+
+{ #category : 'tests' }
+IceTipCommitBrowserTest >> testRefreshKeepingSelectionShowsTheCurrentCode [
+
+	| method |
+	self workingCopy createMethod: 'm1 ^ 43' inClass: 'TestClass2'.
+
+	presenter refreshKeepingSelection.
+
+	method := presenter diffPanel selectedItems detect: [ :node | node value description = #m1 ].
+	self assert: (method value definition sourceCode includesSubstring: '43')
+]
+
+{ #category : 'tests' }
+IceTipCommitBrowserTest >> testRefreshingCritiquesRefreshesTheDiff [
+
+	| refreshed dialog |
+	refreshed := false.
+	dialog := IceTipCritiquesBeforeCommitBrowser
+		          onApplication: presenter application
+		          model: presenter diffPanel selectedItems
+		          commitModel: presenter model
+		          acceptBlock: [ ]
+		          cancelBlock: [ ].
+	dialog onRefresh: [ refreshed := true ].
+
+	dialog refreshCritiques.
+
+	self assert: refreshed
+]
+
+{ #category : 'tests' }
 IceTipCommitBrowserTest >> testSelectAllSelectsEveryChange [
 
 	| changes |

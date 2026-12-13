@@ -74,6 +74,24 @@ IceCommitSelectedChangesTest >> testCommittingASelectedChangeCreatesACommit [
 	self deny: self repository headCommit equals: parent
 ]
 
+{ #category : 'tests' }
+IceCommitSelectedChangesTest >> testCommittingASelectedModificationRemovedSinceCommitsTheRemoval [
+	"The commit takes the current version of what is checked. An autofix can remove a method, so the removal is what must be committed."
+
+	| selectedNode |
+	self repository commitWithMessage: 'Add foo'.
+	self workingCopy createMethod: 'foo ^ 2' inClass: 'IceSelectedChangesClass'.
+	diff := self workingCopy diffToReferenceCommit.
+	selectedNode := self nodeNamed: #foo.
+	self workingCopy removeMethod: 'foo' fromClass: 'IceSelectedChangesClass'.
+
+	self workingCopy commitChanges: (self workingCopy diffToReferenceCommit copyWithOnly: { selectedNode }) withMessage: 'Remove foo'.
+
+	diff := self repository headCommit diffToParent.
+	self assert: (self nodeNamed: #foo) value isRemoval.
+	self assertEmpty: self workingCopy diffToReferenceCommit
+]
+
 { #category : 'tests - errors' }
 IceCommitSelectedChangesTest >> testCommittingOnlyContainersRaisesNothingToCommit [
 
