@@ -1,3 +1,13 @@
+"
+I am the project of a commit of an `IceMemoryRepository`.
+
+## Variables
+
+### Instance variables
+
+- **repository** (`IceMemoryRepository`): the repository of the project.
+- **commitish** (`IceCommitish`): the version the project is read from.
+"
 Class {
 	#name : 'IceMemoryProject',
 	#superclass : 'Object',
@@ -5,8 +15,9 @@ Class {
 		'repository',
 		'commitish'
 	],
-	#category : 'Iceberg-Memory',
-	#package : 'Iceberg-Memory'
+	#category : 'Iceberg-Memory-Core',
+	#package : 'Iceberg-Memory',
+	#tag : 'Core'
 }
 
 { #category : 'instance creation' }
@@ -53,19 +64,19 @@ IceMemoryProject >> isUnbornProject [
 	^ false
 ]
 
-{ #category : 'API-projects' }
+{ #category : 'API - projects' }
 IceMemoryProject >> packageNames [
 	
 	^ commitish packageNames
 ]
 
-{ #category : 'API-projects' }
+{ #category : 'API - projects' }
 IceMemoryProject >> packages [
 	
 	^ commitish packages
 ]
 
-{ #category : 'API-packages' }
+{ #category : 'API - packages' }
 IceMemoryProject >> packagesFrom: anIceMemoryCommit [
 
 	^ anIceMemoryCommit packages

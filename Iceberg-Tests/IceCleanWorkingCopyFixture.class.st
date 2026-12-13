@@ -1,3 +1,6 @@
+"
+I am a fixture with a repository whose working copy has no change compared to its HEAD commit.
+"
 Class {
 	#name : 'IceCleanWorkingCopyFixture',
 	#superclass : 'IceBasicRepositoryFixture',

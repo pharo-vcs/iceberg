@@ -134,7 +134,7 @@ IceTipCheckoutPreviewBrowser >> selectedCheckoutStrategy [
 	^ selectedCheckoutStrategy
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipCheckoutPreviewBrowser >> windowTitle [
 
 	^ 'Preview checkout of {1}/{2}' format: { 

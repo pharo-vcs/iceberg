@@ -4,8 +4,9 @@ I check that `IceTipDiscardAllChangesPreviewBrowser` opens on a repository, incl
 Class {
 	#name : 'IceTipDiscardAllChangesPreviewBrowserTest',
 	#superclass : 'TestCase',
-	#category : 'Iceberg-UI-Tests',
-	#package : 'Iceberg-UI-Tests'
+	#category : 'Iceberg-UI-Tests-Browsers',
+	#package : 'Iceberg-UI-Tests',
+	#tag : 'Browsers'
 }
 
 { #category : 'tests' }

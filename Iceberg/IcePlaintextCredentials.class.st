@@ -13,19 +13,20 @@ Class {
 	#tag : 'Security'
 }
 
-{ #category : 'printing' }
+{ #category : 'accessing' }
 IcePlaintextCredentials >> description [
 	^ 'User: ' , username
 ]
 
-{ #category : 'printing' }
+{ #category : 'accessing' }
 IcePlaintextCredentials >> hostDescription [
 	^ host
 ]
 
 { #category : 'testing' }
 IcePlaintextCredentials >> isPresent [
-	^ self username isEmpty not and: [ self password isEmpty not ]
+
+	^ self username isNotEmpty and: [ self password isNotEmpty ]
 ]
 
 { #category : 'accessing' }

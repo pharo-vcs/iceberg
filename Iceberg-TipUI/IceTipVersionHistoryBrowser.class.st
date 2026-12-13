@@ -211,7 +211,7 @@ IceTipVersionHistoryBrowser >> updatePresenter [
 	self refresh
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipVersionHistoryBrowser >> windowTitle [
 
 	^ self model  

@@ -1,3 +1,6 @@
+"
+I am a remote of a git repository. I fetch from it through libgit and answer its remote branches.
+"
 Class {
 	#name : 'IceGitRemote',
 	#superclass : 'IceRemote',

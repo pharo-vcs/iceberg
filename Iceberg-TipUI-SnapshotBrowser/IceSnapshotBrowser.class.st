@@ -17,8 +17,9 @@ Class {
 		'commentPresenter',
 		'classDefinitionPresenter'
 	],
-	#category : 'Iceberg-TipUI-SnapshotBrowser',
-	#package : 'Iceberg-TipUI-SnapshotBrowser'
+	#category : 'Iceberg-TipUI-SnapshotBrowser-Browser',
+	#package : 'Iceberg-TipUI-SnapshotBrowser',
+	#tag : 'Browser'
 }
 
 { #category : 'commands' }
@@ -105,13 +106,13 @@ IceSnapshotBrowser >> allClassNames [
 
 ]
 
-{ #category : 'listing' }
+{ #category : 'accessing' }
 IceSnapshotBrowser >> categorySelection [
 
 	^ categoriesPresenter selectedItem
 ]
 
-{ #category : 'text' }
+{ #category : 'accessing' }
 IceSnapshotBrowser >> classCommentString [
 	^ items
 		detect: [ :ea | ea isClassDefinition and: [ ea className = self classSelection ] ]
@@ -123,15 +124,15 @@ IceSnapshotBrowser >> classCommentString [
 IceSnapshotBrowser >> classDefinitionString [
 
 	| defs |
-	defs := items select: [:ea | (ea isClassDefinition or: [ea isClassDefinitionExtension])
-			and: [ea className = self classSelection]].
+	defs := items select: [ :ea | (ea isClassDefinition or: [ ea isClassDefinitionExtension ]) and: [ ea className = self classSelection ] ].
 
-	defs isEmpty ifTrue: [^ 'This class is defined elsewhere.'].
+	defs ifEmpty: [ ^ 'This class is defined elsewhere.' ].
 
-	^ String streamContents: [:stream | 
-		defs asArray sort 
-			do: [:ea | ea printDefinitionOn: stream]
-			separatedBy: [stream nextPut: $.; cr] ].
+	^ String streamContents: [ :stream |
+		  defs asArray sort do: [ :ea | ea printDefinitionOn: stream ] separatedBy: [
+			  stream
+				  nextPut: $.;
+				  cr ] ]
 ]
 
 { #category : 'initialization' }
@@ -340,16 +341,17 @@ IceSnapshotBrowser >> isClassSide [
 
 { #category : 'initialization' }
 IceSnapshotBrowser >> metaclassDefinitionString [
+
 	| defs |
-	defs := items select: [:ea | (ea isClassDefinition or: [ea isClassDefinitionExtension])
-			and: [ea className = self classSelection]].
+	defs := items select: [ :ea | (ea isClassDefinition or: [ ea isClassDefinitionExtension ]) and: [ ea className = self classSelection ] ].
 
-	defs isEmpty ifTrue: [^ 'This class is defined elsewhere.'].
+	defs ifEmpty: [ ^ 'This class is defined elsewhere.' ].
 
-	^ String streamContents: [:stream | 
-		defs asArray sort 
-			do: [:ea | ea printClassDefinitionOn: stream]
-			separatedBy: [stream nextPut: $.; cr] ].
+	^ String streamContents: [ :stream |
+		  defs asArray sort do: [ :ea | ea printClassDefinitionOn: stream ] separatedBy: [
+			  stream
+				  nextPut: $.;
+				  cr ] ]
 ]
 
 { #category : 'initialization' }
@@ -358,7 +360,7 @@ IceSnapshotBrowser >> methodsForSelectedClass [
 	^ items select: [ :ea | ea className = self classSelection and: [ ea isMethodDefinition and: [ ea classIsMeta = self switchIsClass ] ] ]
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceSnapshotBrowser >> methodsForSelectedClassCategory [
 
 	| visibleClasses |
@@ -471,7 +473,7 @@ IceSnapshotBrowser >> visibleCategories [
 				asSet asSortedCollection
 ]
 
-{ #category : 'listing' }
+{ #category : 'accessing' }
 IceSnapshotBrowser >> visibleClasses [
 
 	^ self categorySelection = self extensionsCategory
@@ -482,7 +484,7 @@ IceSnapshotBrowser >> visibleClasses [
 				thenCollect: [:ea | ea className ] ].
 ]
 
-{ #category : 'listing' }
+{ #category : 'accessing' }
 IceSnapshotBrowser >> visibleMethods [
 
 	^ self classSelection 
@@ -502,7 +504,7 @@ IceSnapshotBrowser >> visibleProtocols [
 	^ (methods collect: [ :ea | ea category ]) asSet asSortedCollection
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceSnapshotBrowser >> windowTitle [
 
 	^ 'Snapshot Browser for: ' , (items detect: #isOrganizationDefinition) packageName

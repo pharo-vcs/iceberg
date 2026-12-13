@@ -12,11 +12,11 @@ IceGitCommitMessageTest >> newFixture [
 ]
 
 { #category : 'tests' }
-IceGitCommitMessageTest >> testCommitEmptyString [	
-	self repository commitWithMessage: ''.
-	
-	self assert: self repository head commit comment isEmpty.
+IceGitCommitMessageTest >> testCommitEmptyString [
 
+	self repository commitWithMessage: ''.
+
+	self assertEmpty: self repository head commit comment
 ]
 
 { #category : 'tests' }

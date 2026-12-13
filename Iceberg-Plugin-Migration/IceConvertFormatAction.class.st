@@ -1,3 +1,15 @@
+"
+I convert the code of a repository to another file format, such as Tonel or FileTree, on a new branch, and can merge it into the current branch.
+
+## Variables
+
+### Instance variables
+
+- **repository** (`IceRepository`): the repository to convert.
+- **branchName** (`String`): the branch on which I commit the converted code.
+- **format** (`Class`): the writer class of the target format.
+- **mergeWithCurrentBranch** (`Boolean`): whether I merge the converted branch into the current one.
+"
 Class {
 	#name : 'IceConvertFormatAction',
 	#superclass : 'Object',

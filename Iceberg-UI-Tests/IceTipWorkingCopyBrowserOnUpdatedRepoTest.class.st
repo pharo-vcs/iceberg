@@ -12,7 +12,7 @@ IceTipWorkingCopyBrowserOnUpdatedRepoTest >> newFixture [
 	^ IceSinglePackageFixture inGit
 ]
 
-{ #category : 'running' }
+{ #category : 'tests' }
 IceTipWorkingCopyBrowserOnUpdatedRepoTest >> testStatusBarShowsStatusOfRepository [
 
 	self assert:

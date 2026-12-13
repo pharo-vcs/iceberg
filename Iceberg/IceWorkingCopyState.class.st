@@ -90,7 +90,7 @@ IceWorkingCopyState >> repository: anIceLibgitRepository [
 	repository := anIceLibgitRepository
 ]
 
-{ #category : 'validating' }
+{ #category : 'validation' }
 IceWorkingCopyState >> validateCanCommit [
 	
 	self subclassResponsibility

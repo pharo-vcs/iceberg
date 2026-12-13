@@ -51,7 +51,7 @@ IceTipAskForPlaintextCredentialsPresenter >> defaultLayout [
 
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipAskForPlaintextCredentialsPresenter >> windowTitle [
 
 	^ 'Please log in to ' , askingHostname

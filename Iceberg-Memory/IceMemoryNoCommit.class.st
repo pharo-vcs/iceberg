@@ -1,11 +1,15 @@
+"
+I am the absence of commit in an `IceMemoryRepository`, used before its first commit.
+"
 Class {
 	#name : 'IceMemoryNoCommit',
 	#superclass : 'IceNoCommit',
-	#category : 'Iceberg-Memory',
-	#package : 'Iceberg-Memory'
+	#category : 'Iceberg-Memory-Core',
+	#package : 'Iceberg-Memory',
+	#tag : 'Core'
 }
 
-{ #category : 'API-properties' }
+{ #category : 'API - properties' }
 IceMemoryNoCommit >> properties [
 	^ IceRepositoryProperties
 		fromDictionary: Dictionary new

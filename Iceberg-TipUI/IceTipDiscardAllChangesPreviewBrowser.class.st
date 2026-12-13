@@ -1,3 +1,6 @@
+"
+I am the browser that previews the changes of the working copy before discarding them all.
+"
 Class {
 	#name : 'IceTipDiscardAllChangesPreviewBrowser',
 	#superclass : 'IceTipPreviewBrowser',
@@ -55,7 +58,7 @@ IceTipDiscardAllChangesPreviewBrowser >> newActionButton [
 		yourself
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipDiscardAllChangesPreviewBrowser >> windowTitle [
 	
 	^ 'Preview Changes to Discard'

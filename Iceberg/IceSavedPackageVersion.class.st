@@ -136,7 +136,7 @@ IceSavedPackageVersion >> merge [
 
 ]
 
-{ #category : 'patches' }
+{ #category : 'patching' }
 IceSavedPackageVersion >> nextVersionName [
 	^ ('{1}-{2}.{3}' format: {
 		self package packageName. 
@@ -192,7 +192,7 @@ IceSavedPackageVersion >> snapshot [
 	^ self mcSnapshot
 ]
 
-{ #category : 'patches' }
+{ #category : 'patching' }
 IceSavedPackageVersion >> updated [
 	^ self
 ]

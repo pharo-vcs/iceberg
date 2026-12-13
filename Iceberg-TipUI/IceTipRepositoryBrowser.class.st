@@ -219,7 +219,7 @@ IceTipRepositoryBrowser >> updatePresenter [
 	self refresh
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipRepositoryBrowser >> windowTitle [
 
 	^ 'Repository of ' , self model name

@@ -1,3 +1,13 @@
+"
+I am a local branch of an `IceMemoryRepository`.
+
+## Variables
+
+### Instance variables
+
+- **commit** (`IceCommit`): the commit the branch points to.
+- **upstream** (`IceMemoryRemoteBranch`): the remote branch I track, or nil.
+"
 Class {
 	#name : 'IceMemoryLocalBranch',
 	#superclass : 'IceLocalBranch',
@@ -5,8 +15,9 @@ Class {
 		'commit',
 		'upstream'
 	],
-	#category : 'Iceberg-Memory',
-	#package : 'Iceberg-Memory'
+	#category : 'Iceberg-Memory-Core',
+	#package : 'Iceberg-Memory',
+	#tag : 'Core'
 }
 
 { #category : 'accessing' }
@@ -15,19 +26,19 @@ IceMemoryLocalBranch >> commit [
 	^ commit
 ]
 
-{ #category : 'accessing' }
+{ #category : 'API - commits' }
 IceMemoryLocalBranch >> commit: aCommit [
 
 	commit := aCommit
 ]
 
-{ #category : 'API-remotes' }
+{ #category : 'API - remotes' }
 IceMemoryLocalBranch >> hasUpstream [
 	
 	^ upstream isNotNil
 ]
 
-{ #category : 'merging' }
+{ #category : 'API - merging' }
 IceMemoryLocalBranch >> mergeWithBranch: anIceMemoryRemoteBranch [ 
 	
 	"Ensure that all commits of the remote branch are in the local branch mc repository"
@@ -39,7 +50,7 @@ IceMemoryLocalBranch >> mergeWithBranch: anIceMemoryRemoteBranch [
 	commit := self commit mergeWith: anIceMemoryRemoteBranch commit
 ]
 
-{ #category : 'API-remotes' }
+{ #category : 'API - remotes' }
 IceMemoryLocalBranch >> setUpstream: anIceMemoryRemoteBranch [ 
 	
 	upstream := anIceMemoryRemoteBranch
@@ -51,13 +62,13 @@ IceMemoryLocalBranch >> trackedBranch [
 	^ repository remoteTrackedBranches detect: [ :each | each name = name ]
 ]
 
-{ #category : 'tracking' }
+{ #category : 'API - remotes' }
 IceMemoryLocalBranch >> tracksRemoteBranch [
 	
 	^ repository remoteTrackedBranches anySatisfy: [ :branch | branch name = self name ]
 ]
 
-{ #category : 'API-remotes' }
+{ #category : 'API - remotes' }
 IceMemoryLocalBranch >> upstream [
 
 	^ upstream ifNil: [ IceUpstreamNotConfigured signal ]

@@ -1,3 +1,6 @@
+"
+I am a fixture with a remote, where the loaded commit is not in the repository.
+"
 Class {
 	#name : 'IceWithRemoteAndUnknownCommitFixture',
 	#superclass : 'IceWithRemoteFixture',

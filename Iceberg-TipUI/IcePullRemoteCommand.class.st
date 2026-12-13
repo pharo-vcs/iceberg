@@ -12,7 +12,7 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'execute' }
+{ #category : 'execution' }
 IcePullRemoteCommand >> execute [
 
 	self repository branch pullFrom: self remote.

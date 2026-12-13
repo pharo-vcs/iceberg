@@ -9,7 +9,7 @@ Class {
 	#tag : 'Manifest'
 }
 
-{ #category : 'meta-data' }
+{ #category : 'meta data' }
 ManifestIcebergPlugin class >> description [
 
 	^ 'I contains a plugin manager for Iceberg. 

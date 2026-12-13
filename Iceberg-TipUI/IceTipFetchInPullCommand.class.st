@@ -1,3 +1,6 @@
+"
+I am the command of the pull browser that fetches the remote before pulling.
+"
 Class {
 	#name : 'IceTipFetchInPullCommand',
 	#superclass : 'IceTipRepositoryCommand',
@@ -6,13 +9,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipFetchInPullCommand class >> defaultDescription [
 
 	^ 'Fetch from the selected remote'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipFetchInPullCommand class >> defaultName [
 
 	^ 'Fetch'

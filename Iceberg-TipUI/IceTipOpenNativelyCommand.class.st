@@ -9,13 +9,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipOpenNativelyCommand class >> defaultDescription [
 
 	^ 'Open the native file browser on the local repository of this project.'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipOpenNativelyCommand class >> defaultName [
 
 	^ 'Open in native file browser'

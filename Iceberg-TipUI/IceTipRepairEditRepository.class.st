@@ -43,7 +43,7 @@ IceTipRepairEditRepository class >> title [
 	^ 'Edit the repository to select the correct code subdirectory'
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceTipRepairEditRepository >> basicExecute [
 
 	(IceTipEditProjectDialogPresenter

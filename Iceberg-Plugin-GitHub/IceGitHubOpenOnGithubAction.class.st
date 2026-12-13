@@ -32,7 +32,7 @@ IceGitHubOpenOnGithubAction class >> organisation: aString projectName: anotherS
 		yourself
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceGitHubOpenOnGithubAction >> basicExecute [
 
 	[

@@ -1,3 +1,6 @@
+"
+I am a commit walk without commits, answered for a branch with no commit yet by `IceUnbornBranch>>#newCommitWalk`.
+"
 Class {
 	#name : 'IceNullCommitWalk',
 	#superclass : 'Object',

@@ -1,3 +1,6 @@
+"
+I am the model of a tag in the repository browser, with its commits and the actions to delete it or check it out.
+"
 Class {
 	#name : 'IceTipTagModel',
 	#superclass : 'IceTipCommitishModel',

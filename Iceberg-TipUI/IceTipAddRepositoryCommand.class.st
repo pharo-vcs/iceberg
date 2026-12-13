@@ -10,13 +10,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipAddRepositoryCommand class >> defaultDescription [
 
 	^ 'Add a repository (new, local, cloned) to your managed repositories.'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipAddRepositoryCommand class >> defaultName [
 
 	^ 'Add'

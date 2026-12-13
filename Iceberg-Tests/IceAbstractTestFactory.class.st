@@ -1,3 +1,8 @@
+"
+I create the repositories and remotes the test fixtures work on, so the same tests run against a git repository on disk or a repository in memory.
+
+My subclasses `IceGitTestFactory` and `IceInMemoryTestFactory` answer the repositories; `IceNotYetClonedRepositoryFixture class>>#inGit` and `IceNotYetClonedRepositoryFixture class>>#inMemory` choose one of them.
+"
 Class {
 	#name : 'IceAbstractTestFactory',
 	#superclass : 'Object',

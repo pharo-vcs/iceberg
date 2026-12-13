@@ -42,12 +42,12 @@ IceTipMergeType class >> uniqueInstance [
 	^ uniqueInstance ifNil: [ uniqueInstance := self basicNew initialize ]
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceTipMergeType >> mergeOn: aModel then: aBlock [
 	self subclassResponsibility
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceTipMergeType >> newMergeAction: aModel [
 	self subclassResponsibility
 ]

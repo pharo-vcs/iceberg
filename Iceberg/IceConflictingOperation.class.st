@@ -34,7 +34,7 @@ IceConflictingOperation >> actualClass [
 	^ leftOperation definition actualClass
 ]
 
-{ #category : 'resolution' }
+{ #category : 'accessing' }
 IceConflictingOperation >> chosenOperation [
 
 	^ chosen

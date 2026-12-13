@@ -1,3 +1,12 @@
+"
+I am signaled when a repository has no tag with the name asked, for example by `IceRepository>>#tagNamed:`.
+
+## Variables
+
+### Instance variables
+
+- **tagName** (`String`): the name asked.
+"
 Class {
 	#name : 'IceTagNotFound',
 	#superclass : 'IceError',

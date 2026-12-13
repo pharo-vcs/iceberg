@@ -51,7 +51,7 @@ IceTipRepairMergeWithBranch class >> title [
 	^ 'Checkout an existing branch and merge the changes into the image (without discarding image changes)'
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceTipRepairMergeWithBranch >> basicExecute [
 
 	self fetchAllRemotes.

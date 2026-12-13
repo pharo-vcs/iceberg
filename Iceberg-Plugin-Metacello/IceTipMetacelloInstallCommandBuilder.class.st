@@ -1,11 +1,15 @@
+"
+I add the Metacello commands, such as installing a baseline, to the command groups of the package of a baseline.
+"
 Class {
 	#name : 'IceTipMetacelloInstallCommandBuilder',
 	#superclass : 'Object',
-	#category : 'Iceberg-Plugin-Metacello',
-	#package : 'Iceberg-Plugin-Metacello'
+	#category : 'Iceberg-Plugin-Metacello-Commands',
+	#package : 'Iceberg-Plugin-Metacello',
+	#tag : 'Commands'
 }
 
-{ #category : 'builder' }
+{ #category : 'building' }
 IceTipMetacelloInstallCommandBuilder >> addCommandsFor: anIceTipRepositoryModel intoGroup: aSpCommandGroup context: context [
 	
 	| baselines |
@@ -19,7 +23,7 @@ IceTipMetacelloInstallCommandBuilder >> addCommandsFor: anIceTipRepositoryModel 
 		self addCommandsForPackage: aPackage intoGroup: aSpCommandGroup context: context ]
 ]
 
-{ #category : 'builder' }
+{ #category : 'building' }
 IceTipMetacelloInstallCommandBuilder >> addCommandsForPackage: aPackage intoGroup: commandGroup context: context [
 	| defaultBaselineCommand groupBaselineCommand baselineName |
 	

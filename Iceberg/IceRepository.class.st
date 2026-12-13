@@ -1003,7 +1003,7 @@ IceRepository >> unload [
 	self workingCopy unload
 ]
 
-{ #category : 'validating' }
+{ #category : 'validation' }
 IceRepository >> validateCanCommit [
 	"Private API. Do not rely on this.
 	
@@ -1015,13 +1015,13 @@ IceRepository >> validateCanCommit [
 		IceWorkingCopyDesyncronized signal ]
 ]
 
-{ #category : 'validating' }
+{ #category : 'validation' }
 IceRepository >> validateCanPull [
 	self isModified 
 		ifTrue: [ IceShouldCommitBeforePull signal ]
 ]
 
-{ #category : 'validating' }
+{ #category : 'validation' }
 IceRepository >> validateCanPushTo: aRemote [
 	| commits |
 	

@@ -9,7 +9,7 @@ Class {
 	#tag : 'Manifest'
 }
 
-{ #category : 'meta-data' }
+{ #category : 'meta data' }
 ManifestIcebergMetacelloIntegration class >> description [
 
 	^ 'I contains the code related to the Metacello integration of Iceberg. 

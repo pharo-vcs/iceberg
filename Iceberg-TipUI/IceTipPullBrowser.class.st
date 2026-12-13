@@ -48,7 +48,7 @@ IceTipPullBrowser >> newActionButton [
 
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipPullBrowser >> windowTitle [
 
 	^ 'Pull {1}/{2} from {3}' format: { 

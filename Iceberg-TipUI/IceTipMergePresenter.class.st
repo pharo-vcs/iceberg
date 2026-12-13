@@ -358,7 +358,7 @@ IceTipMergePresenter >> selectedMethodSelector [
 	^ self selectedMethod ifNotNil: [ :node | node definition selector ]
 ]
 
-{ #category : 'accessing' }
+{ #category : 'accessing - model' }
 IceTipMergePresenter >> setModelBeforeInitialization: aMerger [
 
 	super setModelBeforeInitialization: aMerger.

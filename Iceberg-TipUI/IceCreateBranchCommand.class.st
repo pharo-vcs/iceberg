@@ -10,7 +10,7 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'execute' }
+{ #category : 'execution' }
 IceCreateBranchCommand >> execute [
 	| selection |
 	

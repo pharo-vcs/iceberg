@@ -12,7 +12,7 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceGitHubOpenOnGithubCommand class >> defaultName [
 
 	^ 'Open on github'

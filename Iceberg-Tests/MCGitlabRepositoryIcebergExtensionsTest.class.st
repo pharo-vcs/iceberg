@@ -6,7 +6,7 @@ Class {
 	#tag : 'Core-Remotes'
 }
 
-{ #category : 'running' }
+{ #category : 'tests' }
 MCGitlabRepositoryIcebergExtensionsTest >> testHttpsUrl [
 
 	| repository |
@@ -15,7 +15,7 @@ MCGitlabRepositoryIcebergExtensionsTest >> testHttpsUrl [
 	self assert: repository httpsUrl equals: 'https://gitlab.com/pharo-project/pharo.git'
 ]
 
-{ #category : 'running' }
+{ #category : 'tests' }
 MCGitlabRepositoryIcebergExtensionsTest >> testHttpsUrlForSelfHostedGitlab [
 
 	| repository |
@@ -26,7 +26,7 @@ MCGitlabRepositoryIcebergExtensionsTest >> testHttpsUrlForSelfHostedGitlab [
 
 ]
 
-{ #category : 'running' }
+{ #category : 'tests' }
 MCGitlabRepositoryIcebergExtensionsTest >> testScpUrl [
 
 	| repository |
@@ -35,7 +35,7 @@ MCGitlabRepositoryIcebergExtensionsTest >> testScpUrl [
 	self assert: repository scpUrl equals: 'git@gitlab.com:pharo-project/pharo.git'
 ]
 
-{ #category : 'running' }
+{ #category : 'tests' }
 MCGitlabRepositoryIcebergExtensionsTest >> testScpUrlForSelfHostedGitlab [
 
 	| repository |
@@ -46,7 +46,7 @@ MCGitlabRepositoryIcebergExtensionsTest >> testScpUrlForSelfHostedGitlab [
 
 ]
 
-{ #category : 'running' }
+{ #category : 'tests' }
 MCGitlabRepositoryIcebergExtensionsTest >> testScpUrlForSelfHostedGitlabWithNonDefaultSSHPort [
 	| repository |
 	SystemVersion current major <= 6 ifTrue: [ self skip ].

@@ -172,7 +172,7 @@ IceTipGitProviderRepositoryPanel >> userNameLabel [
 	^ userNameLabel
 ]
 
-{ #category : 'accessing' }
+{ #category : 'validation' }
 IceTipGitProviderRepositoryPanel >> validate [
 
 	self

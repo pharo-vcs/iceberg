@@ -9,7 +9,7 @@ Class {
 	#tag : 'Credentials'
 }
 
-{ #category : 'accessing' }
+{ #category : 'actions' }
 IceTipEditTokenCredentialsPresenter >> accept [
 
 	^ self acceptEditAction
@@ -34,7 +34,7 @@ IceTipEditTokenCredentialsPresenter >> refreshPresenterFromCredentials [
 
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipEditTokenCredentialsPresenter >> windowTitle [
 
 	^ 'Edit token credentials'

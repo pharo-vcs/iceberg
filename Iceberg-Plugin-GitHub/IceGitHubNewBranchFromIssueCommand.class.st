@@ -1,3 +1,6 @@
+"
+I am the command that creates a branch from a GitHub issue, named after its number and title.
+"
 Class {
 	#name : 'IceGitHubNewBranchFromIssueCommand',
 	#superclass : 'IceTipCommand',
@@ -6,13 +9,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'testing' }
+{ #category : 'defaults' }
 IceGitHubNewBranchFromIssueCommand class >> defaultName [
 
 	^ 'Create new branch for issue...'
 ]
 
-{ #category : 'testing' }
+{ #category : 'accessing - defaults' }
 IceGitHubNewBranchFromIssueCommand class >> defaultToolbarItemName [
 
 	^ 'New issue'
@@ -32,7 +35,7 @@ IceGitHubNewBranchFromIssueCommand >> execute [
 		openDialog
 ]
 
-{ #category : 'testing' }
+{ #category : 'accessing' }
 IceGitHubNewBranchFromIssueCommand >> iconName [
 
 	^ #github

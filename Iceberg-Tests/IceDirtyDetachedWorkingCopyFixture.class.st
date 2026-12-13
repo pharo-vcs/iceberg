@@ -1,3 +1,6 @@
+"
+I am a detached working copy fixture whose working copy also has changes not committed.
+"
 Class {
 	#name : 'IceDirtyDetachedWorkingCopyFixture',
 	#superclass : 'IceDetachedWorkingCopyFixture',

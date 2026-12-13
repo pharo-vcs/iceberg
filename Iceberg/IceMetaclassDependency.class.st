@@ -12,7 +12,7 @@ Class {
 	#tag : 'Cherrypicking'
 }
 
-{ #category : 'dependencies' }
+{ #category : 'adding' }
 IceMetaclassDependency >> addTransitiveDependenciesFrom: anIceDiff to: anIceCherrypicker [
 	IceNodeQuery new
 		on: anIceDiff tree;
@@ -32,7 +32,7 @@ IceMetaclassDependency >> definition: anIceClassDefinition [
 	definition:= anIceClassDefinition 
 ]
 
-{ #category : 'visiting' }
+{ #category : 'testing' }
 IceMetaclassDependency >> isDependencyTo: anIceClassDefinition [
 	^ anIceClassDefinition basicName = definition basicName
 ]

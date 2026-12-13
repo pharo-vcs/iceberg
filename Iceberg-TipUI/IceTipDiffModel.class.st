@@ -31,7 +31,7 @@ IceTipDiffModel >> diff [
 	^ self subclassResponsibility
 ]
 
-{ #category : 'actions' }
+{ #category : 'accessing' }
 IceTipDiffModel >> reset [
 
 	self resetDiff.

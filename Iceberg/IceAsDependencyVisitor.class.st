@@ -1,3 +1,14 @@
+"
+I visit the definitions of a commit and add the dependency of each of them to an `IceCherrypicker`, so cherry-picking a change also brings the definitions it needs.
+
+`IceDefinedDependency>>#addTransitiveDependenciesFrom:to:` and `IceMethodDependency>>#addTransitiveDependenciesFrom:to:` create me.
+
+## Variables
+
+### Instance variables
+
+- **cherrypicker** (`IceCherrypicker`): the cherry-picker that collects the dependencies I find.
+"
 Class {
 	#name : 'IceAsDependencyVisitor',
 	#superclass : 'Object',

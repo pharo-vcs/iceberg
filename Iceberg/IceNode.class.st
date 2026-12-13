@@ -300,7 +300,7 @@ IceNode >> keysDo: aBlockClosure [
 	childrenDictionary keysDo: aBlockClosure
 ]
 
-{ #category : 'enumerating' }
+{ #category : 'merging' }
 IceNode >> mergeWith: anotherTree onLeft: leftBlock onRight: rightBlock onMerge: mergeBlock [
 	
 	| mergedTree newNode |

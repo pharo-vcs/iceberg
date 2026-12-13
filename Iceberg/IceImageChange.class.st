@@ -12,7 +12,7 @@ Class {
 	#tag : 'Changes'
 }
 
-{ #category : 'instance creation' }
+{ #category : 'accessing - packages' }
 IceImageChange class >> package: anIcePackage [ 
 	
 	^ self new
@@ -20,7 +20,7 @@ IceImageChange class >> package: anIcePackage [
 		yourself
 ]
 
-{ #category : 'building' }
+{ #category : 'visiting' }
 IceImageChange >> accept: aVisitor [
 	
 	^ aVisitor visitImageChange: self

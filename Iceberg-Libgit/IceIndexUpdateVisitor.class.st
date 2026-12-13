@@ -1,3 +1,13 @@
+"
+I visit a diff and add the files it changes to an index, so they are part of the next commit. `IceIndex>>#updateIndex:` creates me.
+
+## Variables
+
+### Instance variables
+
+- **diff** (`IceDiff`): the diff I add to the index.
+- **index** (`IceIndex`): the index to update.
+"
 Class {
 	#name : 'IceIndexUpdateVisitor',
 	#superclass : 'IceTreeVisitor',

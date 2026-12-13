@@ -15,7 +15,7 @@ IceMethodDependency >> = anObject [
 		and: [ definition asMCDefinition selector = anObject definition asMCDefinition selector ]
 ]
 
-{ #category : 'testing' }
+{ #category : 'adding' }
 IceMethodDependency >> addTransitiveDependenciesFrom: anIceDiff to: anIceCherrypicker [
 	super addTransitiveDependenciesFrom: anIceDiff to: anIceCherrypicker.
 

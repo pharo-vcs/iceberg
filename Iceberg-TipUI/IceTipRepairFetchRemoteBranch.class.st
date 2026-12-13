@@ -49,14 +49,14 @@ IceTipRepairFetchRemoteBranch class >> title [
 	^ 'Fetch remote commits including the commits of the image version'
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceTipRepairFetchRemoteBranch >> basicExecute [
 	"Fetching remotes is necessary in case the current image commit is not in the repository.
 	Could be optimized"
 	self fetchAllRemotes
 ]
 
-{ #category : 'executing' }
+{ #category : 'private' }
 IceTipRepairFetchRemoteBranch >> finishSuccess [
 	super finishSuccess.
 	Iceberg announcer announce: (IceRepositoryModified for: self repository)

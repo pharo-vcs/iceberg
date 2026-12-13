@@ -1,3 +1,14 @@
+"
+I import the changes of a git commit into the tree of an `IceDiff`, creating the nodes of the directories, packages and files the changes touch. `IceChangeImporter>>#visitGitChange:` creates me.
+
+## Variables
+
+### Instance variables
+
+- **path** (`RelativePath`): the path of the file I import.
+- **diff** (`IceDiff`): the diff whose tree I fill.
+- **version** (`IceCommitish`): the version the changed files are read from.
+"
 Class {
 	#name : 'IceGitChangeImporter',
 	#superclass : 'Object',

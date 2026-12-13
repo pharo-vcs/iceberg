@@ -1,3 +1,6 @@
+"
+I am a fixture with a repository whose project is not configured yet.
+"
 Class {
 	#name : 'IceUnbornProjectFixture',
 	#superclass : 'IceSinglePackageFixture',
@@ -6,7 +9,7 @@ Class {
 	#tag : 'Common-Fixtures'
 }
 
-{ #category : 'running' }
+{ #category : 'testing' }
 IceUnbornProjectFixture >> isUnbornProjectFixture [
 
 	^ true

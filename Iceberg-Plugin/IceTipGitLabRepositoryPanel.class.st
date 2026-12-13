@@ -27,13 +27,13 @@ IceTipGitLabRepositoryPanel >> providerName [
 	^ 'GitLab'
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipGitLabRepositoryPanel >> windowIcon [
 
 	^ self iconNamed: #gitlab
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipGitLabRepositoryPanel >> windowTitle [
 
 	^ 'Clone from gitlab.com'

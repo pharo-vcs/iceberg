@@ -60,12 +60,6 @@ MCGitRemoteRepository >> httpsUrl [
 		self path }
 ]
 
-{ #category : 'initialization' }
-MCGitRemoteRepository >> initialize [
-	
-	super initialize.
-]
-
 { #category : 'private - initialization' }
 MCGitRemoteRepository >> parseHTTPLocation: aString [
 	| url |

@@ -1,8 +1,12 @@
+"
+I am the command that locks or unlocks a baseline project in Metacello, so its loads use the repository of Iceberg.
+"
 Class {
 	#name : 'IceTipMetacelloToggleLockCommand',
 	#superclass : 'IceTipMetacelloInstallBaselineCommand',
-	#category : 'Iceberg-Plugin-Metacello',
-	#package : 'Iceberg-Plugin-Metacello'
+	#category : 'Iceberg-Plugin-Metacello-Commands',
+	#package : 'Iceberg-Plugin-Metacello',
+	#tag : 'Commands'
 }
 
 { #category : 'accessing' }

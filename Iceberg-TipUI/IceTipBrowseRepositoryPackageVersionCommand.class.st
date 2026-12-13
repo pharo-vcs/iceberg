@@ -11,13 +11,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipBrowseRepositoryPackageVersionCommand class >> defaultDescription [
 
 	^ 'Browse the version in the repository'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipBrowseRepositoryPackageVersionCommand class >> defaultName [
 
 	^ 'Browse this version in Monticello'

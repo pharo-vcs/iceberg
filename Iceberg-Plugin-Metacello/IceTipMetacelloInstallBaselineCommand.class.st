@@ -4,8 +4,9 @@ I'm a general command to install metacello baselines.
 Class {
 	#name : 'IceTipMetacelloInstallBaselineCommand',
 	#superclass : 'IceTipPackageCommand',
-	#category : 'Iceberg-Plugin-Metacello',
-	#package : 'Iceberg-Plugin-Metacello'
+	#category : 'Iceberg-Plugin-Metacello-Commands',
+	#package : 'Iceberg-Plugin-Metacello',
+	#tag : 'Commands'
 }
 
 { #category : 'testing' }
@@ -109,7 +110,7 @@ IceTipMetacelloInstallBaselineCommand >> chooseUpgradePolicyProject: projectName
 		title: 'Duplicated project!'
 ]
 
-{ #category : 'executing' }
+{ #category : 'accessing' }
 IceTipMetacelloInstallBaselineCommand >> iconName [
 
 	^ #smallLoadProject

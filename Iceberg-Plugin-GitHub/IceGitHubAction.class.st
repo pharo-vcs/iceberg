@@ -25,7 +25,7 @@ IceGitHubAction >> credentials [
 	^ credentials ifNil: [ credentials := self obtainCredentials ]
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceGitHubAction >> execute [
 	self withErrorHandlingDo: [ 
 		[[ self basicExecute ] on: IceAuthenticationError do: [ :e |
@@ -45,6 +45,8 @@ IceGitHubAction >> github [
 
 { #category : 'initialization' }
 IceGitHubAction >> initialize [
+
+	super initialize.
 	retries := 3
 ]
 

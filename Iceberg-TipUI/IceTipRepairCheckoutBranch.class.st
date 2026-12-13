@@ -50,7 +50,7 @@ IceTipRepairCheckoutBranch class >> title [
 	^ 'Checkout an existing branch discarding image changes'
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceTipRepairCheckoutBranch >> basicExecute [
 
 	self fetchAllRemotes.

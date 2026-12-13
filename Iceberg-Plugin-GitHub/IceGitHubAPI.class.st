@@ -15,7 +15,7 @@ Class {
 	#tag : 'Model'
 }
 
-{ #category : 'credentials' }
+{ #category : 'actions' }
 IceGitHubAPI class >> ensureCredentials [
 	| provider |
 
@@ -299,7 +299,7 @@ IceGitHubAPI >> post: aString with: aBlock [
 			response ]
 ]
 
-{ #category : 'requesting - gists' }
+{ #category : 'requesting' }
 IceGitHubAPI >> postGist: descriptionString public: aBoolean files: anArrayOfAssociations [
 
 	^ self 
@@ -317,7 +317,7 @@ IceGitHubAPI >> postGist: descriptionString public: aBoolean files: anArrayOfAss
 				contentType: ZnMimeType applicationJson ]
 ]
 
-{ #category : 'requesting - gists' }
+{ #category : 'requesting' }
 IceGitHubAPI >> postGist: descriptionString public: aBoolean name: fileName contents: contentsString [
 
 	^ self 

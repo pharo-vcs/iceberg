@@ -11,8 +11,9 @@ Class {
 	#instVars : [
 		'panel'
 	],
-	#category : 'Iceberg-UI-Tests',
-	#package : 'Iceberg-UI-Tests'
+	#category : 'Iceberg-UI-Tests-Dialogs',
+	#package : 'Iceberg-UI-Tests',
+	#tag : 'Dialogs'
 }
 
 { #category : 'running' }

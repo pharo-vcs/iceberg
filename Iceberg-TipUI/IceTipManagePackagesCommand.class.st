@@ -14,13 +14,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipManagePackagesCommand class >> defaultDescription [
 
 	^ 'Open packages manager browser for this repository'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipManagePackagesCommand class >> defaultName [
 
 	^ 'Packages'

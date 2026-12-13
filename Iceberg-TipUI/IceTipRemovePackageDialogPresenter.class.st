@@ -1,3 +1,16 @@
+"
+I am the dialog that confirms the removal of a package, and asks whether to remove it from the repository and whether to unload it from the image.
+
+## Variables
+
+### Instance variables
+
+- **model** (`Object`): the model the dialog acts on.
+- **iconPanel** (`SpImagePresenter`): the question icon.
+- **confirmLabel** (`SpLabelPresenter`): the question asked.
+- **removeFromRepositoryCheckbox** (`SpCheckBoxPresenter`): whether to remove the package from the repository.
+- **unloadFromImageCheckbox** (`SpCheckBoxPresenter`): whether to unload the package from the image.
+"
 Class {
 	#name : 'IceTipRemovePackageDialogPresenter',
 	#superclass : 'IceTipDialogPresenter',
@@ -100,7 +113,7 @@ IceTipRemovePackageDialogPresenter >> removeFromRepositoryCheckbox [
 	^ removeFromRepositoryCheckbox
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing - model' }
 IceTipRemovePackageDialogPresenter >> setModelBeforeInitialization: anObject [
 
 	model := anObject
@@ -112,7 +125,7 @@ IceTipRemovePackageDialogPresenter >> unloadFromImageCheckbox [
 	^ unloadFromImageCheckbox
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipRemovePackageDialogPresenter >> windowTitle [
 
 	^ 'Remove Package'

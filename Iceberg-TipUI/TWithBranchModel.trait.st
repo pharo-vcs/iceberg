@@ -1,3 +1,6 @@
+"
+I give a model the list of the branches of its repository and the branch selected by default.
+"
 Trait {
 	#name : 'TWithBranchModel',
 	#category : 'Iceberg-TipUI-Model',

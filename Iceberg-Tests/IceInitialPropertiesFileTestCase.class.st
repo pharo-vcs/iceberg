@@ -6,7 +6,7 @@ Class {
 	#tag : 'Formats'
 }
 
-{ #category : 'running' }
+{ #category : 'tests' }
 IceInitialPropertiesFileTestCase >> testNewRepositoryHasPropertiesFileWithFileTreeInIndex [
 	| format |
 	format := IceLibgitRepository defaultFileFormatType.
@@ -21,7 +21,7 @@ IceInitialPropertiesFileTestCase >> testNewRepositoryHasPropertiesFileWithFileTr
 		ensure: [ IceLibgitRepository defaultFileFormatType: format ]
 ]
 
-{ #category : 'running' }
+{ #category : 'tests' }
 IceInitialPropertiesFileTestCase >> testNewRepositoryHasPropertiesFileWithTonelInIndex [
 	| format |
 	format := IceLibgitRepository defaultFileFormatType.

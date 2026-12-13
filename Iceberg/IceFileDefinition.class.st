@@ -92,7 +92,7 @@ IceFileDefinition >> isFileDefinition [
 	^ true
 ]
 
-{ #category : 'operations' }
+{ #category : 'patching' }
 IceFileDefinition >> removeFrom: aVisitor [ 
 	aVisitor removeFile: self
 ]

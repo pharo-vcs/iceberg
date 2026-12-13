@@ -9,13 +9,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipUnselectAllChangesCommand class >> defaultDescription [
 
 	^ 'Unselect every change, to commit only the ones selected next'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipUnselectAllChangesCommand class >> defaultName [
 
 	^ 'Unselect all'

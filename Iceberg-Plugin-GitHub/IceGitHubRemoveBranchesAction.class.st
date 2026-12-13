@@ -13,7 +13,7 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'execute' }
+{ #category : 'execution' }
 IceGitHubRemoveBranchesAction >> basicExecute [
 	credentials := IceGitHubAPI ensureCredentials.	
 	context application

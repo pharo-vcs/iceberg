@@ -98,7 +98,7 @@ IceTestParameterValue >> target: anObject [
 	target := anObject
 ]
 
-{ #category : 'accessing' }
+{ #category : 'evaluating' }
 IceTestParameterValue >> value [
 	^ value
 ]

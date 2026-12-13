@@ -1,3 +1,6 @@
+"
+I am the history command that loads all the commits of the branch.
+"
 Class {
 	#name : 'IceTipLoadAllCommand',
 	#superclass : 'IceTipRepositoryCommand',
@@ -6,7 +9,7 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'default' }
+{ #category : 'defaults' }
 IceTipLoadAllCommand class >> defaultName [ 
 	^ 'Load All'
 ]

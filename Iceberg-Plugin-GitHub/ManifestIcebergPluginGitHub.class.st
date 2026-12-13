@@ -9,7 +9,7 @@ Class {
 	#tag : 'Manifest'
 }
 
-{ #category : 'meta-data' }
+{ #category : 'meta data' }
 ManifestIcebergPluginGitHub class >> description [
 
 	^ 'I contains a plugin to ease the integration of Iceberg with GitHub''s services.

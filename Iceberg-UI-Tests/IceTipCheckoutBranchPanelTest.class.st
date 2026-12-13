@@ -9,7 +9,7 @@ Class {
 	#tag : 'Browsers'
 }
 
-{ #category : 'factory' }
+{ #category : 'running' }
 IceTipCheckoutBranchPanelTest >> newFixture [
 
 	^ IceSinglePackageFixture inGit

@@ -20,7 +20,7 @@ IceGitLibGitFetch class >> requiresSubprocessLib [
 	^ false
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceGitLibGitFetch >> execute [
 
 	remote doFetchWithRefSpec: spec.

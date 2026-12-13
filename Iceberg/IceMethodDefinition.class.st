@@ -79,7 +79,7 @@ IceMethodDefinition >> classIsMeta: anObject [
 	classIsMeta := anObject
 ]
 
-{ #category : 'accessing' }
+{ #category : 'introspection' }
 IceMethodDefinition >> className [
 
 	^ className

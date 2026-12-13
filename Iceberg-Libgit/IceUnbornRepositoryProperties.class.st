@@ -1,3 +1,6 @@
+"
+I am the properties of a repository that has no properties file yet. `asBornProperties` answers the properties to write.
+"
 Class {
 	#name : 'IceUnbornRepositoryProperties',
 	#superclass : 'IceRepositoryProperties',
@@ -6,14 +9,14 @@ Class {
 	#tag : 'Core'
 }
 
-{ #category : 'testing' }
+{ #category : 'writing' }
 IceUnbornRepositoryProperties >> addToChangeBuilder: anIceChangeImporter [ 
 
 	"I'm unborn"
 	^ self
 ]
 
-{ #category : 'testing' }
+{ #category : 'converting' }
 IceUnbornRepositoryProperties >> asBornProperties [
 	
 	^ IceRepositoryProperties

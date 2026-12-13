@@ -63,7 +63,7 @@ IceAttachedSingleVersionWorkingCopy >> singleCommit [
 	^ self referenceCommit
 ]
 
-{ #category : 'validating' }
+{ #category : 'validation' }
 IceAttachedSingleVersionWorkingCopy >> validateCanCommit [
 	
 	self isDetached

@@ -9,7 +9,7 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipCalculateDirtyPackageCommand class >> defaultName [
 
 	^ 'Recalculate one dirty package'

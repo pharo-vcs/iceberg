@@ -1,3 +1,13 @@
+"
+I walk the history of an `IceMemoryRepository`, from a commit, branch or tag to its ancestors. `IceMemoryRepository>>#newCommitWalk` creates me.
+
+## Variables
+
+### Instance variables
+
+- **queue** (`OrderedCollection` of `IceCommit`): the commits still to visit.
+- **hiddenCommits** (`OrderedCollection` of `IceCommit`): the commits not to answer, set by `uptoCommit:`.
+"
 Class {
 	#name : 'IceMemoryCommitWalk',
 	#superclass : 'IceAbstractCommitWalk',
@@ -5,11 +15,12 @@ Class {
 		'queue',
 		'hiddenCommits'
 	],
-	#category : 'Iceberg-Memory',
-	#package : 'Iceberg-Memory'
+	#category : 'Iceberg-Memory-Core',
+	#package : 'Iceberg-Memory',
+	#tag : 'Core'
 }
 
-{ #category : 'initialize-release' }
+{ #category : 'initialization' }
 IceMemoryCommitWalk >> close [
 	"Nothing to do in memory"
 
@@ -27,13 +38,13 @@ IceMemoryCommitWalk >> fromBranch: aBranch [
 	self fromCommit: aBranch commit
 ]
 
-{ #category : 'instance creation' }
+{ #category : 'walk definition' }
 IceMemoryCommitWalk >> fromCommit: anIceMemoryCommit [ 
 	
 	queue add: anIceMemoryCommit
 ]
 
-{ #category : 'instance creation' }
+{ #category : 'walk definition' }
 IceMemoryCommitWalk >> fromTag: anIceTag [ 
 	self shouldBeImplemented.
 ]

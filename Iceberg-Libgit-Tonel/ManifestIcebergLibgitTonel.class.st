@@ -9,7 +9,7 @@ Class {
 	#tag : 'Manifest'
 }
 
-{ #category : 'meta-data' }
+{ #category : 'meta data' }
 ManifestIcebergLibgitTonel class >> description [
 
 	^ 'I contain the libgit binding for the Tonel export format. 

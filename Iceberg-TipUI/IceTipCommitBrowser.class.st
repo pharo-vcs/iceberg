@@ -283,7 +283,7 @@ IceTipCommitBrowser >> verifyNeedsRefreshOrClose [
 	diffPanel basicRefresh
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipCommitBrowser >> windowTitle [
 
 	^ 'Commit on {1} branch {2}' format: { 

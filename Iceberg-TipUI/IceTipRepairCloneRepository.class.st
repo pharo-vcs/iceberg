@@ -47,7 +47,7 @@ IceTipRepairCloneRepository class >> title [
 	^ 'Clone again this repository in a new location'
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceTipRepairCloneRepository >> basicExecute [
 
 	((IceTipRegisterRepositoryDialogPresenter newApplication: context application) 

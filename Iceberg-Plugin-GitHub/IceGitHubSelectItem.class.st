@@ -44,7 +44,7 @@ IceGitHubSelectItem >> removeItem [
 	list remove: item 
 ]
 
-{ #category : 'accessing' }
+{ #category : 'evaluating' }
 IceGitHubSelectItem >> value [ 
 	^ list includes: item
 ]

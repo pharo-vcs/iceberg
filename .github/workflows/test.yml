@@ -8,15 +8,18 @@ jobs:
       # Default value means that a failure in one OS cancels all
       fail-fast: false
       matrix:
-        smalltalk: [ Pharo64-alpha ]
+        smalltalk: [ Pharo64-15 ]
         os: [ ubuntu-latest, macos-latest, windows-latest ]
     runs-on: ${{ matrix.os }}
     name: ${{ matrix.smalltalk }} on ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: hpi-swa/setup-smalltalkCI@v1
         with:
           smalltalk-image: ${{ matrix.smalltalk }}
+      - name: Install unzip, which smalltalkCI needs to extract Pharo
+        if: runner.os == 'Windows'
+        run: choco install unzip -y --no-progress
       - run: smalltalkci -s ${{ matrix.smalltalk }}
         shell: bash
         timeout-minutes: 20

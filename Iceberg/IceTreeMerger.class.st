@@ -1,3 +1,6 @@
+"
+I merge a tree of changes into another one with `merge:into:`.
+"
 Class {
 	#name : 'IceTreeMerger',
 	#superclass : 'Object',

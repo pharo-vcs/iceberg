@@ -51,7 +51,7 @@ IceLibgitTreeBuilder class >> on: aLGitTree [
 	^ self new initializeWithTree: aLGitTree
 ]
 
-{ #category : 'modifying' }
+{ #category : 'adding' }
 IceLibgitTreeBuilder >> addEntryNamed: name withContents: aString [
 	self builder 
 		addEntry: (LGitBlob of: self repository fromString: aString)
@@ -93,13 +93,13 @@ IceLibgitTreeBuilder >> children [
 	^ children ifNil: [ children := Dictionary new ]
 ]
 
-{ #category : 'modifying' }
+{ #category : 'removing' }
 IceLibgitTreeBuilder >> deleteAll [
 	self builder clear.
 
 ]
 
-{ #category : 'patches' }
+{ #category : 'patching' }
 IceLibgitTreeBuilder >> directory [
 	^ self 
 ]
@@ -149,7 +149,7 @@ IceLibgitTreeBuilder >> initialize [
 	
 ]
 
-{ #category : 'initializing' }
+{ #category : 'initialization' }
 IceLibgitTreeBuilder >> initializeWithParent: anIceTreeBuilder entryName: aString [
 	| treeEntry |
 	parent := anIceTreeBuilder.
@@ -164,7 +164,7 @@ IceLibgitTreeBuilder >> initializeWithParent: anIceTreeBuilder entryName: aStrin
 
 ]
 
-{ #category : 'initializing' }
+{ #category : 'initialization' }
 IceLibgitTreeBuilder >> initializeWithTree: aLGitTree [
 	"This is a builder on the root of a repository"
 	initialTree := aLGitTree 

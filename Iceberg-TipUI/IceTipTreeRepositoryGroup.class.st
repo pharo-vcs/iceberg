@@ -1,3 +1,6 @@
+"
+I am a group of items in the tree of the repository browser, such as the branches or the tags.
+"
 Class {
 	#name : 'IceTipTreeRepositoryGroup',
 	#superclass : 'IceTipTreeGroup',

@@ -1,3 +1,6 @@
+"
+I decorate the description of the current HEAD in bold.
+"
 Class {
 	#name : 'IceTipDescriptionDecoratorHead',
 	#superclass : 'IceTipDescriptionDecorator',

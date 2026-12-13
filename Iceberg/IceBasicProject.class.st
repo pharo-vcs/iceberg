@@ -129,15 +129,6 @@ IceBasicProject >> hash [
 	^ commitish hash
 ]
 
-{ #category : 'initialization' }
-IceBasicProject >> initialize [
-	super initialize.
-"	repositoryProperties := self readProperties.
-	repositoryProperties properties
-		at: #format
-		ifAbsent: [ 	repositoryProperties fileFormat: self backwardsCompatibleFormat ]"
-]
-
 { #category : 'accessing' }
 IceBasicProject >> name [
 	

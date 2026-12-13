@@ -1,3 +1,12 @@
+"
+I am the libgit callback of a fetch or a clone, and I report the transfer of the git objects through an `IceExternalJob`.
+
+## Variables
+
+### Instance variables
+
+- **job** (`IceExternalJob`): the job displaying the progress.
+"
 Class {
 	#name : 'IceGitTransferProgress',
 	#superclass : 'LGitTransferProgressCallback',

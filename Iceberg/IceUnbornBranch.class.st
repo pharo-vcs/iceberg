@@ -23,7 +23,7 @@ IceUnbornBranch >> changesFromCommit: anIceNoCommit [
 	^ #()
 ]
 
-{ #category : 'accessing' }
+{ #category : 'API - checkout' }
 IceUnbornBranch >> checkout: aCheckoutStreategy [
 
 	"Do nothing. An unborn branch is already HEAD"

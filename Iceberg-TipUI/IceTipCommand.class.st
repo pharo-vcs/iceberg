@@ -100,7 +100,7 @@ IceTipCommand >> isRepositoryOperational [
 			and: [ self hasUnbornProject not ] ]
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceTipCommand >> item [
 
 	^ self context selectedItem

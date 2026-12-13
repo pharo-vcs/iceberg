@@ -58,7 +58,7 @@ IceGitNetworkRemote >> owner [
 	 ^ owner
 ]
 
-{ #category : 'accessing' }
+{ #category : 'private' }
 IceGitNetworkRemote >> parseUrl [
 	| znUrl |
 	znUrl := ZnUrl fromString: url.
@@ -101,7 +101,7 @@ IceGitNetworkRemote >> projectPath [
 	^ (RelativePath withAll: projectPath) pathString
 ]
 
-{ #category : 'comparing' }
+{ #category : 'testing' }
 IceGitNetworkRemote >> referencesSameRemoteLocationAs: another [
 
 	^ (self httpsUrl withoutSuffix: '.git') sameAs:

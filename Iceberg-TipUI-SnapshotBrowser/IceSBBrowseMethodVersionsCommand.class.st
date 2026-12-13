@@ -4,11 +4,12 @@ I am a command to see different versions of a method
 Class {
 	#name : 'IceSBBrowseMethodVersionsCommand',
 	#superclass : 'IceSBBrowserAbstractMethodCommand',
-	#category : 'Iceberg-TipUI-SnapshotBrowser',
-	#package : 'Iceberg-TipUI-SnapshotBrowser'
+	#category : 'Iceberg-TipUI-SnapshotBrowser-Commands',
+	#package : 'Iceberg-TipUI-SnapshotBrowser',
+	#tag : 'Commands'
 }
 
-{ #category : 'default' }
+{ #category : 'defaults' }
 IceSBBrowseMethodVersionsCommand class >> defaultName [
 
 	^ 'Versions'

@@ -11,13 +11,13 @@ Class {
 	#tag : 'Credentials'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipEditCredentialCommand class >> defaultDescription [
 
 	^ 'Edits the credential from the store'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipEditCredentialCommand class >> defaultName [
 
 	^ 'Edit'

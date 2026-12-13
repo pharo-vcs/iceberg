@@ -14,7 +14,7 @@ Class {
 	#tag : 'View-Branch'
 }
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceTipDirectMergeType >> newMergeAction: aModel [
 
 	^ aModel newDirectMergeAction

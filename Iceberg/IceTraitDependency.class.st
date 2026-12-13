@@ -24,7 +24,7 @@ IceTraitDependency >> hash [
 	"^ definition hash"
 ]
 
-{ #category : 'visiting' }
+{ #category : 'testing' }
 IceTraitDependency >> isDependencyTo: anIceTraitDefinition [
 	^ anIceTraitDefinition name = definition name
 ]

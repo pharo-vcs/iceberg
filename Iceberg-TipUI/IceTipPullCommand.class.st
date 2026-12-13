@@ -10,19 +10,19 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipPullCommand class >> defaultDescription [
 
 	^ 'Pulls into image all commits from your version to the origin remote HEAD'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipPullCommand class >> defaultName [
 
 	^ 'Pull'
 ]
 
-{ #category : 'executing' }
+{ #category : 'accessing' }
 IceTipPullCommand >> badge [
 
 	| result |

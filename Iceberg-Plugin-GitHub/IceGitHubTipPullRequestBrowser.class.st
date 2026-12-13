@@ -238,7 +238,7 @@ IceGitHubTipPullRequestBrowser >> pullRequest: anObject [
 	pullRequest := anObject
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceGitHubTipPullRequestBrowser >> refresh [
 
 	| commitModels |
@@ -279,7 +279,7 @@ IceGitHubTipPullRequestBrowser >> repositoryModel: anObject [
 	repositoryModel := anObject
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing - model' }
 IceGitHubTipPullRequestBrowser >> setModelBeforeInitialization: aModel [
 
 	self repositoryModel: aModel

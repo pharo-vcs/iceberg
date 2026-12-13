@@ -15,7 +15,7 @@ Class {
 	#tag : 'View-Branch'
 }
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceTipSwitchAndMergeType >> newMergeAction: aModel [
 
 	^ aModel newSwitchAndMergeAction

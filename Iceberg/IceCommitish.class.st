@@ -91,7 +91,7 @@ IceCommitish >> cherryPickFrom: anotherCommit [
 	^ anotherCommit cherryPickTo: self
 ]
 
-{ #category : 'cherry-picking' }
+{ #category : 'API - cherry-picking' }
 IceCommitish >> cherryPickTo: anotherCommit [ 
 
 	| initialDiff extendedDiff commonAncestor receiverDiff |
@@ -280,7 +280,7 @@ IceCommitish >> tags [
 	^ self commit tags
 ]
 
-{ #category : 'validating' }
+{ #category : 'validation' }
 IceCommitish >> validateCanMerge [
 
 	| imageCommit headCommit mergeCommit |
@@ -300,7 +300,7 @@ IceCommitish >> validateCanMerge [
 					imageCommit description }) ].
 ]
 
-{ #category : 'validating' }
+{ #category : 'validation' }
 IceCommitish >> validateIsBranch [
 	
 	"Nothing. I'm a branch"

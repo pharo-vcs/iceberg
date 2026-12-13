@@ -62,7 +62,7 @@ IceTipConflictCheckoutReplaceLocalPanel >> descriptionText [
 		  yourself
 ]
 
-{ #category : 'action' }
+{ #category : 'actions' }
 IceTipConflictCheckoutReplaceLocalPanel >> executeFor: aRemoteBranch localBranch: aLocalBranch inRepository: aRepository [
 
 	self validate.
@@ -104,13 +104,13 @@ IceTipConflictCheckoutReplaceLocalPanel >> repository [
 	^ self model repository
 ]
 
-{ #category : 'accessing' }
+{ #category : 'validation' }
 IceTipConflictCheckoutReplaceLocalPanel >> validate [
 
 	(self confirmDeletionOf: existingBranch) ifFalse: [ ^ nil ]
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipConflictCheckoutReplaceLocalPanel >> windowIcon [
 
 	^ self icon

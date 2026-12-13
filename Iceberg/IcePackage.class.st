@@ -111,7 +111,7 @@ IcePackage >> isModified [
 	^ self isDirty
 ]
 
-{ #category : 'TOMOVE' }
+{ #category : 'accessing' }
 IcePackage >> latestVersion [
 	
 	^ self versionFor: self repository head commit

@@ -288,7 +288,7 @@ IceTipDiffPanel >> updatePresenter [
 	self basicRefresh
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipDiffPanel >> windowTitle [
 
 	^ 'Diff'

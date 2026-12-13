@@ -1,3 +1,6 @@
+"
+I am the history command that shows fewer commits.
+"
 Class {
 	#name : 'IceTipLoadLessCommand',
 	#superclass : 'IceTipRepositoryCommand',
@@ -6,7 +9,7 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'default' }
+{ #category : 'defaults' }
 IceTipLoadLessCommand class >> defaultName [ 
 	^ 'Load Less'
 ]

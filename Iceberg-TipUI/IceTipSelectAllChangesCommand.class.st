@@ -9,13 +9,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipSelectAllChangesCommand class >> defaultDescription [
 
 	^ 'Select every change, to commit all of them'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipSelectAllChangesCommand class >> defaultName [
 
 	^ 'Select all'

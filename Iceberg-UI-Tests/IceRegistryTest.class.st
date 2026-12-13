@@ -4,8 +4,9 @@ Class {
 	#instVars : [
 		'currentRegistry'
 	],
-	#category : 'Iceberg-UI-Tests',
-	#package : 'Iceberg-UI-Tests'
+	#category : 'Iceberg-UI-Tests-Registry',
+	#package : 'Iceberg-UI-Tests',
+	#tag : 'Registry'
 }
 
 { #category : 'running' }

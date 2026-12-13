@@ -9,13 +9,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipBrowseCommand class >> defaultDescription [
 
 	^ 'Browse the selected item'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipBrowseCommand class >> defaultName [
 
 	^ 'Browse...'
@@ -40,7 +40,7 @@ IceTipBrowseCommand >> iconName [
 	^ #smallSystemBrowser
 ]
 
-{ #category : 'activation' }
+{ #category : 'accessing' }
 IceTipBrowseCommand >> shortcutKey [
 
 	^ $b meta

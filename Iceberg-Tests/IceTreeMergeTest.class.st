@@ -6,7 +6,7 @@ Class {
 	#tag : 'Changes'
 }
 
-{ #category : 'test-removals' }
+{ #category : 'tests - removals' }
 IceTreeMergeTest >> buildTestTreeWithOperation: anOperation [
 
 	^ (IceNode value: (IceNoModification definition: IceRootDefinition new))
@@ -14,7 +14,7 @@ IceTreeMergeTest >> buildTestTreeWithOperation: anOperation [
 		yourself
 ]
 
-{ #category : 'test-removals' }
+{ #category : 'tests - removals' }
 IceTreeMergeTest >> testConflictingModificationWithRemoval [
 
 	| rightTree leftTree mergedTree conflictOperation |
@@ -33,7 +33,7 @@ IceTreeMergeTest >> testConflictingModificationWithRemoval [
 	self assert: conflictOperation rightContents equals: ''.
 ]
 
-{ #category : 'test-removals' }
+{ #category : 'tests - removals' }
 IceTreeMergeTest >> testConflictingNoModificationWithRemoval [
 
 	| rightTree leftTree mergedTree conflictOperation |
@@ -50,7 +50,7 @@ IceTreeMergeTest >> testConflictingNoModificationWithRemoval [
 	self assert: conflictOperation rightContents equals: ''.
 ]
 
-{ #category : 'test-removals' }
+{ #category : 'tests - removals' }
 IceTreeMergeTest >> testConflictingRemovalWithModification [
 
 	| rightTree leftTree mergedTree conflictOperation |
@@ -70,7 +70,7 @@ IceTreeMergeTest >> testConflictingRemovalWithModification [
 	self assert: conflictOperation rightContents equals: 'new'.
 ]
 
-{ #category : 'test-removals' }
+{ #category : 'tests - removals' }
 IceTreeMergeTest >> testConflictingRemovalWithNoModification [
 
 	| rightTree leftTree mergedTree conflictOperation |
@@ -87,7 +87,7 @@ IceTreeMergeTest >> testConflictingRemovalWithNoModification [
 	self assert: conflictOperation rightContents equals: 'old'.
 ]
 
-{ #category : 'test-additions' }
+{ #category : 'tests - additions' }
 IceTreeMergeTest >> testMergeConflictingAdditions [
 
 	| rightTree leftTree mergedTree conflictOperation |
@@ -104,45 +104,45 @@ IceTreeMergeTest >> testMergeConflictingAdditions [
 	self assert: conflictOperation rightContents equals: 'new2'.
 ]
 
-{ #category : 'tests-basic' }
+{ #category : 'tests - basic' }
 IceTreeMergeTest >> testMergeEmptyRootNodesReturnsNewEmptyRootNode [
 
 	| rightTree leftTree mergedTree |
 	leftTree := rightTree := IceEmptyNode new.
 	mergedTree := IceTreeMerger new merge: leftTree into: rightTree.
 
-	self assert: mergedTree isEmpty.
+	self assertEmpty: mergedTree
 ]
 
-{ #category : 'test-removals' }
+{ #category : 'tests - removals' }
 IceTreeMergeTest >> testMergeTwoEqualAdditionsIsNoModification [
 
 	| rightTree leftTree mergedTree operation |
 	leftTree := rightTree := self buildTestTreeWithOperation: (IceAddition definition: (IceTestDefinition named: 'new')).
-	
+
 	mergedTree := IceTreeMerger new merge: leftTree into: rightTree.
 	operation := (mergedTree / 'new') value.
-	
-	self assert: (mergedTree / 'new') isEmpty.
+
+	self assertEmpty: mergedTree / 'new'.
 	self deny: operation isConflict.
-	self deny: operation chosenOperation isModification.
+	self deny: operation chosenOperation isModification
 ]
 
-{ #category : 'test-removals' }
+{ #category : 'tests - removals' }
 IceTreeMergeTest >> testMergeTwoEqualRemovalsIsNoModification [
 
 	| rightTree leftTree mergedTree operation |
-	leftTree := rightTree := self buildTestTreeWithOperation: (IceRemoval definition: (IceTestDefinition named: 'old') ).
-	
+	leftTree := rightTree := self buildTestTreeWithOperation: (IceRemoval definition: (IceTestDefinition named: 'old')).
+
 	mergedTree := IceTreeMerger new merge: leftTree into: rightTree.
 	operation := (mergedTree / 'old') value.
-	
-	self assert: (mergedTree / 'old') isEmpty.
+
+	self assertEmpty: mergedTree / 'old'.
 	self deny: operation isConflict.
-	self deny: operation chosenOperation isModification.
+	self deny: operation chosenOperation isModification
 ]
 
-{ #category : 'test-modifications' }
+{ #category : 'tests - modifications' }
 IceTreeMergeTest >> testMergeTwoModificationsToDifferentDefinitionsInverseIsConflict [
 
 	| rightTree leftTree mergedTree conflictOperation |
@@ -161,7 +161,7 @@ IceTreeMergeTest >> testMergeTwoModificationsToDifferentDefinitionsInverseIsConf
 	self assert: conflictOperation leftContents equals: 'new'.
 ]
 
-{ #category : 'test-modifications' }
+{ #category : 'tests - modifications' }
 IceTreeMergeTest >> testMergeTwoModificationsToDifferentDefinitionsIsConflict [
 
 	| rightTree leftTree mergedTree conflictOperation |
@@ -181,16 +181,16 @@ IceTreeMergeTest >> testMergeTwoModificationsToDifferentDefinitionsIsConflict [
 	self assert: conflictOperation rightContents equals: 'old'.
 ]
 
-{ #category : 'test-modifications' }
+{ #category : 'tests - modifications' }
 IceTreeMergeTest >> testMergeTwoModificationsToTheSameDefinitionIsNoModification [
 
 	| rightTree leftTree mergedTree operation |
 	leftTree := rightTree := self buildTestTreeWithOperation: (IceModification left: (IceTestDefinition named: 'm1' contents: 'old') right: (IceTestDefinition named: 'm1' contents: 'new')).
-	
+
 	mergedTree := IceTreeMerger new merge: leftTree into: rightTree.
 	operation := (mergedTree / 'm1') value.
-	
-	self assert: (mergedTree / 'm1') isEmpty.
+
+	self assertEmpty: mergedTree / 'm1'.
 	self deny: operation isConflict.
-	self assert: operation chosenOperation isModification.
+	self assert: operation chosenOperation isModification
 ]

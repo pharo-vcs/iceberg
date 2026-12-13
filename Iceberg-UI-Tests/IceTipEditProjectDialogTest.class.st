@@ -1,8 +1,9 @@
 Class {
 	#name : 'IceTipEditProjectDialogTest',
 	#superclass : 'IceAbstractTestCase',
-	#category : 'Iceberg-UI-Tests',
-	#package : 'Iceberg-UI-Tests'
+	#category : 'Iceberg-UI-Tests-Dialogs',
+	#package : 'Iceberg-UI-Tests',
+	#tag : 'Dialogs'
 }
 
 { #category : 'testing' }

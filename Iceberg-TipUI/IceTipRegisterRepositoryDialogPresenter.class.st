@@ -64,7 +64,7 @@ IceTipRegisterRepositoryDialogPresenter >> onAccept: aBlock [
 	acceptBlock := aBlock
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipRegisterRepositoryDialogPresenter >> windowTitle [
 
 	^ 'Register project'

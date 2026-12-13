@@ -9,13 +9,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipCheckoutSelectedTagCommand class >> defaultDescription [
 
 	^ 'Checkout this tag for this repository. Repository will then be in Detached Head state!'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipCheckoutSelectedTagCommand class >> defaultName [
 
 	^ 'Checkout tag'

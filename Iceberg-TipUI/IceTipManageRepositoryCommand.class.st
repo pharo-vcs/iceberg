@@ -10,13 +10,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipManageRepositoryCommand class >> defaultDescription [
 
 	^ 'Open repository manager browser for this repository.'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipManageRepositoryCommand class >> defaultName [
 
 	^ 'Open Repository'

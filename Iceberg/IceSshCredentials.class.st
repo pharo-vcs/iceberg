@@ -32,13 +32,13 @@ IceSshCredentials class >> defaultUsername [
 	^ 'git'
 ]
 
-{ #category : 'printing' }
+{ #category : 'accessing' }
 IceSshCredentials >> description [
 
 	^ 'User: ' , self username , ' Public: ' , self publicKey , ' Private: ' , self privateKey 
 ]
 
-{ #category : 'printing' }
+{ #category : 'accessing' }
 IceSshCredentials >> hostDescription [
 	^ host = #'*' ifTrue: [ 'Default' ] ifFalse: [ host ]
 ]

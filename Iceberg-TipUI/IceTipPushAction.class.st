@@ -9,7 +9,7 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceTipPushAction >> basicExecute [
 	
 	context application

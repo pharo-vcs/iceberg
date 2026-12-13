@@ -15,7 +15,7 @@ IceTipRepositoryBrowserTest class >> isAbstract [
 	^ self name = #IceTipRepositoryBrowserTest
 ]
 
-{ #category : 'testing' }
+{ #category : 'tests' }
 IceTipRepositoryBrowserTest >> testHasAddRemoteButtonOnTheRight [
 	self
 		assert:
@@ -23,7 +23,7 @@ IceTipRepositoryBrowserTest >> testHasAddRemoteButtonOnTheRight [
 				anySatisfy: [ :aButton | aButton label = 'Add remote' ])
 ]
 
-{ #category : 'testing' }
+{ #category : 'tests' }
 IceTipRepositoryBrowserTest >> testHasBranchButtonOnTheLeft [
 	self
 		assert:
@@ -31,7 +31,7 @@ IceTipRepositoryBrowserTest >> testHasBranchButtonOnTheLeft [
 				anySatisfy: [ :aButton | aButton label = 'Branch' ])
 ]
 
-{ #category : 'testing' }
+{ #category : 'tests' }
 IceTipRepositoryBrowserTest >> testHasCorrectSideTreeBar [
 
 	| rootNames |
@@ -43,13 +43,13 @@ IceTipRepositoryBrowserTest >> testHasCorrectSideTreeBar [
 		'Tags' }
 ]
 
-{ #category : 'testing' }
+{ #category : 'tests' }
 IceTipRepositoryBrowserTest >> testHasHiedraHistoryBrowser [
 
 	self assert: presenter historyPanel class equals: IceTipHiedraHistoryBrowser
 ]
 
-{ #category : 'testing' }
+{ #category : 'tests' }
 IceTipRepositoryBrowserTest >> testHasMergeButtonOnTheLeft [
 	self
 		assert:

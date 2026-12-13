@@ -9,26 +9,26 @@ Class {
 	#tag : 'Base'
 }
 
-{ #category : 'assertions' }
+{ #category : 'asserting' }
 IceAbstractTestCase >> assertClassExists: aString [ 
 	
 	self assert: (self repository workingCopy environment ask includesClassNamed: aString)
 ]
 
-{ #category : 'assertions' }
+{ #category : 'asserting' }
 IceAbstractTestCase >> assertMethodExists: aMethodName inClass: aClassName [ 
 
 	self assert: ((self repository workingCopy environment ask classNamed: aClassName) includesSelector: aMethodName)
 		
 ]
 
-{ #category : 'assertions' }
+{ #category : 'asserting' }
 IceAbstractTestCase >> assertPackageExists: aString [ 
 	
 	self assert: (self repository workingCopy environment ask includesPackageNamed: aString)
 ]
 
-{ #category : 'assertions' }
+{ #category : 'asserting' }
 IceAbstractTestCase >> denyClassExists: aString [ 
 	
 	self deny: (self repository workingCopy environment ask includesClassNamed: aString)
@@ -40,7 +40,7 @@ IceAbstractTestCase >> denyMethodExists: aMethodName inClass: aClassName [
 
 ]
 
-{ #category : 'assertions' }
+{ #category : 'asserting' }
 IceAbstractTestCase >> denyPackageExists: aString [ 
 	
 	self deny: (self repository workingCopy environment ask includesPackageNamed: aString)
