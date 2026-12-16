@@ -26,3 +26,9 @@ IceUrlProtocol class >> isAbstract [
 
 	^ self == IceUrlProtocol 
 ]
+
+{ #category : 'accessing' }
+IceUrlProtocol >> bitbucketHost [
+
+	^ self subclassResponsibility
+]
