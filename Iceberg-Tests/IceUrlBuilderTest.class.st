@@ -55,7 +55,7 @@ IceUrlBuilderTest >> testBitbucketSSHUrl [
 		username: 'username' project: 'project';
 		buildUrl.
 	
-	self assert: url equals: 'git@bitbucket.org:username/project.git'
+	self assert: url equals: 'git@ssh.bitbucket.org:username/project.git'
 ]
 
 { #category : 'tests' }

@@ -12,6 +12,12 @@ IceHttpsProtocol class >> description [
 	^ 'HTTPS'
 ]
 
+{ #category : 'accessing' }
+IceHttpsProtocol >> bitbucketHost [
+
+	^ 'bitbucket.org'
+]
+
 { #category : 'composing' }
 IceHttpsProtocol >> composeUrlWithHost: host repositoryPath: path [
 	
