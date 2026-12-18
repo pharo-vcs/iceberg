@@ -108,7 +108,7 @@ IceGitHubCreatePullRequestPresenter >> baseBranchList [
 { #category : 'private' }
 IceGitHubCreatePullRequestPresenter >> baseBranchNames [
 
-	^ self baseBranches collect: [ :each | each at: #name ]
+	^ self baseBranches collect: [ :each | each at: 'name' ]
 ]
 
 { #category : 'private' }
@@ -120,7 +120,7 @@ IceGitHubCreatePullRequestPresenter >> baseBranches [
 { #category : 'accessing' }
 IceGitHubCreatePullRequestPresenter >> baseDefaultBranchName [
 
-	^ self gitBase at: #default_branch
+	^ self gitBase at: 'default_branch'
 ]
 
 { #category : 'accessing - ui' }
@@ -218,7 +218,7 @@ IceGitHubCreatePullRequestPresenter >> gitBase [
 
 	| json |
 	json := self gitRepositoryInfo.
-	^ json at: #parent ifAbsent: [ json ]
+	^ json at: 'parent' ifAbsent: [ json ]
 ]
 
 { #category : 'private' }
@@ -231,7 +231,7 @@ IceGitHubCreatePullRequestPresenter >> gitRepositoryInfo [
 { #category : 'private' }
 IceGitHubCreatePullRequestPresenter >> hasParent [
 
-	^ self gitRepositoryInfo includesKey: #parent
+	^ self gitRepositoryInfo includesKey: 'parent'
 ]
 
 { #category : 'accessing - ui' }
@@ -329,13 +329,13 @@ IceGitHubCreatePullRequestPresenter >> obtainBaseRemote [
 	| base sshUrl httpUrl |
 	
 	base := self gitBase.
-	sshUrl := base at: #ssh_url.
-	httpUrl := (base at: #git_url) copyReplaceAll: 'git://' with: 'https://'.
+	sshUrl := base at: 'ssh_url'.
+	httpUrl := (base at: 'git_url') copyReplaceAll: 'git://' with: 'https://'.
 	^ self repository remotes 
 		detect: [ :each | { sshUrl. httpUrl } includes: each url ]
 		ifNone: [  
 			(IceGitRemote url: httpUrl)
-				name: (base at: #full_name);
+				name: (base at: 'full_name');
 				yourself ]
 ]
 
