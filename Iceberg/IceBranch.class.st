@@ -26,7 +26,7 @@ IceBranch class >> named: aName inRepository: aRepository [
 { #category : 'comparing' }
 IceBranch >> = aBranch [
 
-	^ self fullname = aBranch fullname
+	^ (aBranch isKindOf: IceCommitish) and: [ self fullname = aBranch fullname ]
 ]
 
 { #category : 'API - changes' }
