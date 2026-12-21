@@ -17,12 +17,6 @@ IceTipModel >> application [
 	^ StPharoApplication current
 ]
 
-{ #category : 'private' }
-IceTipModel >> colorForError [
-
-	^ Smalltalk ui theme dangerTextColor
-]
-
 { #category : 'testing' }
 IceTipModel >> matches: aString [
 	"Override this if you want to make this model discoverable"
