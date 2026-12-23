@@ -52,13 +52,18 @@ IceGitHubAcceptPullRequestPresenter >> connectPresenters [
 { #category : 'layout' }
 IceGitHubAcceptPullRequestPresenter >> defaultLayout [
 
-	^ SpGridLayout new 
-		beColumnNotHomogeneous;
-		column: 2 expand: true;
-		build: [ :builder | builder
-			add: messageLabel; add: messageText; nextRow;
-			add: typeLabel; add: typeList; nextRow ];
-		yourself
+	^ SpBoxLayout newTopToBottom
+		  borderWidth: 5;
+		  spacing: 5;
+		  add: messageLabel expand: false;
+		  add: messageText;
+		  add: (SpBoxLayout newLeftToRight
+			   spacing: 5;
+			   add: typeLabel expand: false;
+			   add: typeList;
+			   yourself)
+		  expand: false;
+		  yourself
 ]
 
 { #category : 'accessing' }
@@ -85,9 +90,8 @@ IceGitHubAcceptPullRequestPresenter >> initializePresenters [
 	messageText := self newText.
 	typeLabel := self newLabel.
 	typeList := self newDropList.
-		
+
 	messageLabel label: 'Comment'.
-	messageText addStyle: 'lines8'.
 	messageText placeholder: self messageGhostText.
 	typeLabel label: 'Merge type'
 ]
