@@ -48,11 +48,11 @@ IceTipGitHubRepositoryPanel >> newRepository [
 		during: [ | githubRepository |
 			githubRepository := self getGitHubRepository.
 			githubRepository ifNil: [ ^ newRepository ].
-			(githubRepository at: #fork)
+			(githubRepository at: 'fork')
 				ifTrue: [ | parent remote |
-					parent := githubRepository at: #parent.
+					parent := githubRepository at: 'parent'.
 					remote := IceGitRemote
-						name: ((parent at: #owner) at: #login)
+						name: ((parent at: 'owner') at: 'login')
 						url: (parent at: self selectedProtocol githubRequestUrlKey).
 					newRepository addRemote: remote.
 					remote fetch. ] ].

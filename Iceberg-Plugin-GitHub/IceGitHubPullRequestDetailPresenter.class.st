@@ -201,7 +201,7 @@ IceGitHubPullRequestDetailPresenter >> retrieveDetail [
 		| detail mergeable |  
 		[  
 			detail := self pullRequest detail.
-			mergeable := detail at: #mergeable ]
+			mergeable := detail at: 'mergeable' ]
 		on: Error do: [ :e | 
 			mergeable := nil ].
 		mergeableMessage defer: [
