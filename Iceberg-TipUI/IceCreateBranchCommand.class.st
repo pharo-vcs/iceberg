@@ -12,13 +12,19 @@ Class {
 
 { #category : 'execution' }
 IceCreateBranchCommand >> execute [
-	| selection |
-	
-	context application newRequest
-		title: 'Create new branch';
-		label: 'Please provide the name of the new branch to be created';
-		openModalWithParent: context window.
-	selection isEmptyOrNil ifTrue: [ ^ self ].
-	self repository createBranch: selection.
-	self beSuccess
+	"The new branch starts from the commit of the image. With the head commit, the image would stay out of sync."
+
+	| branchName |
+	branchName := context application newRequest
+		              title: 'Create new branch';
+		              label: 'Please provide the name of the new branch to be created';
+		              openModalWithParent: context window.
+	branchName isEmptyOrNil ifTrue: [ ^ self ].
+	IceTipStandardAction new
+		repository: self repository;
+		message: 'Creating branch ' , branchName;
+		onSuccessRepositoryModified;
+		action: [ self repository createBranch: branchName inCommit: self repository workingCopy referenceCommit ];
+		onSuccess: [ self beSuccess ];
+		executeWithContext: context
 ]

@@ -11,9 +11,17 @@ Class {
 
 { #category : 'execution' }
 IceMergeWorkingCopyCommand >> execute [
+
 	| commit |
 	commit := self repository headCommit.
-	commit newMergeAction executeWithContext: context.
-	(self repository workingCopy referenceCommit = commit)
-		ifTrue: [ self beSuccess ]
+	IceTipStandardAction new
+		repository: self repository;
+		message: 'Merging ' , commit shortId , ' into the image';
+		onSuccessRepositoryModified;
+		action: [
+			commit merge.
+			self repository workingCopy referenceCommit = commit ifFalse: [
+				IceMergeAborted signal: 'There is nothing to merge, because the branch is behind the commit of the image. Create a new branch to commit your changes.' ] ];
+		onSuccess: [ self beSuccess ];
+		executeWithContext: context
 ]

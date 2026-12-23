@@ -231,17 +231,19 @@ IceMerge >> updateHead [
 	 - the current branch"
 
 	| commitToAdvance |
+	self headCommit = mergeCommit ifTrue: [ "Only the image is behind. Moving the branch to its own commit would discard the changes of the files on the disk that are not committed."
+		repository workingCopy adoptCommit: mergeCommit.
+		^ self ].
 	commitToAdvance := self isFastForward
-		ifTrue: [ "Fast-forward. There is no need to update the working copy in disk.
+		                   ifTrue: [ "Fast-forward. There is no need to update the working copy in disk.
 			Changing the commit in the branch below will checkout the commit in disk."
-			repository workingCopy adoptCommit: mergeCommit.
-			mergeCommit ]
-		ifFalse: [ "Merge case"
-			repository workingCopy
-				setMergeStateBetweenCommits:
-					{self leftCommit.
-					mergeCommit}.
-			repository workingCopy commitChanges: self withMessage: 'Merge ' , mergeCommit id asString force: true ].
+			                   repository workingCopy adoptCommit: mergeCommit.
+			                   mergeCommit ]
+		                   ifFalse: [ "Merge case"
+			                   repository workingCopy setMergeStateBetweenCommits: {
+				                   self leftCommit.
+				                   mergeCommit }.
+			                   repository workingCopy commitChanges: self withMessage: 'Merge ' , mergeCommit id asString force: true ].
 	repository branch commit: commitToAdvance
 ]
 
