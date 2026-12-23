@@ -133,14 +133,19 @@ WARNING: If you have external files, you may need to verify the conflicts there.
 
 { #category : 'visiting' }
 IceTipInteractiveErrorVisitor >> visitMissingCredentialsError: anError [
+	| okToResume |
 
+	okToResume := false.
 	((IceTipGitUsernameAndEmailDialogPresenter 
 		newApplication: context application 
 		model: self repository)
-		onAccept: [ anError resume ];
+		onAccept: [ okToResume := true ];
 		asModalWindow)
 			centeredRelativeTo: context window;
-			open
+			open.
+			
+	okToResume ifFalse: [ ^ self ].
+	anError resume
 ]
 
 { #category : 'visiting' }
