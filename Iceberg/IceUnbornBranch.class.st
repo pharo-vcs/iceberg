@@ -12,7 +12,7 @@ Class {
 { #category : 'comparing' }
 IceUnbornBranch >> = anotherBranch [
 
-	^ anotherBranch isUnbornBranch
+	^ (anotherBranch isKindOf: IceCommitish) and: [ anotherBranch isUnbornBranch ]
 ]
 
 { #category : 'API - changes' }

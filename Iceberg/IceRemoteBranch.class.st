@@ -18,8 +18,7 @@ Class {
 { #category : 'comparing' }
 IceRemoteBranch >> = aBranch [
 
-	^ aBranch isRemote
-		and: [ self name = aBranch name ]
+	^ (aBranch isKindOf: IceCommitish) and: [ aBranch isRemote and: [ self name = aBranch name ] ]
 ]
 
 { #category : 'API - checkout' }
