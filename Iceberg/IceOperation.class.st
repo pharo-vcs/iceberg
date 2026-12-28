@@ -1,5 +1,5 @@
 "
-I represent a merge operation. I know how to install myself in the system, how to inverse myself and how to show the definitions I'm being applied to. Check my subclasses for more information.
+I represent a merge operation. I know how to inverse myself and how to show the definitions I'm being applied to. Check my subclasses for more information.
 "
 Class {
 	#name : 'IceOperation',
@@ -65,12 +65,6 @@ IceOperation >> hasChanges [
 { #category : 'comparing' }
 IceOperation >> hash [
 	^ self leftDefinition hash
-]
-
-{ #category : 'operations' }
-IceOperation >> install [
-	
-	self leftDefinition install
 ]
 
 { #category : 'operations' }

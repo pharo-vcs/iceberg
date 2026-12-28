@@ -708,8 +708,11 @@ IceWorkingCopy >> removeClassNamed: aString [
 ]
 
 { #category : 'private - impacting changes' }
-IceWorkingCopy >> removeMethod: anIceMethodDefinition [ 
-	
+IceWorkingCopy >> removeMethod: anIceMethodDefinition [
+	"The method may not be loaded, for example when the merge that adds it is not finished"
+
+	(anIceMethodDefinition contextClass isNotNil and: [
+		 anIceMethodDefinition contextClass includesSelector: anIceMethodDefinition selector ]) ifFalse: [ ^ self ].
 	anIceMethodDefinition asMCDefinition unload
 ]
 

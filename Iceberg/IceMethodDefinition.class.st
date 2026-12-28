@@ -106,12 +106,6 @@ IceMethodDefinition >> contextClass [
 	^ class
 ]
 
-{ #category : 'actions' }
-IceMethodDefinition >> install [
-	
-	self asMCDefinition load
-]
-
 { #category : 'morphic - compatibility' }
 IceMethodDefinition >> isLoadable [
 	^ self contextClass isNotNil
