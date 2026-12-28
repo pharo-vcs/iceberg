@@ -343,3 +343,23 @@ IceGitRemoteTest >> testSSHRemoteNotEqualsLocationThanSCPRemote [
 	scpremote := IceGitScpRemote new url: 'git@github.com:different/iceberg.git'.
 	self deny: (sshremote referencesSameRemoteLocationAs: scpremote).
 ]
+
+{ #category : 'tests' }
+IceGitRemoteTest >> testUrlEndingWithSlashIsTheSameRemote [
+
+	#( 'ssh://git@host:22/group/owner/project.git/' 'git@host:group/owner/project.git/' 'git://host/group/owner/project.git/' 'http://host/group/owner/project.git/' 'https://host/group/owner/project/' ) do: [ :url |
+		| remote |
+		remote := IceGitRemote url: url.
+		self assert: remote projectName equals: 'project'.
+		self assert: remote owner equals: 'owner'.
+		self assert: remote path asArray equals: #( 'group' ).
+		self assert: remote url equals: url.
+		self assert: (remote referencesSameRemoteLocationAs: (IceGitRemote url: url allButLast)) ]
+]
+
+{ #category : 'tests' }
+IceGitRemoteTest >> testUrlWithoutProjectIsWrong [
+
+	#( 'ssh://' 'ssh://git@host' 'ssh://git@host:22/' 'git://host' 'http://host//' 'https://user:password' 'https://host/%' ) do: [ :url |
+		self should: [ IceGitRemote url: url ] raise: IceWrongUrl ]
+]
