@@ -210,6 +210,17 @@ IceTipMergePresenterTest >> testInstallInPackageThatIsNotLoaded [
 ]
 
 { #category : 'tests' }
+IceTipMergePresenterTest >> testMenuOfClassThatIsNotLoaded [
+	"The menu asks each command whether it is enabled before it opens"
+
+	| browse |
+	self openMergeOfPackageThatIsNotLoaded.
+	self selectRow: #IcebergMockOtherClass.
+	browse := presenter changesTreeActions allCommands detect: [ :each | each name = 'Browse' ].
+	self deny: browse canBeExecuted
+]
+
+{ #category : 'tests' }
 IceTipMergePresenterTest >> testRevertAddedMethodThatIsNotLoaded [
 
 	self openMergeWithConflicts.
