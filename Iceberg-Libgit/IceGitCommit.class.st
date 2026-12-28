@@ -139,12 +139,6 @@ IceGitCommit >> fetchPackageNames [
 ]
 
 { #category : 'accessing' }
-IceGitCommit >> fileModeAt: aPath [
-
-	^ (self entryByPath: aPath pathString) fileMode value
-]
-
-{ #category : 'accessing' }
 IceGitCommit >> fileSystem [
 	
 	^ (FileSystem onGitCommit: self libgitCommit) root

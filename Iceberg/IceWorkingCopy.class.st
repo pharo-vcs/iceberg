@@ -313,13 +313,6 @@ IceWorkingCopy >> discardChanges: aTree [
 ]
 
 { #category : 'accessing' }
-IceWorkingCopy >> fileModeAt: aPath [
-	"The disk cannot always tell the mode git keeps for a file (see IceFileDefinition)."
-
-	^ nil
-]
-
-{ #category : 'accessing' }
 IceWorkingCopy >> fileSystem [
 	
 	^ repository location ifNil: [ FileSystem memory root ]

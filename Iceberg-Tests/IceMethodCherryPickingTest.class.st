@@ -72,7 +72,7 @@ IceMethodCherryPickingTest >> testAddMethodInCommitChangingModeOfFile [
 	storeModes value: 2.
 	commitToCherryPick := self repository commitWithMessage: 'Adding method and changing modes'.
 	modes do: [ :each |
-		self assert: (commitToCherryPick fileModeAt: (Path from: each key)) equals: each value last ].
+		self assert: (commitToCherryPick entryByPath: each key) fileMode value equals: each value last ].
 
 	self repository checkoutBranch: 'master'.
 	diff := (self repository cherryPickFrom: commitToCherryPick) collect: [ :each | each chosenOperation ].

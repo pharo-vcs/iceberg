@@ -222,7 +222,12 @@ IceGitMergeTest >> testMergeKeepsSymbolicLinks [
 	self assertFile: 'link' hasContents: 'other missing' mode: 8r120000.
 	self assertFile: 'new' hasContents: 'other.txt' mode: 8r120000.
 	self deny: (self repository headCommit fileSystem / 'removed') exists.
-	self deny: (self repository location / 'missing') exists
+	self deny: (self repository location / 'missing') exists.
+
+	"On Windows, git writes the links as text files"
+	OSPlatform current isWindows ifTrue: [ ^ self ].
+	self assert: (self repository location / 'link') isSymlink.
+	self assert: (self repository location / 'new') isSymlink
 ]
 
 { #category : 'tests' }

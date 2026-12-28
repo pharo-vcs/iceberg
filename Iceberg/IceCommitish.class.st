@@ -147,13 +147,6 @@ IceCommitish >> diffToParent [
 	^ self diffTo: self parent
 ]
 
-{ #category : 'accessing' }
-IceCommitish >> fileModeAt: aPath [
-	"Answer the git mode of a file, or nil when it is not known (see IceFileDefinition)."
-
-	^ nil
-]
-
 { #category : 'API - packages' }
 IceCommitish >> includesPackageNamed: aString [
 	
