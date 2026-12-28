@@ -88,14 +88,14 @@ IceTipMergePresenter >> changesTreeActions [
 						  name: 'Install incoming version';
 						  iconName: #smallUpdate;
 						  description: 'Install the version been merged in the image.';
-						  action: [ self selectedMethod definition install ];
+						  action: [ self installIncomingVersion ];
 						  actionEnabled: [ self selectedMethod isNotNil ] ];
 				  addActionWith: [ :action |
 					  action
 						  name: 'Revert change';
 						  iconName: #cancel;
 						  description: 'Revert the selected change.';
-						  action: [ changesTree selectedItem inverseDefinition install ];
+						  action: [ self revertChange ];
 						  actionEnabled: [ changesTree selectedItem isNotNil ] ];
 				  addActionWith: [ :action |
 					  action
@@ -288,6 +288,24 @@ IceTipMergePresenter >> initializePresenters [
 ]
 
 { #category : 'actions' }
+IceTipMergePresenter >> installIncomingVersion [
+
+	self loadOperation: changesTree selectedItem value leftOperation
+]
+
+{ #category : 'actions' }
+IceTipMergePresenter >> loadOperation: anOperation [
+	"Load only this operation, made for the selected item, in the image. The merge loads the others once the conflicts are resolved.
+	Like the merge, I skip a package that is not loaded: with only one item of it in the image, the next commit would remove the others."
+
+	| packageNode workingCopy |
+	packageNode := merger packageNodeOf: changesTree selectedItem ifNone: [ ^ self ].
+	workingCopy := merger repository workingCopy.
+	(workingCopy isLoadedPackageNamed: packageNode key) ifFalse: [ ^ self ].
+	workingCopy loadChangesInWorkingCopy: (IceNode value: anOperation)
+]
+
+{ #category : 'actions' }
 IceTipMergePresenter >> markAllAsConflict [
 
 	merger conflictsDo: [ :conflict | conflict clearSelection ].
@@ -318,6 +336,13 @@ IceTipMergePresenter >> nextConflict [
 	| currentNode |
 	currentNode := changesTree selectedItem ifNil: [ merger mergeTree children first ].
 	^ currentNode nextNodeSuchThat: [ :item | item value isConflict and: [ item value isResolved not ] ] ifNone: [ nil ]
+]
+
+{ #category : 'actions' }
+IceTipMergePresenter >> revertChange [
+	"Load again our version of the selected item"
+
+	self loadOperation: (merger targetOperationFor: changesTree selectedItem)
 ]
 
 { #category : 'actions' }

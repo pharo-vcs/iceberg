@@ -39,7 +39,7 @@ IceLibgitErrorVisitor >> context: anObject [
 { #category : 'visiting' }
 IceLibgitErrorVisitor >> visitECONFLICT: anError [
 	anError object =  LGitErrorTypeEnum giterr_checkout
-		ifTrue: [ ^ anError resignalAs: IceCheckoutConflictError new ].
+		ifTrue: [ ^ anError resignalAs: (IceCheckoutConflictError new messageText: anError messageText) ].
 	self visitGenericError: anError
 ]
 
