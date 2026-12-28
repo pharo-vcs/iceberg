@@ -63,8 +63,7 @@ IceFileDefinition >> basicContents: anObject [
 { #category : 'merging' }
 IceFileDefinition >> changesOnlyModeOf: aDefinition [
 
-	^ aDefinition isFileDefinition and: [
-		  contents = aDefinition basicContents and: [ self isRegularFile and: [ aDefinition isRegularFile ] ] ]
+	^ (self hasSameFileContentsAs: aDefinition) and: [ self isRegularFile and: [ aDefinition isRegularFile ] ]
 ]
 
 { #category : 'accessing' }
@@ -82,6 +81,12 @@ IceFileDefinition >> contents [
 IceFileDefinition >> contents: anObject [
 
 	contents := anObject
+]
+
+{ #category : 'comparing' }
+IceFileDefinition >> hasSameFileContentsAs: aDefinition [
+
+	^ aDefinition isFileDefinition and: [ contents = aDefinition basicContents ]
 ]
 
 { #category : 'comparing' }

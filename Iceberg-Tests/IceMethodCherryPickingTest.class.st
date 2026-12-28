@@ -51,23 +51,27 @@ IceMethodCherryPickingTest >> testAddMethodInClassAsDependency [
 
 { #category : 'tests' }
 IceMethodCherryPickingTest >> testAddMethodInCommitChangingModeOfFile [
-	"Only code is picked, so the new mode of the file is not a change to pick."
+	"Only code is picked, so the new mode of a file is not a change to pick, even when it makes the file a symbolic link."
 
-	| path commitToCherryPick diff |
-	path := Path from: 'run.sh'.
-	(self repository location resolve: path) writeStreamDo: [ :stream | stream << 'script' ].
-	self repository index
-		addPath: path;
-		storeMode: 8r100644 ofPath: path.
-	self repository commitWithMessage: 'Adding file'.
+	| modes storeModes commitToCherryPick diff |
+	modes := {
+		'run.sh' -> #( 8r100644 8r100755 ).
+		'toLink' -> #( 8r100644 8r120000 ).
+		'toFile' -> #( 8r120000 8r100644 ) }.
+	storeModes := [ :index | modes do: [ :each |
+		self repository index
+			addPath: (Path from: each key);
+			storeMode: (each value at: index) ofPath: (Path from: each key) ] ].
+	modes do: [ :each | (self repository location / each key) writeStreamDo: [ :stream | stream << 'target' ] ].
+	storeModes value: 1.
+	self repository commitWithMessage: 'Adding files'.
 
 	self repository createBranch: 'b2'.
 	self repository workingCopy createMethod: 'm1 ^42' inClass: 'TestClass'.
-	self repository index
-		addPath: path;
-		storeMode: 8r100755 ofPath: path.
-	commitToCherryPick := self repository commitWithMessage: 'Adding method and changing mode'.
-	self assert: (commitToCherryPick fileModeAt: path) equals: 8r100755.
+	storeModes value: 2.
+	commitToCherryPick := self repository commitWithMessage: 'Adding method and changing modes'.
+	modes do: [ :each |
+		self assert: (commitToCherryPick fileModeAt: (Path from: each key)) equals: each value last ].
 
 	self repository checkoutBranch: 'master'.
 	diff := (self repository cherryPickFrom: commitToCherryPick) collect: [ :each | each chosenOperation ].

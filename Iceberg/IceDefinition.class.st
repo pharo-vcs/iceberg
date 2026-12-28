@@ -70,6 +70,13 @@ IceDefinition >> contextClass [
 ]
 
 { #category : 'comparing' }
+IceDefinition >> hasSameFileContentsAs: aDefinition [
+	"Only files have contents to compare apart from the rest of the definition."
+
+	^ false
+]
+
+{ #category : 'comparing' }
 IceDefinition >> hash [
 
 	^ self name hash
