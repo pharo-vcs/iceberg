@@ -195,6 +195,28 @@ IceMerge >> targetDescription [
 ]
 
 { #category : 'accessing' }
+IceMerge >> targetOperationFor: aNode [
+	"Answer the operation that puts back in the image what the target version has for a node of my tree.
+	I read it from the target version, since the operations of the tree only know the common ancestor when the target version did not change the node."
+
+	| packageNode tree |
+	packageNode := aNode withAllParentNodes
+		               detect: [ :each | each definition isPackageDefinition ]
+		               ifNone: [ "Only packages are loaded in the image" ^ IceNoModification definition: aNode definition ].
+
+	tree := IceNode new.
+	IceMCPackageImporter new
+		package: (IcePackage named: packageNode key repository: repository);
+		version: self targetVersion;
+		importOn: tree.
+
+	^ tree
+		  resolve: (RelativePath withAll: (aNode allPathSegments allButFirst: packageNode allPathSegments size - 1))
+		  ifPresent: [ :definition | IceNoModification definition: definition ]
+		  ifAbsent: [ IceRemoval definition: aNode definition ]
+]
+
+{ #category : 'accessing' }
 IceMerge >> targetVersion [
 	"This is the commit that will receive the changes. 
 	In a merge, the commit receiving the changes is the head of the repository."

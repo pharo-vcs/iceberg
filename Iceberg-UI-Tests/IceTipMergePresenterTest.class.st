@@ -8,7 +8,8 @@ Class {
 	#superclass : 'IceAbstractTestCase',
 	#instVars : [
 		'class',
-		'presenter'
+		'presenter',
+		'base'
 	],
 	#category : 'Iceberg-UI-Tests-Browsers',
 	#package : 'Iceberg-UI-Tests',
@@ -62,6 +63,40 @@ IceTipMergePresenterTest >> newFixture [
 	^ IceBasicRepositoryFixture inGit
 ]
 
+{ #category : 'running' }
+IceTipMergePresenterTest >> openMergeOf: incomingBlock into: oursBlock [
+	"Each block changes the code of the base commit in its own branch. The image then holds our branch."
+
+	| incoming |
+	self checkoutNewBranch: 'incoming' from: base.
+	incomingBlock value.
+	incoming := self commit: 'Incoming'.
+
+	self checkoutNewBranch: 'ours' from: base.
+	oursBlock value.
+	self commit: 'Ours'.
+
+	presenter := IceTipMergePresenter forMerger: (IceMerge new
+		              repository: self repository;
+		              mergeCommit: incoming;
+		              calculateChanges;
+		              yourself)
+]
+
+{ #category : 'running' }
+IceTipMergePresenterTest >> openMergeWithConflicts [
+	"In both branches, the class has another slot and #changed another source. Only the incoming branch adds #added, and it removes #removed that our branch changed."
+
+	self
+		openMergeOf: [
+			self defineClassWithSlots: #( incoming ).
+			self compile: #( 'changed ^ 2' 'added ^ 2' ).
+			class removeSelector: #removed ]
+		into: [
+			self defineClassWithSlots: #( ours ).
+			self compile: #( 'changed ^ 1' 'removed ^ 1' ) ]
+]
+
 { #category : 'actions' }
 IceTipMergePresenterTest >> selectRow: aKey [
 	"Select the class or the method with this name in the tree of changes"
@@ -75,32 +110,13 @@ IceTipMergePresenterTest >> selectRow: aKey [
 
 { #category : 'running' }
 IceTipMergePresenterTest >> setUp [
-	"The image holds our branch. In both branches, the class has another slot and #changed another source. Only the incoming branch adds #added, and it removes #removed that our branch changed."
 
-	| base incoming |
 	super setUp.
 	self repository workingCopy: (IceWorkingCopy repository: self repository).
 	self defineClassWithSlots: #(  ).
 	self compile: #( 'changed ^ 0' 'removed ^ 0' ).
 	self workingCopy addPackageNamed: self packageName1.
-	base := self commit: 'Base'.
-
-	self checkoutNewBranch: 'incoming' from: base.
-	self defineClassWithSlots: #( incoming ).
-	self compile: #( 'changed ^ 2' 'added ^ 2' ).
-	class removeSelector: #removed.
-	incoming := self commit: 'Incoming'.
-
-	self checkoutNewBranch: 'ours' from: base.
-	self defineClassWithSlots: #( ours ).
-	self compile: #( 'changed ^ 1' 'removed ^ 1' ).
-	self commit: 'Ours'.
-
-	presenter := IceTipMergePresenter forMerger: (IceMerge new
-		              repository: self repository;
-		              mergeCommit: incoming;
-		              calculateChanges;
-		              yourself)
+	base := self commit: 'Base'
 ]
 
 { #category : 'running' }
@@ -113,6 +129,7 @@ IceTipMergePresenterTest >> tearDown [
 { #category : 'tests' }
 IceTipMergePresenterTest >> testInstallAndRevertAddedMethod [
 
+	self openMergeWithConflicts.
 	self selectRow: #added.
 	self execute: 'Install incoming version'.
 	self assert: (class >> #added) sourceCode equals: 'added ^ 2'.
@@ -125,6 +142,7 @@ IceTipMergePresenterTest >> testInstallAndRevertAddedMethod [
 IceTipMergePresenterTest >> testInstallAndRevertChangedClass [
 	"The menu offers the install only on methods"
 
+	self openMergeWithConflicts.
 	self selectRow: class name.
 	presenter installIncomingVersion.
 	self assert: class slotNames equals: #( incoming ).
@@ -136,6 +154,7 @@ IceTipMergePresenterTest >> testInstallAndRevertChangedClass [
 { #category : 'tests' }
 IceTipMergePresenterTest >> testInstallAndRevertChangedMethod [
 
+	self openMergeWithConflicts.
 	self selectRow: #changed.
 	self execute: 'Install incoming version'.
 	self assert: (class >> #changed) sourceCode equals: 'changed ^ 2'.
@@ -147,6 +166,7 @@ IceTipMergePresenterTest >> testInstallAndRevertChangedMethod [
 { #category : 'tests' }
 IceTipMergePresenterTest >> testInstallAndRevertRemovedMethod [
 
+	self openMergeWithConflicts.
 	self selectRow: #removed.
 	self execute: 'Install incoming version'.
 	self deny: (class includesSelector: #removed).
@@ -158,7 +178,48 @@ IceTipMergePresenterTest >> testInstallAndRevertRemovedMethod [
 { #category : 'tests' }
 IceTipMergePresenterTest >> testRevertAddedMethodThatIsNotLoaded [
 
+	self openMergeWithConflicts.
 	self selectRow: #added.
 	self execute: 'Revert change'.
 	self deny: (class includesSelector: #added)
+]
+
+{ #category : 'tests' }
+IceTipMergePresenterTest >> testRevertChangeMadeInBothBranches [
+
+	| change |
+	change := [
+		          self compile: #( 'changed ^ 1' 'added ^ 1' ).
+		          class removeSelector: #removed ].
+	self openMergeOf: change into: change.
+
+	#( changed added removed ) do: [ :selector |
+		self selectRow: selector.
+		self execute: 'Revert change' ].
+	self assert: (class >> #changed) sourceCode equals: 'changed ^ 1'.
+	self assert: (class >> #added) sourceCode equals: 'added ^ 1'.
+	self deny: (class includesSelector: #removed)
+]
+
+{ #category : 'tests' }
+IceTipMergePresenterTest >> testRevertClassChangedOnlyInOurBranch [
+
+	self openMergeOf: [ self compile: #( 'changed ^ 2' ) ] into: [ self defineClassWithSlots: #( ours ) ].
+	self selectRow: class name.
+	self execute: 'Revert change'.
+	self assert: class slotNames equals: #( ours )
+]
+
+{ #category : 'tests' }
+IceTipMergePresenterTest >> testRevertClassSideKeepsOurInstanceSide [
+	"The class side has no definition of its own: loading it also loads the instance side"
+
+	self openMergeOf: [ class class addInstVarNamed: 'incoming' ] into: [ self defineClassWithSlots: #( ours ) ].
+	self selectRow: class class name.
+	presenter installIncomingVersion.
+	self assert: class class slotNames equals: #( incoming ).
+
+	self execute: 'Revert change'.
+	self assertEmpty: class class slotNames.
+	self assert: class slotNames equals: #( ours )
 ]

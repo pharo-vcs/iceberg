@@ -335,8 +335,9 @@ IceTipMergePresenter >> nextConflict [
 
 { #category : 'actions' }
 IceTipMergePresenter >> revertChange [
+	"Load again our version of the selected item"
 
-	self loadOperation: changesTree selectedItem inverseDefinition
+	self loadOperation: (merger targetOperationFor: changesTree selectedItem)
 ]
 
 { #category : 'actions' }
