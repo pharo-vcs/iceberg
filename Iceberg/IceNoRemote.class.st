@@ -8,3 +8,9 @@ Class {
 	#package : 'Iceberg',
 	#tag : 'Errors'
 }
+
+{ #category : 'visiting' }
+IceNoRemote >> acceptError: aVisitor [
+
+	aVisitor visitNoRemote: self
+]
