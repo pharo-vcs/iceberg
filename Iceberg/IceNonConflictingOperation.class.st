@@ -104,6 +104,12 @@ IceNonConflictingOperation >> leftDefinition [
 ]
 
 { #category : 'accessing' }
+IceNonConflictingOperation >> leftOperation [
+
+	^ operation
+]
+
+{ #category : 'accessing' }
 IceNonConflictingOperation >> operation: anIceModification [ 
 	operation := anIceModification
 ]

@@ -88,14 +88,14 @@ IceTipMergePresenter >> changesTreeActions [
 						  name: 'Install incoming version';
 						  iconName: #smallUpdate;
 						  description: 'Install the version been merged in the image.';
-						  action: [ self selectedMethod definition install ];
+						  action: [ self installIncomingVersion ];
 						  actionEnabled: [ self selectedMethod isNotNil ] ];
 				  addActionWith: [ :action |
 					  action
 						  name: 'Revert change';
 						  iconName: #cancel;
 						  description: 'Revert the selected change.';
-						  action: [ changesTree selectedItem inverseDefinition install ];
+						  action: [ self revertChange ];
 						  actionEnabled: [ changesTree selectedItem isNotNil ] ];
 				  addActionWith: [ :action |
 					  action
@@ -288,6 +288,19 @@ IceTipMergePresenter >> initializePresenters [
 ]
 
 { #category : 'actions' }
+IceTipMergePresenter >> installIncomingVersion [
+
+	self loadOperation: changesTree selectedItem value leftOperation
+]
+
+{ #category : 'actions' }
+IceTipMergePresenter >> loadOperation: anOperation [
+	"Load only this operation in the image. The merge loads the others once the conflicts are resolved."
+
+	merger repository workingCopy loadChangesInWorkingCopy: (IceNode value: anOperation)
+]
+
+{ #category : 'actions' }
 IceTipMergePresenter >> markAllAsConflict [
 
 	merger conflictsDo: [ :conflict | conflict clearSelection ].
@@ -318,6 +331,12 @@ IceTipMergePresenter >> nextConflict [
 	| currentNode |
 	currentNode := changesTree selectedItem ifNil: [ merger mergeTree children first ].
 	^ currentNode nextNodeSuchThat: [ :item | item value isConflict and: [ item value isResolved not ] ] ifNone: [ nil ]
+]
+
+{ #category : 'actions' }
+IceTipMergePresenter >> revertChange [
+
+	self loadOperation: changesTree selectedItem inverseDefinition
 ]
 
 { #category : 'actions' }

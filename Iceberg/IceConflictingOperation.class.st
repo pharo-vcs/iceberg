@@ -62,8 +62,9 @@ IceConflictingOperation >> description [
 
 { #category : 'accessing' }
 IceConflictingOperation >> inverseDefinition [
+	"The inverse of the left operation would give the common ancestor, that is neither of the two versions of the conflict"
 
-	^ leftOperation inverse
+	^ rightOperation
 ]
 
 { #category : 'testing' }
