@@ -236,6 +236,13 @@ IceCommitish >> readerClass [
 ]
 
 { #category : 'accessing' }
+IceCommitish >> referenceCommit [
+	"Polymorphic with IceWorkingCopy, whose reference commit is the one of the code loaded in the image."
+
+	^ self commit
+]
+
+{ #category : 'accessing' }
 IceCommitish >> repository [
 	^ repository
 ]
