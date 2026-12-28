@@ -140,6 +140,18 @@ IceMerge >> leftCommit [
 
 ]
 
+{ #category : 'execution' }
+IceMerge >> loadOperation: anOperation for: aNode [
+	"Load only this operation, made for a node of my tree, in the image. I load the others once the conflicts are resolved.
+	As I do then, I skip a package that is not loaded: with only one item of it in the image, the next commit would remove the others."
+
+	| packageNode workingCopy |
+	packageNode := self packageNodeOf: aNode ifNone: [ ^ self ].
+	workingCopy := repository workingCopy.
+	(workingCopy isLoadedPackageNamed: packageNode key) ifFalse: [ ^ self ].
+	workingCopy loadChangesInWorkingCopy: (IceNode value: anOperation)
+]
+
 { #category : 'accessing' }
 IceMerge >> mergeCommit: aCommit [ 
 	mergeCommit := aCommit

@@ -238,7 +238,7 @@ IceTipMergePresenter >> initializeDialogWindow: aDialogWindowPresenter [
 		               presenter beOk.
 		               presenter close ].
 
-	mergeButton disable
+	mergeButton enabled: merger isMerged
 ]
 
 { #category : 'initialization' }
@@ -295,14 +295,9 @@ IceTipMergePresenter >> installIncomingVersion [
 
 { #category : 'actions' }
 IceTipMergePresenter >> loadOperation: anOperation [
-	"Load only this operation, made for the selected item, in the image. The merge loads the others once the conflicts are resolved.
-	Like the merge, I skip a package that is not loaded: with only one item of it in the image, the next commit would remove the others."
+	"Load only this operation, made for the selected item, in the image"
 
-	| packageNode workingCopy |
-	packageNode := merger packageNodeOf: changesTree selectedItem ifNone: [ ^ self ].
-	workingCopy := merger repository workingCopy.
-	(workingCopy isLoadedPackageNamed: packageNode key) ifFalse: [ ^ self ].
-	workingCopy loadChangesInWorkingCopy: (IceNode value: anOperation)
+	merger loadOperation: anOperation for: changesTree selectedItem
 ]
 
 { #category : 'actions' }
@@ -333,9 +328,12 @@ IceTipMergePresenter >> merger: anIceMerger [
 { #category : 'accessing' }
 IceTipMergePresenter >> nextConflict [
 
-	| currentNode |
-	currentNode := changesTree selectedItem ifNil: [ merger mergeTree children first ].
-	^ currentNode nextNodeSuchThat: [ :item | item value isConflict and: [ item value isResolved not ] ] ifNone: [ nil ]
+	| isUnresolved currentNode |
+	isUnresolved := [ :item | item value isConflict and: [ item value isResolved not ] ].
+	currentNode := changesTree selectedItem ifNil: [
+		               merger mergeTree nextNodeSuchThat: isUnresolved ifFound: [ :node | ^ node ].
+		               ^ nil ].
+	^ currentNode nextNodeSuchThat: isUnresolved ifNone: [ nil ]
 ]
 
 { #category : 'actions' }
