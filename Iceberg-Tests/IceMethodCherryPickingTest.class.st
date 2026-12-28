@@ -54,6 +54,7 @@ IceMethodCherryPickingTest >> testAddMethodInCommitChangingModeOfFile [
 	"Only code is picked, so the new mode of a file is not a change to pick, even when it makes the file a symbolic link."
 
 	| modes storeModes commitToCherryPick diff |
+	self avoidSymbolicLinksOnWindows.
 	modes := {
 		'run.sh' -> #( 8r100644 8r100755 ).
 		'toLink' -> #( 8r100644 8r120000 ).

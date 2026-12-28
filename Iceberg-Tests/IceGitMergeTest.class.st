@@ -202,6 +202,7 @@ IceGitMergeTest >> testMergeKeepsModeOfConflictingFile [
 IceGitMergeTest >> testMergeKeepsSymbolicLinks [
 
 	| branchMaster newBranch |
+	self avoidSymbolicLinksOnWindows.
 	self commitFile: 'link' contents: 'missing' mode: 8r120000.
 	self commitFile: 'removed' contents: 'missing' mode: 8r120000.
 	branchMaster := self repository branch.
