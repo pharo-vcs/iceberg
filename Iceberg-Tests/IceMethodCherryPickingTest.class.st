@@ -50,6 +50,33 @@ IceMethodCherryPickingTest >> testAddMethodInClassAsDependency [
 ]
 
 { #category : 'tests' }
+IceMethodCherryPickingTest >> testAddMethodInCommitChangingModeOfFile [
+	"Only code is picked, so the new mode of the file is not a change to pick."
+
+	| path commitToCherryPick diff |
+	path := Path from: 'run.sh'.
+	(self repository location resolve: path) writeStreamDo: [ :stream | stream << 'script' ].
+	self repository index
+		addPath: path;
+		storeMode: 8r100644 ofPath: path.
+	self repository commitWithMessage: 'Adding file'.
+
+	self repository createBranch: 'b2'.
+	self repository workingCopy createMethod: 'm1 ^42' inClass: 'TestClass'.
+	self repository index
+		addPath: path;
+		storeMode: 8r100755 ofPath: path.
+	commitToCherryPick := self repository commitWithMessage: 'Adding method and changing mode'.
+	self assert: (commitToCherryPick fileModeAt: path) equals: 8r100755.
+
+	self repository checkoutBranch: 'master'.
+	diff := (self repository cherryPickFrom: commitToCherryPick) collect: [ :each | each chosenOperation ].
+
+	self assert: diff children size equals: 1.
+	self assert: (diff / self packageName1 / 'TestClass' / 'm1') value isAddition
+]
+
+{ #category : 'tests' }
 IceMethodCherryPickingTest >> testAddMethodInExistingClass [
 	| commitToCherryPick diff mergeTree |
 	self repository createBranch: 'b2'.

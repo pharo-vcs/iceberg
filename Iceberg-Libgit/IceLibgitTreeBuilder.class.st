@@ -202,3 +202,13 @@ IceLibgitTreeBuilder >> repository [
 		ifNotNil: [ self parent repository ]
 		ifNil: [ self initialTree owner ]
 ]
+
+{ #category : 'adding' }
+IceLibgitTreeBuilder >> setMode: anInteger ofEntry: aLGitTreeEntry [
+
+	self builder
+		addEntryWithId: aLGitTreeEntry objectId
+		filename: aLGitTreeEntry filename
+		filemode: (LGitFilemodeEnum fromInteger: anInteger).
+	hasChanges := true
+]

@@ -83,6 +83,12 @@ IceNodeQuery >> visitExtensionDefinition: anIceExtensionDefinition [
 ]
 
 { #category : 'visiting' }
+IceNodeQuery >> visitFileNode: anIceFileDefinition [
+
+	"A file is not a code entity"
+]
+
+{ #category : 'visiting' }
 IceNodeQuery >> visitMethodNode: anIceMethodDefinition [ 
 
 	anIceMethodDefinition asMCDefinition selector = selector ifTrue: [ results add: currentNode ].

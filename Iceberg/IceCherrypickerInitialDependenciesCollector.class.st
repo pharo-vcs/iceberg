@@ -51,7 +51,9 @@ IceCherrypickerInitialDependenciesCollector >> visitMethodNode: anIceMethodDefin
 
 { #category : 'visiting' }
 IceCherrypickerInitialDependenciesCollector >> visitModification: anIceModification [
-	anIceModification definition accept: self.
+	"Only code can be picked: skip a file that changed its mode and not its contents."
+
+	anIceModification changesOnlyMode ifFalse: [ anIceModification definition accept: self ].
 		self visitChildrenOf: currentNode
 ]
 

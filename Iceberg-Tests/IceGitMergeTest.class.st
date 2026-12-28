@@ -6,6 +6,43 @@ Class {
 	#tag : 'Git'
 }
 
+{ #category : 'utilities' }
+IceGitMergeTest >> assertFile: aString hasContents: contents mode: anInteger [
+
+	| entry |
+	entry := self repository headCommit entryByPath: aString.
+	self assert: entry object contents asString equals: contents.
+	self assert: entry fileMode value equals: anInteger
+]
+
+{ #category : 'utilities' }
+IceGitMergeTest >> commitFile: aString contents: contents mode: anInteger [
+	"Give the mode to the index, because the disk does not have the mode of a symbolic link, nor any mode on Windows."
+
+	| path fileRef |
+	path := Path from: aString.
+	fileRef := self repository location resolve: path.
+	fileRef parent ensureCreateDirectory.
+	fileRef isSymlink ifTrue: [ fileRef delete ].
+	fileRef ensureDelete.
+	fileRef writeStreamDo: [ :stream | stream << contents ].
+	self repository index
+		addPath: path;
+		storeMode: anInteger ofPath: path.
+	^ self repository commitWithMessage: 'Change ' , aString
+]
+
+{ #category : 'utilities' }
+IceGitMergeTest >> commitOtherFile [
+	"Make the branches diverge, so that the merge is not a fast-forward."
+
+	| fileRef |
+	fileRef := self repository location / 'other.txt'.
+	fileRef writeStreamDo: [ :stream | stream << 'other' ].
+	self repository index addPath: (fileRef relativeTo: self repository location).
+	^ self repository commitWithMessage: 'Other file'
+]
+
 { #category : 'running' }
 IceGitMergeTest >> newFixture [
 	^ IceBasicRepositoryFixture inGit
@@ -59,6 +96,132 @@ IceGitMergeTest >> testMergeBinaryFileAdditionCreatesFileInWorkingCopy [
 
 	newBranch merge.
 	self assert: fileRef exists.
+]
+
+{ #category : 'tests - file modes' }
+IceGitMergeTest >> testMergeKeepsExecutePermission [
+
+	| branchMaster newBranch scripts |
+	OSPlatform current isWindows ifTrue: [ ^ self skip ].
+
+	scripts := #( 'run.sh' 'new.sh' ) collect: [ :name | self repository location / name ].
+	scripts first writeStreamDo: [ :stream | stream << 'base' ].
+	scripts first permissions: (FileSystemPermission posixPermissions: 8r755).
+	self repository index addPath: (Path from: 'run.sh').
+	self repository commitWithMessage: 'First commit'.
+	branchMaster := self repository branch.
+
+	self repository checkoutBranch: 'scripts-branch'.
+	newBranch := self repository branch.
+	scripts do: [ :each |
+		each writeStreamDo: [ :stream | stream << 'incoming' ].
+		each permissions: (FileSystemPermission posixPermissions: 8r755).
+		self repository index addPath: (Path from: each basename) ].
+	self repository commitWithMessage: 'Change scripts'.
+
+	branchMaster checkout.
+	self commitOtherFile.
+	newBranch merge.
+
+	scripts do: [ :each |
+		self assertFile: each basename hasContents: 'incoming' mode: 8r100755.
+		self assert: each isExecutable ]
+]
+
+{ #category : 'tests - file modes' }
+IceGitMergeTest >> testMergeKeepsExecutePermissionWhenDiskHasNone [
+	"As on Windows, git does not read the modes of the files from the disk."
+
+	| branchMaster newBranch |
+	self repository repositoryHandle config setBoolean: 'core.filemode' to: false.
+	self commitFile: 'scripts/run.sh' contents: 'base' mode: 8r100755.
+	branchMaster := self repository branch.
+
+	self repository checkoutBranch: 'scripts-branch'.
+	newBranch := self repository branch.
+	self commitFile: 'scripts/run.sh' contents: 'incoming' mode: 8r100755.
+	self commitFile: 'scripts/new.sh' contents: 'incoming' mode: 8r100755.
+
+	branchMaster checkout.
+	self commitOtherFile.
+	newBranch merge.
+
+	self assertFile: 'scripts/run.sh' hasContents: 'incoming' mode: 8r100755.
+	self assertFile: 'scripts/new.sh' hasContents: 'incoming' mode: 8r100755.
+
+	"The next commit is made from the index, which has to know the modes too"
+	self commitFile: 'other.txt' contents: 'after the merge' mode: nil.
+	self assertFile: 'scripts/new.sh' hasContents: 'incoming' mode: 8r100755
+]
+
+{ #category : 'tests - file modes' }
+IceGitMergeTest >> testMergeKeepsModeChangedOnOneSide [
+	"Git merges the mode of a file apart from its contents."
+
+	| branchMaster newBranch |
+	#( 'both.sh' 'ours.sh' 'theirs.sh' ) do: [ :each | self commitFile: each contents: 'base' mode: 8r100644 ].
+	branchMaster := self repository branch.
+
+	self repository checkoutBranch: 'scripts-branch'.
+	newBranch := self repository branch.
+	self commitFile: 'both.sh' contents: 'base' mode: 8r100755.
+	self commitFile: 'ours.sh' contents: 'incoming' mode: 8r100644.
+	self commitFile: 'theirs.sh' contents: 'base' mode: 8r100755.
+
+	branchMaster checkout.
+	self commitFile: 'both.sh' contents: 'current' mode: 8r100644.
+	self commitFile: 'ours.sh' contents: 'base' mode: 8r100755.
+	newBranch merge.
+
+	self assertFile: 'both.sh' hasContents: 'current' mode: 8r100755.
+	self assertFile: 'ours.sh' hasContents: 'incoming' mode: 8r100755.
+	self assertFile: 'theirs.sh' hasContents: 'base' mode: 8r100755
+]
+
+{ #category : 'tests - file modes' }
+IceGitMergeTest >> testMergeKeepsModeOfConflictingFile [
+
+	| branchMaster incomingCommit |
+	self commitFile: 'run.sh' contents: 'base' mode: 8r100644.
+	branchMaster := self repository branch.
+
+	self repository checkoutBranch: 'scripts-branch'.
+	incomingCommit := self commitFile: 'run.sh' contents: 'incoming' mode: 8r100755.
+
+	branchMaster checkout.
+	self commitFile: 'run.sh' contents: 'current' mode: 8r100644.
+
+	[ incomingCommit merge ] on: IceMergeResolutionRequest do: [ :request |
+		request merge conflictsDo: [ :conflict | conflict selectRight ].
+		request resume: true ].
+
+	self assertFile: 'run.sh' hasContents: 'current' mode: 8r100755
+]
+
+{ #category : 'tests - file modes' }
+IceGitMergeTest >> testMergeKeepsSymbolicLinks [
+
+	| branchMaster newBranch |
+	self commitFile: 'link' contents: 'missing' mode: 8r120000.
+	self commitFile: 'removed' contents: 'missing' mode: 8r120000.
+	branchMaster := self repository branch.
+
+	self repository checkoutBranch: 'links-branch'.
+	newBranch := self repository branch.
+	self commitFile: 'link' contents: 'other missing' mode: 8r120000.
+	self commitFile: 'new' contents: 'other.txt' mode: 8r120000.
+	(self repository location / 'removed') delete.
+	self repository index addPath: (Path from: 'removed').
+	self repository commitWithMessage: 'Remove link'.
+
+	branchMaster checkout.
+	self commitOtherFile.
+	newBranch merge.
+
+	self assertFile: 'link' hasContents: 'other missing' mode: 8r120000.
+	self assertFile: 'new' hasContents: 'other.txt' mode: 8r120000.
+	self deny: (self repository headCommit fileSystem / 'removed') exists.
+	self deny: (self repository location / 'missing') exists
 ]
 
 { #category : 'tests' }

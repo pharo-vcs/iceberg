@@ -50,6 +50,13 @@ IceDefinition >> basicName [
 	^ name
 ]
 
+{ #category : 'merging' }
+IceDefinition >> changesOnlyModeOf: aDefinition [
+	"Only files have a mode."
+
+	^ false
+]
+
 { #category : 'accessing' }
 IceDefinition >> contents [
 	
@@ -120,6 +127,13 @@ IceDefinition >> isTraitDefinition [
 IceDefinition >> key [
 	
 	^ name
+]
+
+{ #category : 'merging' }
+IceDefinition >> mergeModeOf: aDefinition from: baseDefinition [
+	"Only files have a mode."
+
+	^ self
 ]
 
 { #category : 'accessing' }

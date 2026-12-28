@@ -85,7 +85,9 @@ IceGitChangeImporter >> importOn: aNode [
 	path size = 1
 		ifTrue: [ 
 				(fileReference exists and: [ fileReference isFile ]) ifTrue: [
-				^ aNode addChild: (IceFileDefinition named: currentSegment path: filePath fileReference: fileReference) ] ].
+				^ aNode addChild: ((IceFileDefinition named: currentSegment path: filePath fileReference: fileReference)
+					mode: (version fileModeAt: filePath);
+					yourself) ] ].
 	
 	path size > 1 ifTrue: [ | directoryReference directoryPath |
 		directoryPath := aNode path / currentSegment.

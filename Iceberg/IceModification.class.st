@@ -34,6 +34,12 @@ IceModification >> accept: aVisitor [
 	^ aVisitor visitModification: self
 ]
 
+{ #category : 'merging' }
+IceModification >> changesOnlyMode [
+
+	^ self leftDefinition changesOnlyModeOf: self rightDefinition
+]
+
 { #category : 'operations' }
 IceModification >> inverse [
 	
@@ -53,6 +59,14 @@ IceModification >> leftContents [
 ]
 
 { #category : 'merging' }
+IceModification >> mergeModeOf: anIceModification [
+
+	^ self class
+		  left: (self leftDefinition mergeModeOf: anIceModification leftDefinition from: self rightDefinition)
+		  right: self rightDefinition
+]
+
+{ #category : 'merging' }
 IceModification >> mergeWithLeftAddition: anIceAddition [ 
 	
 	"This should not happen. If I represent a modification of a node, that means that the original definition existed on the base version.
@@ -62,12 +76,17 @@ IceModification >> mergeWithLeftAddition: anIceAddition [
 
 { #category : 'merging' }
 IceModification >> mergeWithLeftModification: anIceModification [ 
-	
-	"If the modification is the same, I can just keep any of them."
-	anIceModification leftDefinition = self leftDefinition 
-		ifTrue: [ ^ IceNonConflictingOperation operation: anIceModification ].
-		
-	^ IceConflictingOperation left: anIceModification right: self
+
+	| left right |
+	left := anIceModification mergeModeOf: self.
+	right := self mergeModeOf: anIceModification.
+
+	"If the modification is the same, I can just keep any of them. If a side changed only the mode of a file, the other one has that mode now."
+	(left leftDefinition = right leftDefinition or: [ right changesOnlyMode ])
+		ifTrue: [ ^ IceNonConflictingOperation operation: left ].
+	left changesOnlyMode ifTrue: [ ^ IceNonConflictingOperation operation: right ].
+
+	^ IceConflictingOperation left: left right: right
 ]
 
 { #category : 'merging' }
