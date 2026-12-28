@@ -295,9 +295,14 @@ IceTipMergePresenter >> installIncomingVersion [
 
 { #category : 'actions' }
 IceTipMergePresenter >> loadOperation: anOperation [
-	"Load only this operation in the image. The merge loads the others once the conflicts are resolved."
+	"Load only this operation, made for the selected item, in the image. The merge loads the others once the conflicts are resolved.
+	Like the merge, I skip a package that is not loaded: with only one item of it in the image, the next commit would remove the others."
 
-	merger repository workingCopy loadChangesInWorkingCopy: (IceNode value: anOperation)
+	| packageNode workingCopy |
+	packageNode := merger packageNodeOf: changesTree selectedItem ifNone: [ ^ self ].
+	workingCopy := merger repository workingCopy.
+	(workingCopy isLoadedPackageNamed: packageNode key) ifFalse: [ ^ self ].
+	workingCopy loadChangesInWorkingCopy: (IceNode value: anOperation)
 ]
 
 { #category : 'actions' }

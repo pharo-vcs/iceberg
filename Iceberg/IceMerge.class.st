@@ -152,6 +152,13 @@ IceMerge >> mergeTree [
 ]
 
 { #category : 'accessing' }
+IceMerge >> packageNodeOf: aNode ifNone: aBlock [
+	"Answer the node of the package that holds this node of my tree. The files of the repository have none."
+
+	^ aNode withAllParentNodes detect: [ :each | each definition isPackageDefinition ] ifNone: aBlock
+]
+
+{ #category : 'accessing' }
 IceMerge >> repository [
 	
 	^ repository
@@ -200,8 +207,8 @@ IceMerge >> targetOperationFor: aNode [
 	I read it from the target version, since the operations of the tree only know the common ancestor when the target version did not change the node."
 
 	| packageNode tree |
-	packageNode := aNode withAllParentNodes
-		               detect: [ :each | each definition isPackageDefinition ]
+	packageNode := self
+		               packageNodeOf: aNode
 		               ifNone: [ "Only packages are loaded in the image" ^ IceNoModification definition: aNode definition ].
 
 	tree := IceNode new.

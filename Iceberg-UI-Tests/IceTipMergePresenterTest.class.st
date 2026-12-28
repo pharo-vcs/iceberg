@@ -25,9 +25,9 @@ IceTipMergePresenterTest >> checkoutNewBranch: aName from: aCommit [
 
 { #category : 'running' }
 IceTipMergePresenterTest >> commit: aMessage [
-	"The repository is not registered, so the system does not tell it that its package changed"
+	"The repository is not registered, so the system does not tell it that its packages changed"
 
-	(self workingCopy packageNamed: self packageName1) beDirty.
+	self workingCopy packages do: [ :each | each beDirty ].
 	^ self repository commitWithMessage: aMessage
 ]
 
@@ -84,6 +84,29 @@ IceTipMergePresenterTest >> openMergeOf: incomingBlock into: oursBlock [
 ]
 
 { #category : 'running' }
+IceTipMergePresenterTest >> openMergeOfPackageThatIsNotLoaded [
+	"The incoming branch changes a second package: a method of its class, and its extension of the class of the first package"
+
+	| other |
+	other := self class classInstaller make: [ :builder |
+		         builder
+			         name: #IcebergMockOtherClass;
+			         package: self packageName2 ].
+	other compile: 'other ^ 0' classified: 'accessing'.
+	class compile: 'extension ^ 0' classified: '*' , self packageName2.
+	self workingCopy addPackageNamed: self packageName2.
+	base := self commit: 'Second package'.
+
+	self
+		openMergeOf: [
+			other addInstVarNamed: 'incoming'.
+			other compile: 'other ^ 2' classified: 'accessing'.
+			class compile: 'extension ^ 2' classified: '*' , self packageName2 ]
+		into: [ self compile: #( 'changed ^ 1' ) ].
+	self workingCopy unloadPackageNamed: self packageName2
+]
+
+{ #category : 'running' }
 IceTipMergePresenterTest >> openMergeWithConflicts [
 	"In both branches, the class has another slot and #changed another source. Only the incoming branch adds #added, and it removes #removed that our branch changed."
 
@@ -122,6 +145,7 @@ IceTipMergePresenterTest >> setUp [
 { #category : 'running' }
 IceTipMergePresenterTest >> tearDown [
 
+	self packageOrganizer removePackage: self packageName2.
 	self packageOrganizer removePackage: self packageName1.
 	super tearDown
 ]
@@ -176,6 +200,16 @@ IceTipMergePresenterTest >> testInstallAndRevertRemovedMethod [
 ]
 
 { #category : 'tests' }
+IceTipMergePresenterTest >> testInstallInPackageThatIsNotLoaded [
+	"Loading one method would make the package look loaded, and the next commit would remove the rest of it"
+
+	self openMergeOfPackageThatIsNotLoaded.
+	self selectRow: #extension.
+	self execute: 'Install incoming version'.
+	self deny: (self workingCopy isLoadedPackageNamed: self packageName2)
+]
+
+{ #category : 'tests' }
 IceTipMergePresenterTest >> testRevertAddedMethodThatIsNotLoaded [
 
 	self openMergeWithConflicts.
@@ -222,4 +256,18 @@ IceTipMergePresenterTest >> testRevertClassSideKeepsOurInstanceSide [
 	self execute: 'Revert change'.
 	self assertEmpty: class class slotNames.
 	self assert: class slotNames equals: #( ours )
+]
+
+{ #category : 'tests' }
+IceTipMergePresenterTest >> testRevertInPackageThatIsNotLoaded [
+
+	self openMergeOfPackageThatIsNotLoaded.
+	{
+		#IcebergMockOtherClass.
+		#other.
+		#extension.
+		self packageName2 } do: [ :key |
+			self selectRow: key.
+			self execute: 'Revert change'.
+			self deny: (self workingCopy isLoadedPackageNamed: self packageName2) ]
 ]
