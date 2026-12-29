@@ -10,7 +10,7 @@ Class {
 }
 
 { #category : 'accessing' }
-IceTipDescriptionDecoratorModified >> color [ 
+IceTipDescriptionDecoratorModified >> colorRole [
 
-	^ Smalltalk ui theme successTextColor
+	^ #success
 ]

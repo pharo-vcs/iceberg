@@ -44,14 +44,15 @@ IceTipWorkingCopyStatusBarPresenter >> initializePresenters [
 IceTipWorkingCopyStatusBarPresenter >> model: aModel [
 	"Fill labels from a IceTipWorkingCopyModel."
 
+	| palette |
+	palette := IceTipColorPalette new.
 	aModel shortCommitId
 		ifNil: [ self refreshWithoutCommitId: aModel ]
 		ifNotNil: [ self refreshWithCommitId: aModel ].
 	statusLabel 
 		label: aModel status;
-		displayColor: [ :aString | aModel statusDecorator color ];
+		displayColor: [ :aString | palette colorFor: aModel statusDecorator colorRole ];
 		displayBold: [ :aString | aModel statusDecorator isBold ].
-
 ]
 
 { #category : 'accessing' }

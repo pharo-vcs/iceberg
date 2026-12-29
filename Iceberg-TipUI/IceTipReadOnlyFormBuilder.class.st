@@ -18,7 +18,6 @@ Class {
 	#name : 'IceTipReadOnlyFormBuilder',
 	#superclass : 'Object',
 	#instVars : [
-		'labelColor',
 		'labelWidth',
 		'rowHeight',
 		'items',
@@ -111,18 +110,6 @@ IceTipReadOnlyFormBuilder >> items: aDictionary [
 	items removeAll.
 	items addAll: aDictionary.
 
-]
-
-{ #category : 'accessing' }
-IceTipReadOnlyFormBuilder >> labelColor [
-
-	^ labelColor ifNil: [ labelColor := Smalltalk ui theme textColor ]
-]
-
-{ #category : 'accessing' }
-IceTipReadOnlyFormBuilder >> labelColor: aColor [
-
-	^ labelColor := aColor
 ]
 
 { #category : 'accessing' }
