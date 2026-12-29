@@ -3,14 +3,15 @@ I load changes in the image, also the ones that replace a class by a trait of th
 
 The system cannot redefine a class as a trait, or the reverse, so I remove the loaded one first. The classes that depend on it keep the values of their slots until their new definition loads.
 
-I refuse a new definition when the loaded class must stay: when another package has it, or when a class that the changes leave as it is needs it. Then I warn, and I load nothing of this definition: its methods would go in the loaded class.
+I refuse a new definition when the loaded class must stay: when another package has it, or when a class that the changes leave as it is needs it. I also refuse a definition that needs a class or a trait that will not be in the image, since the loaded class would be lost for nothing. Then I warn, and I load nothing of this definition: its methods would go in the loaded class.
 "
 Class {
 	#name : 'IcePackageLoader',
 	#superclass : 'MCPackageLoader',
 	#instVars : [
 		'changedDefinitions',
-		'refusedDefinitions'
+		'refusedDefinitions',
+		'acceptedDefinitions'
 	],
 	#category : 'Iceberg-Changes',
 	#package : 'Iceberg',
@@ -20,9 +21,7 @@ Class {
 { #category : 'testing' }
 IcePackageLoader >> canLoadDefinition: aDefinition [
 
-	(refusedDefinitions anySatisfy: [ :each |
-		 (self does: aDefinition needClassNamed: each className asTrait: each isTraitDefinition) and: [
-			 (self isKindLoadedFor: each) not ] ]) ifTrue: [ ^ false ].
+	(self missingRequirementsOf: aDefinition) ifNotEmpty: [ ^ false ].
 	^ (self loadedClassOfAnotherKindThan: aDefinition)
 		  ifNil: [ true ]
 		  ifNotNil: [ :class | self canUnload: class toLoad: aDefinition ]
@@ -46,8 +45,17 @@ IcePackageLoader >> canUnload: aClass toLoad: aDefinition [
 
 { #category : 'accessing' }
 IcePackageLoader >> classDefinitions [
+	"Old file formats have a definition for the class side of a trait. It provides nothing by itself and goes with its trait, so I do not answer it."
 
-	^ additions select: [ :each | each isClassDefinition ]
+	^ additions select: [ :each | each isClassDefinition and: [ each provisions isNotEmpty ] ]
+]
+
+{ #category : 'accessing' }
+IcePackageLoader >> classVariableTypesIn: aClassDefinition [
+	"Only a definition with a special variable has its variables as expressions."
+
+	aClassDefinition needsSlotClassDefinition ifFalse: [ ^ #(  ) ].
+	^ (aClassDefinition selectVariables: #isClassVariable) flatCollect: [ :each | self variableNamesIn: each ] as: Array
 ]
 
 { #category : 'accessing' }
@@ -76,9 +84,12 @@ IcePackageLoader >> collectRefusedDefinitions [
 
 	| found |
 	refusedDefinitions := Set new.
+	acceptedDefinitions := Dictionary new.
+	self classDefinitions do: [ :each | acceptedDefinitions at: each className asSymbol put: each ].
 	[
-		found := self classDefinitions reject: [ :each | (refusedDefinitions includes: each) or: [ self canLoadDefinition: each ] ].
+		found := acceptedDefinitions values reject: [ :each | self canLoadDefinition: each ].
 		refusedDefinitions addAll: found.
+		found do: [ :each | acceptedDefinitions removeKey: each className asSymbol ].
 		found isEmpty ] whileFalse
 ]
 
@@ -104,18 +115,7 @@ IcePackageLoader >> does: aClassDefinition needClassNamed: aName asTrait: aBoole
 	"A class needs its superclass to be a class, and the traits it uses to be traits."
 
 	aBoolean ifFalse: [ ^ aClassDefinition superclassName = aName ].
-	^ {
-		  aClassDefinition traitCompositionString.
-		  aClassDefinition classTraitCompositionString } anySatisfy: [ :composition |
-			  (composition findTokens: ' {}()+-@') includes: aName ]
-]
-
-{ #category : 'testing' }
-IcePackageLoader >> isKindLoadedFor: aDefinition [
-	"Even when I refuse this definition, the image can have an older version of it."
-
-	^ (self class environment includesKey: aDefinition className asSymbol) and: [
-		  (self loadedClassOfAnotherKindThan: aDefinition) isNil ]
+	^ (self traitNamesIn: aClassDefinition) includes: aName
 ]
 
 { #category : 'private - replacing' }
@@ -131,11 +131,13 @@ IcePackageLoader >> leaveOutRefusedDefinitions [
 
 { #category : 'public' }
 IcePackageLoader >> load [
-	"The validation leaves out the definitions with missing requirements, so it comes before I remove classes for them."
+	"I look for the definitions that I refuse before the validation, since it leaves out the definitions with missing requirements, but not their methods when the image has a class of the same name."
 
+	(self classDefinitions anySatisfy: [ :each | (self loadedClassOfAnotherKindThan: each) isNotNil ]) ifFalse: [ ^ super load ].
+	self collectChangedDefinitions.
+	self refuseDefinitions.
 	self validate.
-	(self classDefinitions anySatisfy: [ :each | (self loadedClassOfAnotherKindThan: each) isNotNil ]) ifTrue: [
-		self replaceClassesOfAnotherKind ].
+	self unloadReplacedClasses.
 	self basicLoad
 ]
 
@@ -149,19 +151,25 @@ IcePackageLoader >> loadedClassOfAnotherKindThan: aDefinition [
 		  ifAbsent: [ nil ]
 ]
 
+{ #category : 'accessing' }
+IcePackageLoader >> missingRequirementsOf: aDefinition [
+	"Answer the names of the classes and traits that will not be in the image when this definition loads.
+	The requirements of a class do not include its traits nor the types of its class variables. A slot can load without its type."
+
+	| traitNames otherNames |
+	traitNames := self traitNamesIn: aDefinition.
+	otherNames := aDefinition requirements , (self classVariableTypesIn: aDefinition) reject: [ :each | traitNames includes: each ].
+	^ (traitNames reject: [ :each | self willHaveClassNamed: each asTrait: true ]) asArray
+	  , (otherNames reject: [ :each | self willHaveClassNamed: each asTrait: false ])
+]
+
 { #category : 'private - replacing' }
-IcePackageLoader >> replaceClassesOfAnotherKind [
+IcePackageLoader >> refuseDefinitions [
 
-	| replacedClasses |
-	self collectChangedDefinitions.
 	self collectRefusedDefinitions.
-	refusedDefinitions ifNotEmpty: [
-		self warnAboutRefusedDefinitions.
-		self leaveOutRefusedDefinitions ].
-
-	replacedClasses := self classDefinitions collect: [ :each | self loadedClassOfAnotherKindThan: each ] as: Set.
-	replacedClasses remove: nil ifAbsent: [ "All the classes change their kind" ].
-	replacedClasses do: [ :each | self unloadReplacedClass: each ]
+	refusedDefinitions ifEmpty: [ ^ self ].
+	self warnAboutRefusedDefinitions.
+	self leaveOutRefusedDefinitions
 ]
 
 { #category : 'private - replacing' }
@@ -173,6 +181,14 @@ IcePackageLoader >> slotsOf: aDependentClass detachedFrom: aClass [
 	names := aClass slotNames.
 	aDependentClass superclass == aClass ifTrue: [ slots := aClass slots , slots ].
 	^ slots select: [ :each | each isDefinedByOwningClass or: [ names includes: each name ] ] thenCollect: [ :each | each copy ]
+]
+
+{ #category : 'accessing' }
+IcePackageLoader >> traitNamesIn: aClassDefinition [
+	"The other parts of a composition are selectors and messages, which are not variables."
+
+	^ (self variableNamesIn: aClassDefinition traitCompositionString)
+	  , (self variableNamesIn: aClassDefinition classTraitCompositionString)
 ]
 
 { #category : 'private - replacing' }
@@ -191,18 +207,50 @@ IcePackageLoader >> unloadReplacedClass: aClass [
 ]
 
 { #category : 'private - replacing' }
+IcePackageLoader >> unloadReplacedClasses [
+
+	| replacedClasses |
+	replacedClasses := self classDefinitions collect: [ :each | self loadedClassOfAnotherKindThan: each ] as: Set.
+	replacedClasses remove: nil ifAbsent: [ "All the classes change their kind" ].
+	replacedClasses do: [ :each | self unloadReplacedClass: each ]
+]
+
+{ #category : 'accessing' }
+IcePackageLoader >> variableNamesIn: anExpression [
+
+	| names |
+	names := Set new.
+	(OCParser parseExpression: anExpression) nodesDo: [ :node | node isVariable ifTrue: [ names add: node name ] ].
+	^ names
+]
+
+{ #category : 'private - replacing' }
 IcePackageLoader >> warnAboutRefusedDefinitions [
 
 	self notify: (String streamContents: [ :stream |
 		 stream
 			 <<
-				 'These definitions replace a loaded class by a trait, or a trait by a class, or depend on one that does. The image cannot load them, because another package has the loaded class or other classes need it:';
+				 'Some changes replace a loaded class by a trait, or a trait by a class. The image cannot load these definitions, because another package has the loaded class, other classes need it, or a class or a trait is missing:';
 			 cr.
 		 refusedDefinitions do: [ :each |
 			 stream
 				 space;
 				 space;
-				 << each summary;
-				 cr ].
+				 << each summary.
+			 (self missingRequirementsOf: each) ifNotEmpty: [ :names |
+				 stream << ' (needs '.
+				 names do: [ :name | stream << name ] separatedBy: [ stream << ', ' ].
+				 stream << ')' ].
+			 stream cr ].
 		 stream << 'Press Proceed to load the other changes.' ])
+]
+
+{ #category : 'testing' }
+IcePackageLoader >> willHaveClassNamed: aName asTrait: aBoolean [
+	"When I refuse a definition, the image can still have an older version of it."
+
+	^ acceptedDefinitions
+		  at: aName asSymbol
+		  ifPresent: [ :definition | definition isTraitDefinition = aBoolean ]
+		  ifAbsent: [ self class environment at: aName asSymbol ifPresent: [ :class | class isTrait = aBoolean ] ifAbsent: [ false ] ]
 ]

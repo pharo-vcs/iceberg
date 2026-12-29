@@ -808,6 +808,28 @@ IceMergeTest >> testMergeClassReplacedByTraitWithItsSubclass [
 ]
 
 { #category : 'tests - merge resolution' }
+IceMergeTest >> testMergeClassReplacedByTraitWithMissingTrait [
+
+	self
+		mergeIncoming: [
+			self mockClass removeFromSystem.
+			self makeOtherMockClass: [ :builder |
+				builder
+					package: self packageName2;
+					beTrait ].
+			(self makeMockClass: [ :builder |
+				 builder
+					 beTrait;
+					 traitComposition: self otherMockClass ]) compile: 'added ^ 1' classified: 'accessing' ]
+		into: [ self makeMockClassWithMethods: [ :builder |  ] ]
+		afterLoading: [ self otherMockClass removeFromSystem ].
+
+	self deny: self mockClass isTrait.
+	self assertCollection: self mockClass localSelectors hasSameElements: #( changed unchanged ).
+	self assertCollection: self mockClass class localSelectors hasSameElements: #( changed unchanged )
+]
+
+{ #category : 'tests - merge resolution' }
 IceMergeTest >> testMergeClassReplacedByTraitWithoutItsSubclass [
 
 	| commits |
@@ -1221,6 +1243,44 @@ IceMergeTest >> testMergeTraitReplacedByClassWithItsUser [
 		self assert: self otherMockClass new added equals: 2.
 		self assert: (instance instVarNamed: 'shared') equals: 42.
 		self assert: (self otherMockClass instVarNamed: 'registry') equals: 43 ]
+]
+
+{ #category : 'tests - merge resolution' }
+IceMergeTest >> testMergeTraitReplacedByClassWithMissingSuperclass [
+
+	self
+		mergeIncoming: [
+			self mockClass removeFromSystem.
+			self makeOtherMockClass: [ :builder | builder package: self packageName2 ].
+			(self makeMockClass: [ :builder | builder superclass: self otherMockClass ]) compile: 'added ^ 1' classified: 'accessing' ]
+		into: [ self makeMockClassWithMethods: [ :builder | builder beTrait ] ]
+		afterLoading: [ self otherMockClass removeFromSystem ].
+
+	self assert: self mockClass isTrait.
+	self assertCollection: self mockClass localSelectors hasSameElements: #( changed unchanged ).
+	self assertCollection: self mockClass class localSelectors hasSameElements: #( changed unchanged )
+]
+
+{ #category : 'tests - merge resolution' }
+IceMergeTest >> testMergeTraitReplacedByClassWithMissingTrait [
+	"The loaded trait stays, with the methods that another package adds to it."
+
+	self
+		mergeIncoming: [
+			self mockClass removeFromSystem.
+			self makeOtherMockClass: [ :builder |
+				builder
+					package: self packageName2;
+					beTrait ].
+			self makeMockClassWithMethods: [ :builder | builder traitComposition: self otherMockClass ] ]
+		into: [ self makeMockClassWithMethods: [ :builder | builder beTrait ] ]
+		afterLoading: [
+			self otherMockClass removeFromSystem.
+			self mockClass compile: 'extension ^ 1' classified: '*' , self packageName2 ].
+
+	self assert: self mockClass isTrait.
+	self assertCollection: self mockClass localSelectors hasSameElements: #( changed extension unchanged ).
+	self assertCollection: self mockClass class localSelectors hasSameElements: #( changed unchanged )
 ]
 
 { #category : 'tests - merge resolution' }
