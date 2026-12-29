@@ -33,7 +33,8 @@ Class {
 
 { #category : 'accessing' }
 IceGitHubCreatePullRequestPresenter class >> defaultPreferredExtent [
-	^ (700 @ 300)
+
+	^ 700 @ 400
 ]
 
 { #category : 'class initialization' }
@@ -201,16 +202,32 @@ IceGitHubCreatePullRequestPresenter >> defaultHeadBranchName [
 { #category : 'layout' }
 IceGitHubCreatePullRequestPresenter >> defaultLayout [
 
-	^ SpGridLayout new 
-		beColumnNotHomogeneous;
-		column: 2 expand: true;
-		column: 3 expand: true;
-		build: [ :builder | builder
-			add: titleLabel; add: titleTextInput span: 2@1; nextRow;
-			add: headLabel; add: headForkList; add: headBranchList; nextRow;
-			add: baseLabel; add: baseForkList; add: baseBranchList; nextRow;
-			add: bodyLabel; add: bodyText span: 2@1; nextRow ]; 
-		yourself
+	^ SpBoxLayout newTopToBottom
+		  borderWidth: 5;
+		  spacing: 5;
+		  add: (SpGridLayout new
+			   borderWidth: 0;
+			   beColumnNotHomogeneous;
+			   column: 2 expand: true;
+			   column: 3 expand: true;
+			   build: [ :builder |
+				   builder
+					   add: titleLabel;
+					   add: titleTextInput span: 2 @ 1;
+					   nextRow;
+					   add: headLabel;
+					   add: headForkList;
+					   add: headBranchList;
+					   nextRow;
+					   add: baseLabel;
+					   add: baseForkList;
+					   add: baseBranchList;
+					   nextRow ];
+			   yourself)
+		  expand: false;
+		  add: bodyLabel expand: false;
+		  add: bodyText;
+		  yourself
 ]
 
 { #category : 'private' }
@@ -284,8 +301,6 @@ IceGitHubCreatePullRequestPresenter >> initializePresenters [
 	baseBranchList := self newDropList.
 
 	bodyText := self newText
-		addStyle: 'lines8';
-		yourself
 ]
 
 { #category : 'initialization' }

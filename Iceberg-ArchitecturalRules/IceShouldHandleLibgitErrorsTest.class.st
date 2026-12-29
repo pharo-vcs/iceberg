@@ -67,6 +67,15 @@ IceShouldHandleLibgitErrorsTest >> testHandleAccessThroughAllowedAccessorWithout
 ]
 
 { #category : 'tests' }
+IceShouldHandleLibgitErrorsTest >> testHandleAccessThroughInheritedAccessorWithoutErrorChecking [
+
+	| critiques |
+	critiques := self check: IceShouldHandleLibgitErrors on: IceLibgitRuleBreakerRepository >> #testMethodAccessHandleThroughInheritedAccessor.
+
+	self denyEmpty: critiques
+]
+
+{ #category : 'tests' }
 IceShouldHandleLibgitErrorsTest >> testMethodNotBreakingRuleYieldsNoCritiques [
 
 	| critiques |
@@ -93,4 +102,13 @@ IceShouldHandleLibgitErrorsTest >> testNonDefinedRepositoryAccessorBreaksRule [
 	critiques := self check: IceShouldHandleLibgitErrors on: IceLibgitRuleBreakerRepository >> #testNonDefinedRepositoryAccessor.
 
 	self denyEmpty: critiques
+]
+
+{ #category : 'tests' }
+IceShouldHandleLibgitErrorsTest >> testOverriddenAccessorWithoutPragmaDoesNotBreakRule [
+
+	| critiques |
+	critiques := self check: IceShouldHandleLibgitErrors on: IceLibgitRuleBreakerOverridingRepository >> #testMethodSendsOverriddenAccessor.
+
+	self assertEmpty: critiques
 ]

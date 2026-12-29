@@ -152,6 +152,13 @@ IceMerge >> mergeTree [
 ]
 
 { #category : 'accessing' }
+IceMerge >> packageNodeOf: aNode ifNone: aBlock [
+	"Answer the node of the package that holds this node of my tree. The files of the repository have none."
+
+	^ aNode withAllParentNodes detect: [ :each | each definition isPackageDefinition ] ifNone: aBlock
+]
+
+{ #category : 'accessing' }
 IceMerge >> repository [
 	
 	^ repository
@@ -195,6 +202,28 @@ IceMerge >> targetDescription [
 ]
 
 { #category : 'accessing' }
+IceMerge >> targetOperationFor: aNode [
+	"Answer the operation that puts back in the image what the target version has for a node of my tree.
+	I read it from the target version, since the operations of the tree only know the common ancestor when the target version did not change the node."
+
+	| packageNode tree |
+	packageNode := self
+		               packageNodeOf: aNode
+		               ifNone: [ "Only packages are loaded in the image" ^ IceNoModification definition: aNode definition ].
+
+	tree := IceNode new.
+	IceMCPackageImporter new
+		package: (IcePackage named: packageNode key repository: repository);
+		version: self targetVersion;
+		importOn: tree.
+
+	^ tree
+		  resolve: (RelativePath withAll: (aNode allPathSegments allButFirst: packageNode allPathSegments size - 1))
+		  ifPresent: [ :definition | IceNoModification definition: definition ]
+		  ifAbsent: [ IceRemoval definition: aNode definition ]
+]
+
+{ #category : 'accessing' }
 IceMerge >> targetVersion [
 	"This is the commit that will receive the changes. 
 	In a merge, the commit receiving the changes is the head of the repository."
@@ -231,17 +260,19 @@ IceMerge >> updateHead [
 	 - the current branch"
 
 	| commitToAdvance |
+	self headCommit = mergeCommit ifTrue: [ "Only the image is behind. Moving the branch to its own commit would discard the changes of the files on the disk that are not committed."
+		repository workingCopy adoptCommit: mergeCommit.
+		^ self ].
 	commitToAdvance := self isFastForward
-		ifTrue: [ "Fast-forward. There is no need to update the working copy in disk.
+		                   ifTrue: [ "Fast-forward. There is no need to update the working copy in disk.
 			Changing the commit in the branch below will checkout the commit in disk."
-			repository workingCopy adoptCommit: mergeCommit.
-			mergeCommit ]
-		ifFalse: [ "Merge case"
-			repository workingCopy
-				setMergeStateBetweenCommits:
-					{self leftCommit.
-					mergeCommit}.
-			repository workingCopy commitChanges: self withMessage: 'Merge ' , mergeCommit id asString force: true ].
+			                   repository workingCopy adoptCommit: mergeCommit.
+			                   mergeCommit ]
+		                   ifFalse: [ "Merge case"
+			                   repository workingCopy setMergeStateBetweenCommits: {
+				                   self leftCommit.
+				                   mergeCommit }.
+			                   repository workingCopy commitChanges: self withMessage: 'Merge ' , mergeCommit id asString force: true ].
 	repository branch commit: commitToAdvance
 ]
 

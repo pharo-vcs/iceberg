@@ -2,9 +2,10 @@ Extension { #name : 'IceMethodContainerDefinition' }
 
 { #category : '*Iceberg-TipUI' }
 IceMethodContainerDefinition >> actualClass [
+	"Answer nil when the class is not loaded"
 	
 	| actualClass |
-	actualClass := Smalltalk globals at: name.
+	actualClass := Smalltalk globals at: name ifAbsent: [ ^ nil ].
 	^ isMeta ifTrue: [ actualClass classSide ] ifFalse: [ actualClass ]
 ]
 
