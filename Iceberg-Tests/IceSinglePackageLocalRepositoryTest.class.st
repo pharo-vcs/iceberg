@@ -649,6 +649,24 @@ IceSinglePackageLocalRepositoryTest >> testDetachedHeadCannotCommit [
 ]
 
 { #category : 'tests - queries' }
+IceSinglePackageLocalRepositoryTest >> testIsAncestorOfFollowsTheHistory [
+
+	| initial change1 change2 |
+	initial := self repository headCommit.
+	self repository createBranch: 'change1' inCommit: initial.
+	self repository workingCopy createClass: 'IceGeneratedClassForTesting' inPackage: self packageName1 asSymbol.
+	change1 := self repository commitWithMessage: 'Change 1'.
+	self repository createBranch: 'change2' inCommit: initial.
+	self repository workingCopy createClass: 'IceGeneratedClassForTesting2' inPackage: self packageName1 asSymbol.
+	change2 := self repository commitWithMessage: 'Change 2'.
+
+	self assert: (initial isAncestorOf: initial).
+	self assert: (initial isAncestorOf: change1).
+	self deny: (change1 isAncestorOf: initial).
+	self deny: (change1 isAncestorOf: change2)
+]
+
+{ #category : 'tests - queries' }
 IceSinglePackageLocalRepositoryTest >> testListBranchCommitsListsCommitsInBranch [
 
 	| branches commits |
