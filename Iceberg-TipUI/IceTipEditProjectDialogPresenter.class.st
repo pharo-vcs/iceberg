@@ -1,6 +1,8 @@
 "
 I am the dialog that edits the project of a repository: its source directory and its file format.
 
+I show the directories of the repository on disk, not those of a commit, because I can create and remove them.
+
 ## Variables
 
 ### Instance variables
@@ -10,9 +12,10 @@ I am the dialog that edits the project of a repository: its source directory and
 - **acceptCallback** (`BlockClosure`): evaluated when the user accepts.
 - **sourceDirectoryTree** (`SpTreeTablePresenter`): the directories of the repository, to choose the source directory.
 - **selectedDirectoryPath** (`RelativePath`): the source directory chosen.
+- **missingDirectories** (`OrderedCollection` of `FileReference`): the source directory of the project and its parents, when they are not on disk. The tree shows them, and accepting creates the one chosen.
 - **formatList** (`SpDropListPresenter`): the file formats to choose.
 - **formats** (`Collection` of `Class`): the file formats, sorted by description.
-- **defaultFormat** (`Class`): the format selected when the project has none.
+- **defaultFormat** (`Class`): the format of the repository, or the one of the settings when it has no project. It is selected when the directory holds no package to guess from.
 - **messageIcon** (`SpImagePresenter`): the icon of the message.
 - **messageText** (`SpLabelPresenter`): a message about the selection.
 - **removeButton** (`SpButtonPresenter`): removes the selected directory.
@@ -37,7 +40,8 @@ Class {
 		'removeButton',
 		'addButton',
 		'tabList',
-		'addTabButton'
+		'addTabButton',
+		'missingDirectories'
 	],
 	#category : 'Iceberg-TipUI-View-Repository',
 	#package : 'Iceberg-TipUI',
@@ -61,6 +65,7 @@ IceTipEditProjectDialogPresenter >> accept [
 		message: 'Setting up project';
 		onSuccessRepositoryModified;
 		action: [ "Update the project"
+				(self selectedDirectoryPath asResolvedBy: self fileSystem) ensureCreateDirectory.
 				model sourceDirectory: self selectedDirectoryPath pathString.
 				model fileFormat: self selectedFileFormat.
 				model repositoryProperties fileFormat = self selectedFileFormat ifFalse: [ self error: 'Selected file format is incorrect.' ]. "Set the project in the repository"
@@ -116,25 +121,24 @@ IceTipEditProjectDialogPresenter >> connectPresenters [
 	self formatList
 		items: self formats;
 		display: [ :each | each description ];
-		selectItem: (self guessFormatFromDirectory: model sourceDirectoryReference).
+		selectItem: (self guessFormatFromDirectory: (selectedDirectoryPath asResolvedBy: self fileSystem)).
 
 	self tabList
 		items: IceTipRepositoriesBrowser new model repositoryGroups asSet asArray;
 		display: [ :each | each group capitalized ifEmpty: 'Projects' ].
-	self createNewDirectory: 'src'.
-	self expandAndSelect: (RelativePath with: 'src')
+	self expandAndSelect: selectedDirectoryPath
 ]
 
 { #category : 'creation' }
 IceTipEditProjectDialogPresenter >> createNewDirectory: aString [
 
-	| newDirectory previousSelection |
-	previousSelection := selectedDirectoryPath.
-	newDirectory := previousSelection / aString asResolvedBy: self model fileSystem.
+	| newPath newDirectory |
+	newPath := selectedDirectoryPath / aString.
+	newDirectory := newPath asResolvedBy: self fileSystem.
 	newDirectory ifExists: [ ^ self ].
-	newDirectory createDirectory.
-	sourceDirectoryTree roots: { self model fileSystem }.
-	self expandAndSelect: previousSelection
+	newDirectory ensureCreateDirectory.
+	sourceDirectoryTree roots: { self fileSystem }.
+	self expandAndSelect: newPath
 ]
 
 { #category : 'accessing' }
@@ -187,6 +191,16 @@ IceTipEditProjectDialogPresenter >> defaultLayout [
 		  yourself
 ]
 
+{ #category : 'accessing' }
+IceTipEditProjectDialogPresenter >> directoriesIn: aFileReference [
+	"Answer the directories the tree shows in the one given, with those of the code directory that are not on disk yet"
+
+	| missing |
+	missing := missingDirectories select: [ :each | each parent = aFileReference and: [ each exists not ] ].
+	aFileReference exists ifFalse: [ ^ missing ].
+	^ (aFileReference directories reject: [ :each | each basename = '.git' ]) , missing
+]
+
 { #category : 'utilities' }
 IceTipEditProjectDialogPresenter >> expandAndSelect: aRelativePath [
 
@@ -196,17 +210,26 @@ IceTipEditProjectDialogPresenter >> expandAndSelect: aRelativePath [
 	aPathForSpec := OrderedCollection new.
 	aPathForSpec add: 1.
 
-	currentNode := self model fileSystem.
+	currentNode := self fileSystem.
 
 	path do: [ :aPart |
-			| found |
-			found := currentNode directories detect: [ :e | e basename = aPart ] ifNone: [ ^ self ].
-			aPathForSpec add: (currentNode directories indexOf: found) - 1. "because we ignore the .git directory"
+			| directories found |
+			directories := self directoriesIn: currentNode.
+			found := directories detect: [ :e | e basename = aPart ] ifNone: [ ^ self ].
+			aPathForSpec add: (directories indexOf: found).
 			currentNode := found ].
 
 	sourceDirectoryTree expandPath: aPathForSpec.
 
 	sourceDirectoryTree withAdapterPerformOrDefer: [ :anAdapter | sourceDirectoryTree selectPaths: { aPathForSpec } ]
+]
+
+{ #category : 'accessing' }
+IceTipEditProjectDialogPresenter >> fileSystem [
+	"The files on disk: those of a commit, which the model can answer, cannot be written.
+	The location may be a file locator, which does not compare equal to the parent of a file in it"
+
+	^ model repository workingCopy fileSystem asFileReference
 ]
 
 { #category : 'accessing - ui' }
@@ -222,24 +245,14 @@ IceTipEditProjectDialogPresenter >> formats [
 ]
 
 { #category : 'private' }
-IceTipEditProjectDialogPresenter >> guessFormatFromDirectory: aFileReference [ 
-	
-	"We take as guinea pig a sub-directory to guess what format it is on.
-	In case the current directory has no children directories, we just select the default format"
-	| guineaPig |
-	aFileReference exists ifFalse: [ ^ defaultFormat ].
-	
-	guineaPig := aFileReference children detect: [ :any | any isDirectory ] ifNone: [ ^ defaultFormat ].
-	
-	"Filetree must have precedence as it has the most restrictive name convention (directories ending with .package)"
-	((formats includes: IceLibgitFiletreeWriter)
-		and: [ IceLibgitFiletreeWriter isValidPackage: guineaPig ])
-			ifTrue: [ ^ IceLibgitFiletreeWriter ].
-	
-	"Otherwise go with the entire list"
-	^ formats
-		detect: [ :each | each isValidPackage: guineaPig ]
-		ifNone: [ ^ defaultFormat ].
+IceTipEditProjectDialogPresenter >> guessFormatFromDirectory: aFileReference [
+	"Answer the format of a package in this directory. The disk lists directories in any order, so look at all of them, and try the default format first: accepting without a change then keeps the format of the repository."
+
+	| directories |
+	directories := self directoriesIn: aFileReference.
+	^ { defaultFormat } , formats
+		  detect: [ :format | directories anySatisfy: [ :each | format isValidPackage: each ] ]
+		  ifNone: [ defaultFormat ]
 ]
 
 { #category : 'accessing' }
@@ -251,9 +264,13 @@ IceTipEditProjectDialogPresenter >> hasToShowWarning [
 { #category : 'initialization' }
 IceTipEditProjectDialogPresenter >> initialize [
 
-	selectedDirectoryPath := RelativePath new.
+	selectedDirectoryPath := model sourceDirectoryPath.
+	missingDirectories := self missingDirectoriesTo: selectedDirectoryPath.
 	formats := TIceRepositoryWriter users sorted: [ :a :b | a description < b description ].
-	defaultFormat := IceLibgitRepository defaultFileFormat.
+	"Without a project, the properties answer the legacy format"
+	defaultFormat := model repository project isUnborn
+		                 ifTrue: [ IceLibgitRepository defaultFileFormat ]
+		                 ifFalse: [ model repositoryProperties fileFormat ].
 	
 	super initialize.
 ]
@@ -270,8 +287,8 @@ IceTipEditProjectDialogPresenter >> initializeDirectoryTree [
 				 addColumn: (SpStringTableColumn new
 						  evaluated: #basename;
 						  yourself));
-		roots: { self model fileSystem };
-		children: [ :each | each directories reject: [ :dir | dir basename = '.git' ] ];
+		roots: { self fileSystem };
+		children: [ :each | self directoriesIn: each ];
 		whenSelectionChangedDo: [ :announcement | self sourceDirectorySelectionChanged: announcement selectedPaths ]
 ]
 
@@ -333,6 +350,19 @@ IceTipEditProjectDialogPresenter >> messageText [
 ]
 
 { #category : 'accessing' }
+IceTipEditProjectDialogPresenter >> missingDirectoriesTo: aRelativePath [
+	"Answer the directory at this path and its parents, without those that are on disk"
+
+	| missing directory |
+	missing := OrderedCollection new.
+	directory := aRelativePath asResolvedBy: self fileSystem.
+	[ directory exists ] whileFalse: [
+			missing add: directory.
+			directory := directory parent ].
+	^ missing
+]
+
+{ #category : 'accessing' }
 IceTipEditProjectDialogPresenter >> model [
 
 	^ model
@@ -355,7 +385,7 @@ IceTipEditProjectDialogPresenter >> removeDirectory [
 
 	| toRemove newSelection |
 	newSelection := selectedDirectoryPath parent.
-	toRemove := selectedDirectoryPath asResolvedBy: self model fileSystem.
+	toRemove := selectedDirectoryPath asResolvedBy: self fileSystem.
 
 	toRemove exists ifTrue: [
 		(self application newConfirm
@@ -364,7 +394,8 @@ IceTipEditProjectDialogPresenter >> removeDirectory [
 			 openModal) ifFalse: [ ^ self ].
 		toRemove ensureDelete ].
 
-	sourceDirectoryTree roots: { self model fileSystem }.
+	missingDirectories remove: toRemove ifAbsent: [  ].
+	sourceDirectoryTree roots: { self fileSystem }.
 	self expandAndSelect: newSelection
 ]
 
@@ -399,7 +430,7 @@ IceTipEditProjectDialogPresenter >> sourceDirectorySelectionChanged: selectedPat
 		ifNotEmpty: [ selection := self sourceDirectoryTree
 				itemAtPath: selectedPaths first. ].
 	formatList selectItem: (self guessFormatFromDirectory: selection).
-	selectedDirectoryPath := selection relativeTo: self model fileSystem. 
+	selectedDirectoryPath := selection relativeTo: self fileSystem.
 ]
 
 { #category : 'accessing - ui' }
