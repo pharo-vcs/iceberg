@@ -131,18 +131,23 @@ IceMultiplePackageLocalGitRepositoryTest >> testCheckoutRefusesToOverwriteAnEdit
 IceMultiplePackageLocalGitRepositoryTest >> testCheckoutRefusesToReplaceADirectoryThatHoldsAnUntrackedFile [
 	"In the branch 'other', the directory is a file."
 
-	| branch directory |
+	| branch |
 	self createOtherBranch.
 	branch := self repository branch.
 	(self repository branchNamed: 'other') checkout.
 	self commitFile: 'directory' contents: 'other'.
 	branch checkout.
-	directory := (self repository location / 'directory') ensureCreateDirectory.
+	(self repository location / 'directory') ensureCreateDirectory.
 	self commitFile: 'directory/tracked' contents: 'committed'.
-	self editFile: 'directory/untracked'.
+	self commitFile: '.gitignore' contents: 'ignored'.
 
-	self assertCheckoutIsRefused.
-	self assert: (directory / 'untracked') contents equals: 'edited'
+	#( 'directory/untracked' 'directory/ignored' ) do: [ :each |
+		| file |
+		file := self repository location / each.
+		self editFile: each.
+		self assertCheckoutIsRefused.
+		self assert: file contents equals: 'edited'.
+		file delete ]
 ]
 
 { #category : 'tests - checkout' }

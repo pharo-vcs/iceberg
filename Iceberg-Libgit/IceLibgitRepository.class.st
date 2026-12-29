@@ -418,7 +418,7 @@ IceLibgitRepository >> createBranch: aString inCommit: anIceGitCommit [
 	commit := self resolveCommit: anIceGitCommit.
 	"Refuse before the branch exists. A branch with the name of the unborn head is the head at once, so its files must be on the disk before."
 	self checkoutFilesOf: commit strategy: (self head isUnbornBranch
-			 ifTrue: [ LGitCheckoutStrategyEnum git_checkout_safe ]
+			 ifTrue: [ self safeStrategy ]
 			 ifFalse: [ self dryRunStrategy ]).
 	self handleLibgitError: [ self repositoryHandle createBranch: aString targetId: (LGitId fromHexString: commit gitRef) force: false ].
 
@@ -464,14 +464,13 @@ IceLibgitRepository >> description [
 
 { #category : 'private - libgit' }
 IceLibgitRepository >> directoriesWithUncommittedChanges [
-	"Untracked files count, ignored files do not."
+	"Untracked and ignored files count too."
 
 	self handleLibgitError: [
 		| directories |
 		directories := Set new.
 		self repositoryHandle index allFilesStatusDo: [ :path :status :payload |
-			status = LGitStatusTypeEnum git_status_ignored value ifFalse: [
-				path withIndexDo: [ :character :position | character = $/ ifTrue: [ directories add: (path first: position - 1) ] ] ].
+			path withIndexDo: [ :character :position | character = $/ ifTrue: [ directories add: (path first: position - 1) ] ].
 			0 ].
 		^ directories ]
 ]
@@ -513,7 +512,7 @@ IceLibgitRepository >> doRemoveRemote: aRemote [
 IceLibgitRepository >> dryRunStrategy [
 	"GIT_CHECKOUT_DRY_RUN, which LGitCheckoutStrategyEnum does not have: find the conflicts and change nothing."
 
-	^ 1 << 24
+	^ self safeStrategy | (1 << 24)
 ]
 
 { #category : 'private - libgit' }
@@ -842,7 +841,7 @@ IceLibgitRepository >> refuseToOverwriteStagedFilesWith: anIceGitCommit [
 
 { #category : 'private - libgit' }
 IceLibgitRepository >> refuseToReplaceChangedDirectoriesWith: anIceGitCommit [
-	"The safe checkout of libgit deletes a directory that becomes a file, with the untracked files and the staged changes it holds."
+	"When a directory becomes a file, the safe checkout of libgit deletes the untracked files and the staged changes it holds, or fails after it changed other files."
 
 	self handleLibgitError: [
 		| target directories conflicts |
@@ -948,10 +947,17 @@ IceLibgitRepository >> revparse: aName [
 		^ self commitFromGitCommit: gitCommit ]
 ]
 
+{ #category : 'private - libgit' }
+IceLibgitRepository >> safeStrategy [
+	"GIT_CHECKOUT_SAFE is 1 before libgit2 1.9, and 0 since. LGitCheckoutStrategyEnum has 0, which writes no file in the older versions. The newer versions ignore 1."
+
+	^ 1
+]
+
 { #category : 'API - accessing' }
 IceLibgitRepository >> setHead: anIceGitCommitish [
 
-	self checkoutFilesOf: anIceGitCommitish commit strategy: LGitCheckoutStrategyEnum git_checkout_safe.
+	self checkoutFilesOf: anIceGitCommitish commit strategy: self safeStrategy.
 	self handleLibgitError: [
 		(anIceGitCommitish isBranch and: [ anIceGitCommitish isLocal ])
 			ifTrue: [ self repositoryHandle setHead: (self repositoryHandle lookupLocalBranch: anIceGitCommitish gitRef) ]
