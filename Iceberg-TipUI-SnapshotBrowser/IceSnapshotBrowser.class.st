@@ -506,6 +506,10 @@ IceSnapshotBrowser >> visibleProtocols [
 
 { #category : 'accessing' }
 IceSnapshotBrowser >> windowTitle [
+	"An empty snapshot does not know the name of its package."
 
-	^ 'Snapshot Browser for: ' , (items detect: #isOrganizationDefinition) packageName
+	^ items
+		  detect: #isOrganizationDefinition
+		  ifFound: [ :definition | 'Snapshot Browser for: ' , definition packageName ]
+		  ifNone: [ 'Snapshot Browser' ]
 ]
