@@ -31,6 +31,12 @@ IceTipWorkingCopyBrowserTest >> setUp [
 	presenter open
 ]
 
+{ #category : 'helpers' }
+IceTipWorkingCopyBrowserTest >> statusLabelShowing: aString [
+
+	^ presenter statusBar presenters detect: [ :each | each class = SpLabelPresenter and: [ each label = aString ] ]
+]
+
 { #category : 'running' }
 IceTipWorkingCopyBrowserTest >> tearDown [
 
