@@ -50,6 +50,38 @@ IceMethodCherryPickingTest >> testAddMethodInClassAsDependency [
 ]
 
 { #category : 'tests' }
+IceMethodCherryPickingTest >> testAddMethodInCommitChangingModeOfFile [
+	"Only code is picked, so the new mode of a file is not a change to pick, even when it makes the file a symbolic link."
+
+	| modes storeModes commitToCherryPick diff |
+	self avoidSymbolicLinksOnWindows.
+	modes := {
+		'run.sh' -> #( 8r100644 8r100755 ).
+		'toLink' -> #( 8r100644 8r120000 ).
+		'toFile' -> #( 8r120000 8r100644 ) }.
+	storeModes := [ :index | modes do: [ :each |
+		self repository index
+			addPath: (Path from: each key);
+			storeMode: (each value at: index) ofPath: (Path from: each key) ] ].
+	modes do: [ :each | (self repository location / each key) writeStreamDo: [ :stream | stream << 'target' ] ].
+	storeModes value: 1.
+	self repository commitWithMessage: 'Adding files'.
+
+	self repository createBranch: 'b2'.
+	self repository workingCopy createMethod: 'm1 ^42' inClass: 'TestClass'.
+	storeModes value: 2.
+	commitToCherryPick := self repository commitWithMessage: 'Adding method and changing modes'.
+	modes do: [ :each |
+		self assert: (commitToCherryPick entryByPath: each key) fileMode value equals: each value last ].
+
+	self repository checkoutBranch: 'master'.
+	diff := (self repository cherryPickFrom: commitToCherryPick) collect: [ :each | each chosenOperation ].
+
+	self assert: diff children size equals: 1.
+	self assert: (diff / self packageName1 / 'TestClass' / 'm1') value isAddition
+]
+
+{ #category : 'tests' }
 IceMethodCherryPickingTest >> testAddMethodInExistingClass [
 	| commitToCherryPick diff mergeTree |
 	self repository createBranch: 'b2'.

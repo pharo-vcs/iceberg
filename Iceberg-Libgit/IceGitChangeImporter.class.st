@@ -80,7 +80,13 @@ IceGitChangeImporter >> importOn: aNode [
 	All other changes are simple directory/file changes"
 
 	"If path = 1 this means it is not a directory"
-	path size = 1 ifTrue: [ (fileReference exists and: [ fileReference isFile ]) ifTrue: [ ^ aNode addChild: (IceFileDefinition named: currentSegment path: filePath fileReference: fileReference) ] ].
+	path size = 1 ifTrue: [ | treeEntry |
+		"The entry in the tree of the commit tells both whether this is a file and its mode, so look it up only once"
+		treeEntry := fileReference fileSystem store nodeAt: fileReference path.
+		treeEntry isBlob ifTrue: [
+			^ aNode addChild: ((IceFileDefinition named: currentSegment path: filePath fileReference: fileReference)
+					   mode: treeEntry fileMode value;
+					   yourself) ] ].
 
 	"Otherwise, we recursively create a directory structure.
 	If path size = 0 we should stop recursion"

@@ -28,6 +28,14 @@ IceAbstractTestCase >> assertPackageExists: aString [
 	self assert: (self repository workingCopy environment ask includesPackageNamed: aString)
 ]
 
+{ #category : 'running' }
+IceAbstractTestCase >> avoidSymbolicLinksOnWindows [
+	"On Windows, Pharo takes a symbolic link to a missing file for a directory, and fails to delete it in the tearDown. Git then writes the links as text files, and still commits them as links."
+
+	OSPlatform current isWindows ifTrue: [
+		self repository repositoryHandle config setBoolean: 'core.symlinks' to: false ]
+]
+
 { #category : 'asserting' }
 IceAbstractTestCase >> denyClassExists: aString [ 
 	
