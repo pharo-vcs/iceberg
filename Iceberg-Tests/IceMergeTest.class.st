@@ -239,6 +239,19 @@ IceMergeTest >> otherMockClass [
 ]
 
 { #category : 'running' }
+IceMergeTest >> removeExtensionMethods [
+
+	self removeExtensionMethodsOf: self otherMockClass.
+	self removeExtensionMethodsOf: self otherMockClass class
+]
+
+{ #category : 'running' }
+IceMergeTest >> removeExtensionMethodsOf: aClass [
+
+	#( changed unchanged ) do: [ :each | aClass removeSelector: each ]
+]
+
+{ #category : 'running' }
 IceMergeTest >> removePackageFiles [
 	"Remove the package from the current branch, but not from the image."
 
@@ -715,8 +728,8 @@ IceMergeTest >> testMergeClassReplacedByTraitKeepsSubclassOfAnotherPackage [
 	self
 		mergeIncoming: [
 			self mockClass removeFromSystem.
-			self makeMockClass: [ :builder | builder beTrait ] ]
-		into: [ self makeMockClass: [ :builder |  ] ]
+			(self makeMockClass: [ :builder | builder beTrait ]) compile: 'added ^ 1' classified: 'accessing' ]
+		into: [ self makeMockClassWithMethods: [ :builder |  ] ]
 		afterLoading: [
 			self makeOtherMockClass: [ :builder |
 				builder
@@ -724,7 +737,9 @@ IceMergeTest >> testMergeClassReplacedByTraitKeepsSubclassOfAnotherPackage [
 					superclass: self mockClass ] ].
 
 	self deny: self mockClass isTrait.
-	self assert: self otherMockClass superclass identicalTo: self mockClass
+	self assert: self otherMockClass superclass identicalTo: self mockClass.
+	self assertCollection: self mockClass localSelectors hasSameElements: #( changed unchanged ).
+	self assertCollection: self mockClass class localSelectors hasSameElements: #( changed unchanged )
 ]
 
 { #category : 'tests - merge resolution' }
@@ -749,12 +764,16 @@ IceMergeTest >> testMergeClassReplacedByTraitWithFewerMethods [
 
 { #category : 'tests - merge resolution' }
 IceMergeTest >> testMergeClassReplacedByTraitWithItsSubclass [
-	"The incoming version makes the subclass a user of the trait, so nothing keeps the old class."
+	"The incoming version makes the subclass a user of the trait, so nothing keeps the old class.
+	The subclass and its instances keep their values."
 
-	| commits |
+	| commits instance |
 	commits := self
 		           commitBase: [
-			           self makeMockClassWithMethods: [ :builder | builder slots: #( shared ) ].
+			           self makeMockClassWithMethods: [ :builder |
+				           builder
+					           slots: #( shared );
+					           classSlots: #( registry ) ].
 			           (self makeOtherMockClass: [ :builder | builder superclass: self mockClass ])
 				           compile: 'added ^ 1' classified: 'accessing';
 				           compile: 'shared ^ shared ifNil: [ shared := 3 ]' classified: 'accessing' ]
@@ -765,10 +784,14 @@ IceMergeTest >> testMergeClassReplacedByTraitWithItsSubclass [
 			           self makeMockClassWithMethods: [ :builder |
 				           builder
 					           beTrait;
-					           slots: #( shared ) ].
+					           slots: #( shared );
+					           classSlots: #( registry ) ].
 			           (self makeOtherMockClass: [ :builder | builder traitComposition: self mockClass ])
 				           compile: 'added ^ 1' classified: 'accessing';
 				           compile: 'shared ^ shared ifNil: [ shared := 3 ]' classified: 'accessing' ].
+	instance := self otherMockClass new.
+	instance instVarNamed: 'shared' put: 42.
+	self otherMockClass instVarNamed: 'registry' put: 43.
 
 	commits do: [ :imageCommit |
 		self assertWorkingCopyIsAt: (self
@@ -779,7 +802,9 @@ IceMergeTest >> testMergeClassReplacedByTraitWithItsSubclass [
 		self assert: self otherMockClass superclass identicalTo: Object.
 		self assert: (self otherMockClass includesTrait: self mockClass).
 		self assert: self otherMockClass new added equals: 2.
-		self assert: self otherMockClass new shared equals: 3 ]
+		self assert: self otherMockClass new shared equals: 3.
+		self assert: instance shared equals: 42.
+		self assert: (self otherMockClass instVarNamed: 'registry') equals: 43 ]
 ]
 
 { #category : 'tests - merge resolution' }
@@ -806,6 +831,26 @@ IceMergeTest >> testMergeClassReplacedByTraitWithoutItsSubclass [
 			 resolvingWith: [ :conflict | self fail ]).
 		self assert: self mockClass isTrait.
 		self deny: (self class environment includesKey: #IcebergMockOtherClass) ]
+]
+
+{ #category : 'tests - merge resolution' }
+IceMergeTest >> testMergeClassWithNameOfTraitOfAnotherPackageRefusesItsSubclass [
+	"The subclass would inherit from the loaded trait."
+
+	self
+		mergeIncoming: [
+			self makeMockClassWithMethods: [ :builder |  ].
+			(self makeOtherMockClass: [ :builder | builder superclass: self mockClass ]) compile: 'added ^ 1' classified: 'accessing' ]
+		into: [ ]
+		afterLoading: [
+			self makeMockClass: [ :builder |
+				builder
+					package: self packageName2;
+					beTrait ] ].
+
+	self assert: self mockClass isTrait.
+	self assertEmpty: self mockClass localSelectors.
+	self deny: (self class environment includesKey: #IcebergMockOtherClass)
 ]
 
 { #category : 'tests - merge cases' }
@@ -1139,10 +1184,14 @@ IceMergeTest >> testMergeTraitReplacedByClassKeepsUserOfAnotherPackage [
 { #category : 'tests - merge resolution' }
 IceMergeTest >> testMergeTraitReplacedByClassWithItsUser [
 
-	| commits |
+	| commits instance |
 	commits := self
 		           commitBase: [
-			           self makeMockClassWithMethods: [ :builder | builder beTrait ].
+			           self makeMockClassWithMethods: [ :builder |
+				           builder
+					           beTrait;
+					           slots: #( shared );
+					           classSlots: #( registry ) ].
 			           (self makeOtherMockClass: [ :builder | builder traitComposition: self mockClass ])
 				           compile: 'added ^ 1'
 				           classified: 'accessing' ]
@@ -1150,10 +1199,16 @@ IceMergeTest >> testMergeTraitReplacedByClassWithItsUser [
 		           theirs: [
 			           self otherMockClass removeFromSystem.
 			           self mockClass removeFromSystem.
-			           self makeMockClassWithMethods: [ :builder |  ].
+			           self makeMockClassWithMethods: [ :builder |
+				           builder
+					           slots: #( shared );
+					           classSlots: #( registry ) ].
 			           (self makeOtherMockClass: [ :builder | builder superclass: self mockClass ])
 				           compile: 'added ^ 1'
 				           classified: 'accessing' ].
+	instance := self otherMockClass new.
+	instance instVarNamed: 'shared' put: 42.
+	self otherMockClass instVarNamed: 'registry' put: 43.
 
 	commits do: [ :imageCommit |
 		self assertWorkingCopyIsAt: (self
@@ -1163,7 +1218,9 @@ IceMergeTest >> testMergeTraitReplacedByClassWithItsUser [
 			 resolvingWith: [ :conflict | self fail ]).
 		self assert: self otherMockClass superclass identicalTo: self mockClass.
 		self assertEmpty: self otherMockClass traits.
-		self assert: self otherMockClass new added equals: 2 ]
+		self assert: self otherMockClass new added equals: 2.
+		self assert: (instance instVarNamed: 'shared') equals: 42.
+		self assert: (self otherMockClass instVarNamed: 'registry') equals: 43 ]
 ]
 
 { #category : 'tests - merge resolution' }
@@ -1195,15 +1252,18 @@ IceMergeTest >> testMergeTraitReplacedByClassWithoutItsUser [
 { #category : 'tests - merge resolution' }
 IceMergeTest >> testMergeTraitWithNameOfClassOfAnotherPackage [
 
-	self mergeIncoming: [ self makeMockClass: [ :builder | builder beTrait ] ] into: [ ] afterLoading: [
-		self makeMockClass: [ :builder |
-			builder
-				package: self packageName2;
-				slots: #( kept ) ] ].
+	self mergeIncoming: [ self makeMockClassWithMethods: [ :builder | builder beTrait ] ] into: [ ] afterLoading: [
+		(self makeMockClass: [ :builder |
+			 builder
+				 package: self packageName2;
+				 slots: #( kept ) ]) compile: 'changed ^ 42' classified: 'accessing' ].
 
 	self deny: self mockClass isTrait.
 	self assert: self mockClass package name equals: self packageName2.
-	self assert: self mockClass slotNames asArray equals: #( kept )
+	self assert: self mockClass slotNames asArray equals: #( kept ).
+	self assert: self mockClass new changed equals: 42.
+	self assertCollection: self mockClass localSelectors hasSameElements: #( changed ).
+	self assertEmpty: self mockClass class localSelectors
 ]
 
 { #category : 'tests - merge cases' }
@@ -1310,13 +1370,56 @@ IceMergeTest >> testResolveConflictInClassSideMethodOfClassRemovedByTheirs [
 ]
 
 { #category : 'tests - merge resolution' }
+IceMergeTest >> testResolveConflictInExtensionFileRemovedByOurs [
+
+	self
+		assertMergeOf: [
+			self makeMockClass: [ :builder |  ].
+			self makeExtensionMethods ]
+		ours: [ self removeExtensionMethods ]
+		theirs: [ self otherMockClass compile: 'changed ^ 3' ]
+]
+
+{ #category : 'tests - merge resolution' }
+IceMergeTest >> testResolveConflictInExtensionFileRemovedByTheirs [
+
+	self
+		assertMergeOf: [
+			self makeMockClass: [ :builder |  ].
+			self makeExtensionMethods ]
+		ours: [ self otherMockClass compile: 'changed ^ 2' ]
+		theirs: [ self removeExtensionMethods ]
+]
+
+{ #category : 'tests - merge resolution' }
+IceMergeTest >> testResolveConflictInExtensionsKeepsRemovalOfOtherSide [
+	"Each version removed the methods of one side, so only the instance side is a conflict. Keeping their instance side must not bring back the class side that they removed."
+
+	| commits merged |
+	commits := self
+		           commitBase: [
+			           self makeMockClass: [ :builder |  ].
+			           self makeExtensionMethods ]
+		           ours: [ self removeExtensionMethodsOf: self otherMockClass ]
+		           theirs: [
+			           self otherMockClass compile: 'changed ^ 3'.
+			           self removeExtensionMethodsOf: self otherMockClass class ].
+
+	merged := self merge: commits second into: commits first resolvingWith: [ :conflict | conflict selectLeft ].
+
+	self assertWorkingCopyIsAt: merged.
+	self assertCollection: self otherMockClass localSelectors hasSameElements: #( changed unchanged ).
+	self assertEmpty: self otherMockClass class localSelectors
+]
+
+{ #category : 'tests - merge resolution' }
 IceMergeTest >> testResolveConflictInExtensionsRemovedByOurs [
 
 	self
 		assertMergeOf: [
 			self makeMockClass: [ :builder |  ].
 			self makeExtensionMethods ]
-		ours: [ #( changed unchanged ) do: [ :each | self otherMockClass removeSelector: each ] ]
+		ours: [ self removeExtensionMethodsOf: self otherMockClass ]
 		theirs: [ self otherMockClass compile: 'changed ^ 3' ]
 ]
 
@@ -1328,7 +1431,7 @@ IceMergeTest >> testResolveConflictInExtensionsRemovedByTheirs [
 			self makeMockClass: [ :builder |  ].
 			self makeExtensionMethods ]
 		ours: [ self otherMockClass compile: 'changed ^ 2' ]
-		theirs: [ #( changed unchanged ) do: [ :each | self otherMockClass removeSelector: each ] ]
+		theirs: [ self removeExtensionMethodsOf: self otherMockClass ]
 ]
 
 { #category : 'tests - merge resolution' }

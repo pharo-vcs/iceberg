@@ -20,7 +20,8 @@ Class {
 		'mergeCommit',
 		'imageCommit',
 		'changesToWorkingCopyTree',
-		'sourceDiff'
+		'sourceDiff',
+		'targetDiff'
 	],
 	#category : 'Iceberg-Changes',
 	#package : 'Iceberg',
@@ -30,20 +31,18 @@ Class {
 { #category : 'execution' }
 IceMerge >> calculateChanges [
 
-	| commonAncestor targetDiff |
-
+	| commonAncestor |
 	mergeTree ifNotNil: [ ^ self ].
 
 	commonAncestor := (self leftCommit commonAncestorWith: mergeCommit) ifNil: [ IceNoCommit new ].
 	sourceDiff := self sourceVersion diffTo: commonAncestor.
 	targetDiff := self targetVersion diffTo: commonAncestor.
 
-	mergeTree := IceTreeMerger new merge: sourceDiff tree
-		into: targetDiff tree.
-	
-	changesToWorkingCopyTree := self isInverseMerge 
-		ifTrue: [  IceTreeMerger new merge: targetDiff tree into: sourceDiff tree ] 
-		ifFalse: [ mergeTree  ]
+	mergeTree := IceTreeMerger new merge: sourceDiff tree into: targetDiff tree.
+
+	changesToWorkingCopyTree := self isInverseMerge
+		                            ifTrue: [ IceTreeMerger new merge: targetDiff tree into: sourceDiff tree ]
+		                            ifFalse: [ mergeTree ]
 ]
 
 { #category : 'private' }
@@ -116,10 +115,10 @@ IceMerge >> completeKeptDefinitionsOf: aNode from: aSourceNode [
 			child definition isPackageDefinition
 				ifTrue: [ self complete: child with: (sourceChild children reject: [ :each | self isRemovalChosenFor: each in: child ]) ]
 				ifFalse: [
+					| keys |
+					keys := self keysOfWholeDefinitionOf: child removedBy: child value.
 					self complete: child with: sourceChild children.
-					self
-						complete: aNode
-						with: (aSourceNode children select: [ :each | (self keysOfWholeDefinitionOf: child) includes: each key ]) ] ] ]
+					self complete: aNode with: (aSourceNode children select: [ :each | keys includes: each key ]) ] ] ]
 ]
 
 { #category : 'enumerating' }
@@ -216,7 +215,7 @@ IceMerge >> isMerged [
 { #category : 'private' }
 IceMerge >> isRemovalChosenFor: aNode in: aPackageNode [
 
-	^ (self keysOfWholeDefinitionOf: aNode) anySatisfy: [ :each |
+	^ (self keysOfWholeDefinitionOf: aNode removedBy: aPackageNode value) anySatisfy: [ :each |
 		  (aPackageNode includesKey: each) and: [
 			  | operation |
 			  operation := (aPackageNode / each) value.
@@ -224,15 +223,23 @@ IceMerge >> isRemovalChosenFor: aNode in: aPackageNode [
 ]
 
 { #category : 'private' }
-IceMerge >> keysOfWholeDefinitionOf: aNode [
-	"A class has a node for each side, but it is one definition, so they stay or go together. The extension methods of each side do not depend on the ones of the other side."
+IceMerge >> keysOfWholeDefinitionOf: aNode removedBy: aConflict [
+	"A class has a node for each side, but it is one definition, so they stay or go together.
+	The extension methods of a class are one file, so they stay or go together when one version removed the file. When this version removed only the methods of one side, the other side does not depend on this conflict."
 
-	| className |
-	aNode definition isExtensionDefinition ifTrue: [ ^ { aNode key } ].
+	| className keys removingTree |
 	className := aNode key withoutSuffix: ' class'.
-	^ {
-		  className.
-		  (className , ' class') }
+	keys := {
+		        className.
+		        (className , ' class') }.
+	aNode definition isExtensionDefinition ifFalse: [ ^ keys ].
+
+	removingTree := (aConflict leftOperation isRemoval
+		                 ifTrue: [ sourceDiff ]
+		                 ifFalse: [ targetDiff ]) tree.
+	^ keys select: [ :each |
+		  each = aNode key or: [
+			  removingTree resolve: aNode parent path / each ifPresent: [ :operation | operation isRemoval ] ifAbsent: [ false ] ] ]
 ]
 
 { #category : 'accessing' }

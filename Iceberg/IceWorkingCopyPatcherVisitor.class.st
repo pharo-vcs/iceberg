@@ -22,18 +22,15 @@ IceWorkingCopyPatcherVisitor class >> on: aRepository [
 
 { #category : 'initialization' }
 IceWorkingCopyPatcherVisitor >> initialize [
+
 	super initialize.
-	loader := MCPackageLoader new
+	loader := IcePackageLoader new
 ]
 
 { #category : 'loading' }
 IceWorkingCopyPatcherVisitor >> load [
-	"The validation leaves out the definitions that the image cannot load, so it comes before I remove classes for them."
 
-	loader
-		validate;
-		unloadClassesOfAnotherKind;
-		basicLoad
+	loader load
 ]
 
 { #category : 'actions' }
