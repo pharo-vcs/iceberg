@@ -20,7 +20,7 @@ IceCheckoutAllPackages class >> order [
 IceCheckoutAllPackages >> checkoutOn: anIceWorkingCopy [
 
 	
-	self undoPackageRenamesOn: anIceWorkingCopy.
+	self restoreOldPackageNamesIn: anIceWorkingCopy.
 	anIceWorkingCopy
 		loadPackagesNamed: committish packageNames
 		fromCommit: committish commit.

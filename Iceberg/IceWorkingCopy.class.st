@@ -308,7 +308,7 @@ IceWorkingCopy >> diffToReferenceCommit [
 IceWorkingCopy >> discardChanges [
 	"The renamed packages take their old names back first, so that only their other changes are left to discard"
 
-	self undoPackageRenames.
+	self restoreOldPackageNames.
 	self discardChanges: self diffToReferenceCommit tree
 ]
 
@@ -848,6 +848,38 @@ IceWorkingCopy >> repositoryProperties [
 	^ properties
 ]
 
+{ #category : 'API - packages' }
+IceWorkingCopy >> restoreOldPackageNames [
+	"Give the renamed packages their old names back, and answer whether there were any.
+	A package whose old name is used again by a new package keeps its name, but leaves my list."
+
+	self renamedPackages ifEmpty: [ ^ false ].
+	[ self restoreOneOldPackageName ] whileTrue.
+	self forgetPackageRenames: self renamedPackages.
+	^ true
+]
+
+{ #category : 'private - packages' }
+IceWorkingCopy >> restoreOneOldPackageName [
+	"Answer whether I renamed a package: this can free the old name of another one. When packages have exchanged their names, one of them needs another name first."
+
+	| renames |
+	renames := self renamedPackages select: [ :each |
+		           (self packagesDictionary includesKey: each name) and: [ each isInImage ] ].
+
+	renames
+		detect: [ :each | each isOldNameFree ]
+		ifFound: [ :each |
+			each package renameTo: each oldName.
+			^ true ].
+	renames
+		detect: [ :each | each isInCycleOf: renames ]
+		ifFound: [ :each |
+			each package renameTo: UUID new asString asSymbol.
+			^ true ].
+	^ false
+]
+
 { #category : 'accessing' }
 IceWorkingCopy >> rootFileReference [
 	
@@ -877,38 +909,6 @@ IceWorkingCopy >> snapshotForPackage: aPackage [
 	^ aPackage isLoaded
 		ifTrue: [ (MCPackage named: aPackage name) snapshot ]
 		ifFalse: [ self referenceCommit snapshotForPackage: aPackage ]
-]
-
-{ #category : 'private - packages' }
-IceWorkingCopy >> undoOnePackageRename [
-	"Answer whether I renamed a package: this can free the old name of another one. When packages have exchanged their names, one of them needs another name first."
-
-	| renames |
-	renames := self renamedPackages select: [ :each |
-		           (self packagesDictionary includesKey: each name) and: [ each isInImage ] ].
-
-	renames
-		detect: [ :each | each isOldNameFree ]
-		ifFound: [ :each |
-			each package renameTo: each oldName.
-			^ true ].
-	renames
-		detect: [ :each | each isInCycleOf: renames ]
-		ifFound: [ :each |
-			each package renameTo: UUID new asString asSymbol.
-			^ true ].
-	^ false
-]
-
-{ #category : 'API - packages' }
-IceWorkingCopy >> undoPackageRenames [
-	"Give the renamed packages their old names back, and answer whether there were any.
-	A package whose old name is used again by a new package keeps its name, but leaves my list."
-
-	self renamedPackages ifEmpty: [ ^ false ].
-	[ self undoOnePackageRename ] whileTrue.
-	self forgetPackageRenames: self renamedPackages.
-	^ true
 ]
 
 { #category : 'API - loading' }
