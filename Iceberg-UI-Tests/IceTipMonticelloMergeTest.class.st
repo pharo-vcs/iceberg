@@ -250,3 +250,21 @@ IceTipMonticelloMergeTest >> testMergeWithoutConflicts [
 	self assert: (class >> #changed) sourceCode equals: 'changed ^ 2'.
 	self assert: (class >> #added) sourceCode equals: 'added ^ 1'
 ]
+
+{ #category : 'tests' }
+IceTipMonticelloMergeTest >> testShowClassTraitOfOldVersion [
+	"An old version keeps the class side of a trait in a definition of its own"
+
+	| definition |
+	definition := (MCClassTraitDefinition baseTraitName: 'TIcebergMockMonticelloTrait')
+		              classTraitComposition: 'TIcebergMockOtherTrait classTrait';
+		              yourself.
+	self prepareMergeWithOneConflict.
+	incoming := MCVersion
+		            package: incoming package
+		            info: incoming info
+		            snapshot: (MCSnapshot fromDefinitions: (incoming snapshot definitions copyWith: definition)).
+	self mergeDoing: [
+		self selectRow: 'TIcebergMockMonticelloTrait classTrait'.
+		self assert: (presenter readSlotNamed: #changesTree) selectedItem value leftContents equals: definition definitionString ]
+]

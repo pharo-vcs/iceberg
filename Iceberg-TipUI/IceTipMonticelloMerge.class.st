@@ -3,7 +3,7 @@ I show a merge of Monticello in the merge window of Iceberg. I answer to `IceTip
 
 My tree is flat: under the root, each node holds one operation of the merger, in an `IceTipMonticelloOperation`. The choices of the user go directly to the merger, which loads the merged code by itself once the window is closed.
 
-`MCMergeResolutionRequest` creates me when a merge has conflicts:
+`MCMergeResolutionRequest` creates me for every merge of a version that the image does not include yet, even without conflicts:
 
 	(IceTipMergePresenter forMerger: (IceTipMonticelloMerge on: aMCThreeWayMerger)) openModal isOk
 "
