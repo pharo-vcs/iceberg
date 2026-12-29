@@ -42,6 +42,14 @@ IceSystemEventListener class >> handlePackageChange: aPackageChange [
 ]
 
 { #category : 'event handling' }
+IceSystemEventListener class >> handlePackageRenamed: aPackageRenamed [
+
+	IceRepository registry do: [ :repository |
+		(repository workingCopy notifyPackageRenamed: aPackageRenamed oldName to: aPackageRenamed newName) ifTrue: [
+			Iceberg announcer announce: (IceRepositoryModified for: repository) ] ]
+]
+
+{ #category : 'event handling' }
 IceSystemEventListener class >> handlePackagesChange: packages [
 
 	IceRepository registry do: [ :repository | | changed |
@@ -80,6 +88,7 @@ IceSystemEventListener class >> handleVersionLoaded: ann [
 
 { #category : 'class initialization' }
 IceSystemEventListener class >> initialize [
+	"Loading Iceberg over an older version runs me only when my source changed, so change me too when you change #registerSystemAnnouncements."
 
 	self registerSystemAnnouncements
 ]
@@ -96,6 +105,7 @@ IceSystemEventListener class >> registerSystemAnnouncements [
 		when: MethodRemoved send: #handleMethodChange: to: self;
 		when: MethodRepackaged send: #handleMethodChange: to: self;
 		when: MethodModified send: #handleMethodModified: to: self;
+		when: PackageRenamed send: #handlePackageRenamed: to: self;
 		when: PackageTagAnnouncement send: #handlePackageChange: to: self.
 
 	self codeSupportAnnouncer weak when: MCVersionLoaderStopped send: #handleVersionLoaded: to: self

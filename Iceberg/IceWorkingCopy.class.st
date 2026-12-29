@@ -300,8 +300,15 @@ IceWorkingCopy >> diffToReferenceCommit [
 
 { #category : 'API - changes' }
 IceWorkingCopy >> discardChanges [
-	
-	self discardChanges: self diffToReferenceCommit tree
+	"Load the packages that I no longer list first: a package that was renamed takes its classes back before the new package is unloaded."
+
+	| removedPackages |
+	removedPackages := self referenceCommit packages \ self packages.
+	removedPackages do: [ :each | self basicAddPackage: each ].
+	self loadPackagesNamed: (removedPackages collect: [ :each | each name ]) fromCommit: self referenceCommit.
+
+	self discardChanges: self diffToReferenceCommit tree.
+	self refreshPackages
 ]
 
 { #category : 'API - changes' }
@@ -566,6 +573,23 @@ IceWorkingCopy >> notifyPackageModified: aString [
 				package beDirty.
 				^ true ]].
 	^ false
+]
+
+{ #category : 'API - packages' }
+IceWorkingCopy >> notifyPackageRenamed: oldName to: newName [
+	"Answer whether I have the renamed package, which I then list under its new name.
+	If I already list the new name, for a package that was not loaded, I keep both: undoing the rename gives each one back."
+
+	| package |
+	(self packageNames includes: newName) ifFalse: [
+		self packagesDictionary removeKey: oldName ifAbsent: [ ^ false ].
+		self addPackageNamed: newName ].
+
+	package := self packageNamed: newName.
+	package beDirty.
+	"Undoing a rename can bring the package back to its committed state"
+	(self hasSingleCommit and: [ repository isMissing not ]) ifTrue: [ self forceCalculateOneDirtyPackage: package ].
+	^ true
 ]
 
 { #category : 'API - packages' }
