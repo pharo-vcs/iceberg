@@ -175,6 +175,20 @@ IceGitCommit >> id: aString [
 	id := aString
 ]
 
+{ #category : 'API - history' }
+IceGitCommit >> isParentOf: aCommit [
+	"libgit finds our merge base without reading my whole history. It is aCommit when aCommit is in my history."
+
+	repository handleLibgitError: [
+		self libgitCommit. "Signals an error when the clone does not have me"
+		[ LGitCommit of: self repositoryHandle fromHexString: aCommit id ]
+			on: LGit_GIT_ENOTFOUND
+			do: [ ^ false ] ].
+	^ [ (repository mergeBaseBetween: self id and: aCommit id) = aCommit id ]
+		  on: NotFound
+		  do: [ false ]
+]
+
 { #category : 'private' }
 IceGitCommit >> libgitCommit [
 	
