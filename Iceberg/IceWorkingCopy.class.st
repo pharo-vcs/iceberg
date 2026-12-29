@@ -455,6 +455,15 @@ IceWorkingCopy >> isModified [
 	^ self project isDirty or: [ self loadedPackages anySatisfy: [ :e | e isDirty ] ]
 ]
 
+{ #category : 'private - packages' }
+IceWorkingCopy >> isPackageNamed: aName addedSince: commits [
+	"A package of my list that none of my commits holds is not committed yet. A commit that is not in the repository cannot tell."
+
+	^ [ commits noneSatisfy: [ :each | each isUnknownCommit or: [ each includesPackageNamed: aName ] ] ]
+		  on: NotFound
+		  do: [ false ]
+]
+
 { #category : 'testing' }
 IceWorkingCopy >> isWorkingCopy [
 	
@@ -706,11 +715,22 @@ IceWorkingCopy >> referenceCommit [
 { #category : 'accessing' }
 IceWorkingCopy >> referenceCommit: aCommit [
 
+	| oldCommits oldPackages oldRenames |
 	self referenceCommit = aCommit
 		ifTrue: [ ^ self ].
 
+	oldCommits := self workingCopyState referenceCommits.
+	oldPackages := self loadedPackages.
+	oldRenames := self renamedPackages.
 	referenceCommit := aCommit.
-	self refreshProjectFromRepository
+	self refreshProjectFromRepository.
+	(oldPackages \ self packages) do: [ :each |
+		| oldName |
+		oldName := oldRenames
+			           detect: [ :renamed | renamed name = each name ]
+			           ifFound: [ :renamed | renamed oldName ]
+			           ifNone: [ each name ].
+		(self isPackageNamed: oldName addedSince: oldCommits) ifTrue: [ self basicAddPackage: each ] ]
 ]
 
 { #category : 'API - commits' }

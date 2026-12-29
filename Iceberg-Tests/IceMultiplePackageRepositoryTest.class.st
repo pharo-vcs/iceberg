@@ -65,6 +65,21 @@ IceMultiplePackageRepositoryTest >> testAdoptCommitDoesNotChangeCheckedOutCodeIn
 ]
 
 { #category : 'tests - commit' }
+IceMultiplePackageRepositoryTest >> testAdoptCommitForgetsThePackageThatItRemoves [
+
+	| commit |
+	commit := self repository headCommit.
+	self workingCopy addPackageNamed: 'IceMockPackage3'.
+	self repository commitWithMessage: 'Add a package'.
+
+	commit adopt.
+
+	self assertCollection: self workingCopy packageNames hasSameElements: {
+		self packageName1.
+		self packageName2 }
+]
+
+{ #category : 'tests - commit' }
 IceMultiplePackageRepositoryTest >> testAdoptCommitMarksPackagesAsDirty [
 
 	| message commitToAdopt |
@@ -79,6 +94,20 @@ IceMultiplePackageRepositoryTest >> testAdoptCommitMarksPackagesAsDirty [
 	commitToAdopt adopt.
 	
 	self assert: (self repository workingCopy packageNamed: self packageName1 asSymbol) isDirty
+]
+
+{ #category : 'tests - checkout' }
+IceMultiplePackageRepositoryTest >> testCheckoutAllPackagesKeepsAnAddedPackage [
+
+	| commit |
+	commit := self repository headCommit.
+	self workingCopy createClass: 'IceGeneratedClassForTesting' inPackage: self packageName1 asSymbol.
+	self repository commitWithMessage: 'Add a class'.
+	self workingCopy addPackageNamed: 'IceMockPackage3'.
+
+	commit checkoutAllPackages.
+
+	self assertCollection: (self workingCopy modifiedPackages collect: #name) hasSameElements: #( 'IceMockPackage3' )
 ]
 
 { #category : 'tests - checkout' }
@@ -287,6 +316,26 @@ IceMultiplePackageRepositoryTest >> testCommitModificationsDoNotCreateBranch [
 	
 	self assert: self repository allBranches size equals: 1.
 	self deny: self repository workingCopy isDetached.
+]
+
+{ #category : 'tests - commit' }
+IceMultiplePackageRepositoryTest >> testCommitOfAnotherChangeKeepsAnAddedPackage [
+
+	| diff |
+	self workingCopy addPackageNamed: 'IceMockPackage3'.
+	self workingCopy createClass: 'IceGeneratedClassForTesting' inPackage: self packageName1 asSymbol.
+	diff := self repository workingCopyDiff.
+
+	self repository
+		commitChanges: (diff copyWithOnly: (diff codeSubdirectoryNode / self packageName1) allChildren)
+		withMessage: 'Add a class'.
+
+	self deny: (self repository headCommit includesPackageNamed: 'IceMockPackage3').
+	self assertCollection: self workingCopy packageNames hasSameElements: {
+		self packageName1.
+		self packageName2.
+		'IceMockPackage3' }.
+	self assertCollection: (self workingCopy modifiedPackages collect: #name) hasSameElements: #( 'IceMockPackage3' )
 ]
 
 { #category : 'tests - commit' }
