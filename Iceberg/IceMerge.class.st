@@ -27,17 +27,6 @@ Class {
 	#tag : 'Changes'
 }
 
-{ #category : 'private' }
-IceMerge >> bothSidesOf: aKey [
-	"Answer the keys of a class and of its class side, from the key of one of them."
-
-	| className |
-	className := aKey withoutSuffix: ' class'.
-	^ {
-		  className.
-		  (className , ' class') }
-]
-
 { #category : 'execution' }
 IceMerge >> calculateChanges [
 
@@ -116,7 +105,7 @@ IceMerge >> complete: aNode with: sourceNodes [
 
 { #category : 'private' }
 IceMerge >> completeKeptDefinitionsOf: aNode from: aSourceNode [
-	"When one version removed a package, a class or a trait and the user kept it, keep all of it. What the other version did not change in it is no conflict, so the user could not choose it.
+	"When one version removed a package, a class, a trait or the extension methods of a class, and the user kept it, keep all of it. What the other version did not change in it is no conflict, so the user could not choose it.
 	aSourceNode is the same node in the changes of the source version, with also the definitions that did not change."
 
 	aNode children do: [ :child |
@@ -125,10 +114,12 @@ IceMerge >> completeKeptDefinitionsOf: aNode from: aSourceNode [
 		self completeKeptDefinitionsOf: child from: sourceChild.
 		(self isKeptOverRemoval: child value) ifTrue: [
 			child definition isPackageDefinition
-				ifTrue: [ self complete: child with: (sourceChild children reject: [ :each | self isRemovalChosenForClassOf: each key in: child ]) ]
+				ifTrue: [ self complete: child with: (sourceChild children reject: [ :each | self isRemovalChosenFor: each in: child ]) ]
 				ifFalse: [
 					self complete: child with: sourceChild children.
-					self complete: aNode with: (aSourceNode children select: [ :each | (self bothSidesOf: child key) includes: each key ]) ] ] ]
+					self
+						complete: aNode
+						with: (aSourceNode children select: [ :each | (self keysOfWholeDefinitionOf: child) includes: each key ]) ] ] ]
 ]
 
 { #category : 'enumerating' }
@@ -208,8 +199,11 @@ IceMerge >> isKeptOverRemoval: anOperation [
 	| definition |
 	(anOperation isConflict and: [ anOperation isResolved ]) ifFalse: [ ^ false ].
 	definition := anOperation definition.
-	(definition isPackageDefinition or: [ definition isClassDefinition or: [ definition isTraitDefinition ] ]) ifFalse: [ ^ false ].
-	^ (anOperation leftOperation isRemoval or: [ anOperation rightOperation isRemoval ]) and: [ anOperation chosenOperation isRemoval not ]
+	(definition isPackageDefinition or: [
+		 definition isClassDefinition or: [ definition isTraitDefinition or: [ definition isExtensionDefinition ] ] ]) ifFalse: [
+			^ false ].
+	^ (anOperation leftOperation isRemoval or: [ anOperation rightOperation isRemoval ]) and: [
+		  anOperation chosenOperation isRemoval not ]
 ]
 
 { #category : 'testing' }
@@ -220,13 +214,25 @@ IceMerge >> isMerged [
 ]
 
 { #category : 'private' }
-IceMerge >> isRemovalChosenForClassOf: aKey in: aPackageNode [
+IceMerge >> isRemovalChosenFor: aNode in: aPackageNode [
 
-	^ (self bothSidesOf: aKey) anySatisfy: [ :each |
+	^ (self keysOfWholeDefinitionOf: aNode) anySatisfy: [ :each |
 		  (aPackageNode includesKey: each) and: [
 			  | operation |
 			  operation := (aPackageNode / each) value.
 			  operation isResolved and: [ operation chosenOperation isRemoval ] ] ]
+]
+
+{ #category : 'private' }
+IceMerge >> keysOfWholeDefinitionOf: aNode [
+	"A class has a node for each side, but it is one definition, so they stay or go together. The extension methods of each side do not depend on the ones of the other side."
+
+	| className |
+	aNode definition isExtensionDefinition ifTrue: [ ^ { aNode key } ].
+	className := aNode key withoutSuffix: ' class'.
+	^ {
+		  className.
+		  (className , ' class') }
 ]
 
 { #category : 'accessing' }
@@ -383,14 +389,20 @@ IceMerge >> updateHead [
 
 { #category : 'execution' }
 IceMerge >> updateWorkingCopy [
-
 	" 3 - Load changes in the image.
 	In case the commit was already in the history, merge is a null object with no changes.
 	A new merge commit has the choices of the user, so the image gets the changes from this commit."
-	repository workingCopy loadChangesInWorkingCopy: (self headCommit = mergeCommit
-			 ifTrue: [ self changesToWorkingCopyTree ]
-			 ifFalse: [
-				 self unloadPackagesRemovedFromHeadCommit.
-				 self changesFromImageToHeadCommit ]).
-	repository workingCopy refreshDirtyPackages
+
+	| workingCopy |
+	workingCopy := repository workingCopy.
+	self headCommit = mergeCommit
+		ifTrue: [ workingCopy loadChangesInWorkingCopy: self changesToWorkingCopyTree ]
+		ifFalse: [
+			| changes |
+			self unloadPackagesRemovedFromHeadCommit.
+			changes := self changesFromImageToHeadCommit.
+			"The loader only warns when the image cannot have a definition, so compare these packages with the commit after the load."
+			self changedPackages do: [ :package | package isLoaded ifTrue: [ (workingCopy packageNamed: package name) beDirty ] ].
+			workingCopy loadChangesInWorkingCopy: changes ].
+	workingCopy refreshDirtyPackages
 ]

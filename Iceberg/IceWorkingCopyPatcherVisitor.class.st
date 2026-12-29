@@ -28,9 +28,12 @@ IceWorkingCopyPatcherVisitor >> initialize [
 
 { #category : 'loading' }
 IceWorkingCopyPatcherVisitor >> load [
+	"The validation leaves out the definitions that the image cannot load, so it comes before I remove classes for them."
+
 	loader
+		validate;
 		unloadClassesOfAnotherKind;
-		load
+		basicLoad
 ]
 
 { #category : 'actions' }
