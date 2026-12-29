@@ -1,3 +1,6 @@
+"
+I am the dependency of an extension definition on the class it extends, so cherry-picking an extension also brings that class.
+"
 Class {
 	#name : 'IceExtendedClassDependency',
 	#superclass : 'IceDefinedDependency',
@@ -16,7 +19,7 @@ IceExtendedClassDependency >> hash [
 	^ super hash bitXor: self definition name hash
 ]
 
-{ #category : 'adding' }
+{ #category : 'testing' }
 IceExtendedClassDependency >> isDependencyTo: anIceDefinition [
 	^ anIceDefinition name = self definition name
 ]

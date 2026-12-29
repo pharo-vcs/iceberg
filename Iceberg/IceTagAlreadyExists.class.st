@@ -1,3 +1,12 @@
+"
+I am signaled when a tag is created with the name of a tag that already exists.
+
+## Variables
+
+### Instance variables
+
+- **tagName** (`String`): the name of the existing tag.
+"
 Class {
 	#name : 'IceTagAlreadyExists',
 	#superclass : 'IceError',

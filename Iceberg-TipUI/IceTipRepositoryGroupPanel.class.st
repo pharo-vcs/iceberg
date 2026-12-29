@@ -1,3 +1,14 @@
+"
+I am the panel of the repositories browser that lists a group of repositories, with a filter.
+
+## Variables
+
+### Instance variables
+
+- **repositoryList** (`SpTablePresenter`): the repositories.
+- **repositoryFilter** (`SpTextInputFieldPresenter`): filters the repositories by name.
+- **model** (`Object`): the group of repositories shown.
+"
 Class {
 	#name : 'IceTipRepositoryGroupPanel',
 	#superclass : 'SpPresenter',

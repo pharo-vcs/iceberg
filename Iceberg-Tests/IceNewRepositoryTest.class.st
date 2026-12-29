@@ -6,7 +6,7 @@ Class {
 	#tag : 'Common'
 }
 
-{ #category : 'running' }
+{ #category : 'testing' }
 IceNewRepositoryTest class >> isAbstract [
 
 	^ self == IceNewRepositoryTest
@@ -21,7 +21,7 @@ IceNewRepositoryTest >> testNewRepositoryBranchIsNamedMaster [
 { #category : 'tests' }
 IceNewRepositoryTest >> testNewRepositoryHasNoTags [
 
-	self assert: self repository tags isEmpty
+	self assertEmpty: self repository tags
 ]
 
 { #category : 'tests' }

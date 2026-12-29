@@ -9,7 +9,7 @@ Class {
 	#tag : 'Changes'
 }
 
-{ #category : 'displaying' }
+{ #category : 'visiting' }
 IceChange >> accept: anIceChangeImporter [
 	^ self subclassResponsibility
 ]

@@ -91,7 +91,7 @@ IceRemote >> host [
 	^ self subclassResponsibility
 ]
 
-{ #category : 'patches' }
+{ #category : 'patching' }
 IceRemote >> httpsUrl [
 	"This method is used to compare exchangeable addresses (https:// and git@). 
 	 So it has sense in my children, and is notably used on #isSameUrl: 

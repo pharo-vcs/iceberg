@@ -37,7 +37,7 @@ IceTipHistoryDiffUpdater >> labelFor: aCommitModel [
 	^ self subclassResponsibility
 ]
 
-{ #category : 'private factory' }
+{ #category : 'private - factory' }
 IceTipHistoryDiffUpdater >> newDiffPanelFor: aDiffModel [
 	^ IceTipDiffPanel on: aDiffModel
 ]

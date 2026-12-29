@@ -50,6 +50,13 @@ IceDefinition >> basicName [
 	^ name
 ]
 
+{ #category : 'merging' }
+IceDefinition >> changesOnlyModeOf: aDefinition [
+	"Only files have a mode."
+
+	^ false
+]
+
 { #category : 'accessing' }
 IceDefinition >> contents [
 	
@@ -60,6 +67,13 @@ IceDefinition >> contents [
 IceDefinition >> contextClass [
 	
 	^ nil
+]
+
+{ #category : 'comparing' }
+IceDefinition >> hasSameFileContentsAs: aDefinition [
+	"Only files have contents to compare apart from the rest of the definition."
+
+	^ false
 ]
 
 { #category : 'comparing' }
@@ -122,6 +136,13 @@ IceDefinition >> key [
 	^ name
 ]
 
+{ #category : 'merging' }
+IceDefinition >> mergeModeOf: aDefinition from: baseDefinition [
+	"Only files have a mode."
+
+	^ self
+]
+
 { #category : 'accessing' }
 IceDefinition >> name [
 	
@@ -134,7 +155,7 @@ IceDefinition >> name: aString [
 	name := aString
 ]
 
-{ #category : 'visiting' }
+{ #category : 'patching' }
 IceDefinition >> removeFrom: aVisitor [
 	
 	self subclassResponsibility

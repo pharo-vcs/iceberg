@@ -1,3 +1,13 @@
+"
+I am a remote of an `IceMemoryRepository`: another repository in memory that I fetch from.
+
+## Variables
+
+### Instance variables
+
+- **remoteRepository** (`IceMemoryRepository`): the repository I point to.
+- **branchRepository** (`MCDictionaryRepository`): the versions of the remote branches I fetched.
+"
 Class {
 	#name : 'IceMemoryRemote',
 	#superclass : 'IceRemote',
@@ -5,8 +15,9 @@ Class {
 		'remoteRepository',
 		'branchRepository'
 	],
-	#category : 'Iceberg-Memory',
-	#package : 'Iceberg-Memory'
+	#category : 'Iceberg-Memory-Core',
+	#package : 'Iceberg-Memory',
+	#tag : 'Core'
 }
 
 { #category : 'instance creation' }
@@ -86,7 +97,7 @@ IceMemoryRemote >> fetchCommitsThat: aBlock [
 					ifAbsent: [ localRepository codeRepository storeVersion: (remoteCodeRepository versionWithInfo: dependencyInfo) ] ] ]
 ]
 
-{ #category : 'private-commits' }
+{ #category : 'private - commits' }
 IceMemoryRemote >> latestCommitsOf: aMCDictionaryRepository [ 
 	
 	^ (aMCDictionaryRepository sortedVersionInfos
@@ -96,7 +107,7 @@ IceMemoryRemote >> latestCommitsOf: aMCDictionaryRepository [
 				aMCDictionaryRepository versionWithInfo: versionInfo ]
 ]
 
-{ #category : 'private-commits' }
+{ #category : 'private - commits' }
 IceMemoryRemote >> latestMCVersionForBranchNamed: aName ifPresent: presentBlock ifAbsent: absentBlock [
 	
 	| latestVersionInfo latestVersion branchCommits |

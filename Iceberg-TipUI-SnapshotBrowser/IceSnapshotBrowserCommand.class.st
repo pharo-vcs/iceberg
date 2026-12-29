@@ -6,8 +6,9 @@ Probably we could reuse some of the Iceberg commands instead of those, we should
 Class {
 	#name : 'IceSnapshotBrowserCommand',
 	#superclass : 'CmCommand',
-	#category : 'Iceberg-TipUI-SnapshotBrowser',
-	#package : 'Iceberg-TipUI-SnapshotBrowser'
+	#category : 'Iceberg-TipUI-SnapshotBrowser-Commands',
+	#package : 'Iceberg-TipUI-SnapshotBrowser',
+	#tag : 'Commands'
 }
 
 { #category : 'accessing - selection' }

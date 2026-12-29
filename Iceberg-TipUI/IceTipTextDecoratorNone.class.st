@@ -1,3 +1,6 @@
+"
+I am the decorator that leaves the text as it is.
+"
 Class {
 	#name : 'IceTipTextDecoratorNone',
 	#superclass : 'IceTipTextDecorator',

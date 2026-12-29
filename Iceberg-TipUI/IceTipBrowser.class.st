@@ -107,7 +107,7 @@ IceTipBrowser >> connectPresenters [
 		refreshMainListContextMenuWith: rootGroup
 ]
 
-{ #category : 'initialization' }
+{ #category : 'api - focus' }
 IceTipBrowser >> defaultKeyboardFocus [
 
 	^ self mainList
@@ -247,7 +247,7 @@ IceTipBrowser >> selectedItem [
 	^ self mainList selection selectedItem
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing - model' }
 IceTipBrowser >> setModelBeforeInitialization: anObject [
 
 	model := anObject
@@ -263,7 +263,7 @@ IceTipBrowser >> toolbar [
 	^ toolbar
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipBrowser >> windowIcon [
 
 	^ self iconNamed: #komitterSmalltalkhubRemote

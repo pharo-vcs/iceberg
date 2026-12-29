@@ -1,3 +1,12 @@
+"
+I visit the changes of a package in a diff and apply them to a Monticello patcher, to build the snapshot of the package with those changes.
+
+## Variables
+
+### Instance variables
+
+- **patcher** (`MCPatcher`): the patcher that receives the changes.
+"
 Class {
 	#name : 'IceMCSnapshotPatchVisitor',
 	#superclass : 'IceTreeVisitor',

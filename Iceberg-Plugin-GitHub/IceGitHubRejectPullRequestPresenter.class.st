@@ -123,7 +123,7 @@ IceGitHubRejectPullRequestPresenter >> onAccept: aBlock [
 	acceptBlock := aBlock
 ]
 
-{ #category : 'specs' }
+{ #category : 'accessing' }
 IceGitHubRejectPullRequestPresenter >> windowTitle [
 
 	^ 'Reject pull request'

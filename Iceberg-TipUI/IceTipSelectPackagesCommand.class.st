@@ -9,7 +9,7 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceTipSelectPackagesCommand >> packagesList [
 	" Answer a <SpTablePresenter> including the receiver's packages "
 	

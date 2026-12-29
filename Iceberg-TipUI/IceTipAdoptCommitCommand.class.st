@@ -12,7 +12,7 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipAdoptCommitCommand class >> defaultDescription [
 
 	^ 'Sets this commit as the commit of your working copy. It will not modify your loaded code, but it will calculate the differences between your loaded packages and the the new commit to mark packages as dirty.'
@@ -40,7 +40,7 @@ IceTipAdoptCommitCommand >> iconName [
 	^ #recoverLostChanges
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipAdoptCommitCommand >> name [
 	"Answer the name for the command. In order to have a specialized string for certain parameters of the context, and given the fact that sometimes the context is nil (e.g. when a context menu is calculated when the selection is empty)."
 

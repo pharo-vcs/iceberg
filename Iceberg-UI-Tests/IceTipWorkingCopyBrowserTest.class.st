@@ -46,6 +46,22 @@ IceTipWorkingCopyBrowserTest >> tearDown [
 ]
 
 { #category : 'tests' }
+IceTipWorkingCopyBrowserTest >> testBrowseRepositoryVersionOfNewPackageInforms [
+
+	| command |
+	self workingCopy addPackageNamed: self packageName2.
+	presenter refresh.
+	presenter packagesTable selectItem: (presenter packagesTable items detect: [ :each | each name = self packageName2 ]).
+	command := presenter packagesTable actions allCommands detect: [ :each | each name = 'Browse this version in Monticello' ].
+
+	self
+		should: [ command execute ]
+		raise: InformativeNotification
+		whoseDescriptionIncludes: self packageName2
+		description: 'The message must name the package'
+]
+
+{ #category : 'tests' }
 IceTipWorkingCopyBrowserTest >> testItemsHasContextMenu [
 
 	| menu |

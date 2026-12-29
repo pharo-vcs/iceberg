@@ -22,7 +22,7 @@ IceClassDependency >> hash [
 	^ super hash bitXor: self definition asMCDefinition superclassName hash
 ]
 
-{ #category : 'visiting' }
+{ #category : 'testing' }
 IceClassDependency >> isDependencyTo: aIceDefinition [
 	^ aIceDefinition asMCDefinition className
 		= definition asMCDefinition className

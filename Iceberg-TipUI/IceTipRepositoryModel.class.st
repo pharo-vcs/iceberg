@@ -122,6 +122,12 @@ IceTipRepositoryModel >> hasRemotes [
 ]
 
 { #category : 'testing' }
+IceTipRepositoryModel >> hasUnbornBranch [
+
+	^ self entity head isUnbornBranch
+]
+
+{ #category : 'testing' }
 IceTipRepositoryModel >> hasUnbornProject [
 	^ self entity workingCopy project isUnborn
 ]

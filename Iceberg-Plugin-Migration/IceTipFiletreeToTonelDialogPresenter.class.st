@@ -140,13 +140,13 @@ IceTipFiletreeToTonelDialogPresenter >> repository [
 	^ repository
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing - model' }
 IceTipFiletreeToTonelDialogPresenter >> setModelBeforeInitialization: anObject [
 
 	repository := anObject
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipFiletreeToTonelDialogPresenter >> windowTitle [
 
 	^ 'Convert sources to tonel'

@@ -52,7 +52,7 @@ IceTipRepairAction class >> title [
 	^ self subclassResponsibility
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceTipRepairAction >> executeWithContext: aContext model: aRepositoryModel [
 
 	self context: aContext.

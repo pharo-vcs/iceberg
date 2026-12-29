@@ -10,13 +10,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipForgetRepositoryCommand class >> defaultDescription [
 
 	^ 'Removes this repository from the list of managed repositories (it will not remove any local repository)'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipForgetRepositoryCommand class >> defaultName [
 
 	^ 'Forget repository'

@@ -79,7 +79,7 @@ IceMethodDefinition >> classIsMeta: anObject [
 	classIsMeta := anObject
 ]
 
-{ #category : 'accessing' }
+{ #category : 'introspection' }
 IceMethodDefinition >> className [
 
 	^ className
@@ -104,12 +104,6 @@ IceMethodDefinition >> contextClass [
 	class := Smalltalk globals at: self className ifAbsent: [ ^ nil ].
 	self classIsMeta ifTrue: [ class := class classSide ].
 	^ class
-]
-
-{ #category : 'actions' }
-IceMethodDefinition >> install [
-	
-	self asMCDefinition load
 ]
 
 { #category : 'morphic - compatibility' }

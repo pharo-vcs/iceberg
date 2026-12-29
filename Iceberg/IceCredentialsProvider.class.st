@@ -134,8 +134,9 @@ IceCredentialsProvider >> credentialStore [
 
 { #category : 'initialization' }
 IceCredentialsProvider >> initialize [
-	tries := 0.
 
+	super initialize.
+	tries := 0
 ]
 
 { #category : 'private' }

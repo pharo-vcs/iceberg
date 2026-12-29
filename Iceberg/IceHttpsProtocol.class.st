@@ -1,3 +1,6 @@
+"
+I build the HTTPS URLs of remote repositories for `IceUrlBuilder`.
+"
 Class {
 	#name : 'IceHttpsProtocol',
 	#superclass : 'IceUrlProtocol',

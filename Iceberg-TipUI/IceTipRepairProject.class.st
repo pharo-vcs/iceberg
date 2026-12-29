@@ -44,7 +44,7 @@ IceTipRepairProject class >> title [
 	^ 'Create project meta-data'
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceTipRepairProject >> basicExecute [
 
 	((IceTipEditProjectDialogPresenter 

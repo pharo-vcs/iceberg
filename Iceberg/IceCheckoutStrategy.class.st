@@ -78,6 +78,13 @@ IceCheckoutStrategy >> repository [
 	^ committish repository
 ]
 
+{ #category : 'checkout' }
+IceCheckoutStrategy >> restoreOldPackageNamesIn: anIceWorkingCopy [
+	"The packages renamed since the last commit have their old names in the commit that I check out. A diff computed with the new names is out of date."
+
+	anIceWorkingCopy restoreOldPackageNames ifTrue: [ diff := nil ]
+]
+
 { #category : 'accessing' }
 IceCheckoutStrategy >> workingCopy [
 	

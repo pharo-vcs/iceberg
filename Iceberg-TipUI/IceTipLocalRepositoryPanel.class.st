@@ -68,7 +68,7 @@ IceTipLocalRepositoryPanel >> newRepository [
 
 ]
 
-{ #category : 'accessing' }
+{ #category : 'validation' }
 IceTipLocalRepositoryPanel >> validate [
 
 	self
@@ -80,13 +80,13 @@ IceTipLocalRepositoryPanel >> validate [
 
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipLocalRepositoryPanel >> windowIcon [
 
 	^ self iconNamed: #smallOpen
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipLocalRepositoryPanel >> windowTitle [
 
 	^ 'Import from existing clone'

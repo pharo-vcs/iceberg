@@ -62,7 +62,7 @@ IceAnnouncer >> suspendAllMatching: matchBlock while: aBlock [
 	aBlock ensure: [ suspendedConditions remove: matchBlock ]
 ]
 
-{ #category : 'suspending' }
+{ #category : 'announce' }
 IceAnnouncer >> suspendAllWhile: aBlock [
 	| previousSuspensionState |
 	

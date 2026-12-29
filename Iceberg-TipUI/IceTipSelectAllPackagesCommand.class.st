@@ -10,13 +10,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'default' }
+{ #category : 'defaults' }
 IceTipSelectAllPackagesCommand class >> defaultDescription [
 
 	^ 'Opens a dialog to choose select and/or removing new package(s) from the repository'
 ]
 
-{ #category : 'default' }
+{ #category : 'defaults' }
 IceTipSelectAllPackagesCommand class >> defaultName [
 
 	^ 'Select all packages'

@@ -276,7 +276,7 @@ IceTipWorkingCopyBrowser >> updatePresenter [
 	self refresh
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipWorkingCopyBrowser >> windowTitle [
 
 	^ self model repositoryName

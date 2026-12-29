@@ -22,7 +22,7 @@ IceTipWorkingCopyBrowserOnUpdatedRepoTest >> testRefreshingStatusKeepsOneRoleSty
 		equals: #( 'iceNormal' )
 ]
 
-{ #category : 'running' }
+{ #category : 'tests' }
 IceTipWorkingCopyBrowserOnUpdatedRepoTest >> testStatusBarShowsStatusOfRepository [
 
 	self assert:

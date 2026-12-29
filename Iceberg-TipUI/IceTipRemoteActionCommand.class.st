@@ -21,7 +21,7 @@ IceTipRemoteActionCommand >> canBeExecuted [
 		and: [ self repositoryModel hasRemotes ]
 ]
 
-{ #category : 'validating' }
+{ #category : 'validation' }
 IceTipRemoteActionCommand >> validateRemotesPresent [
 
 	self repositoryModel hasRemotes

@@ -25,7 +25,7 @@ IceTipHistoryBrowserTest >> setUp [
 	presenter := IceTipHistoryBrowser on: iceTipPullModel
 ]
 
-{ #category : 'running' }
+{ #category : 'tests' }
 IceTipHistoryBrowserTest >> testCommitListDisplayData [
 
 	| commit |
@@ -36,13 +36,13 @@ IceTipHistoryBrowserTest >> testCommitListDisplayData [
 	self assert: (presenter commitList valueAtColumn: 1 row: 1) equals: commit datetime asLocalStringYMDHM
 ]
 
-{ #category : 'running' }
+{ #category : 'tests' }
 IceTipHistoryBrowserTest >> testCommitListHasTheCorrectColumns [
 
 	self assertCollection: (presenter commitList columns collect: #title) hasSameElements: { 'Timestamp'. 'Commit'. 'Author'. 'Description' }
 ]
 
-{ #category : 'running' }
+{ #category : 'tests' }
 IceTipHistoryBrowserTest >> testHasDiffPanel [
 
 	self assert: presenter commitInfoTabs class equals: IceTipCommitInfoPresenter

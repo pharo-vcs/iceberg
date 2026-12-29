@@ -1,11 +1,21 @@
+"
+I am the change of a package between two commits of an `IceMemoryRepository`. `IceMemoryCommit>>#changesFromCommit:` creates me.
+
+## Variables
+
+### Instance variables
+
+- **package** (`IcePackage`): the changed package.
+"
 Class {
 	#name : 'IceMemoryChange',
 	#superclass : 'IceChange',
 	#instVars : [
 		'package'
 	],
-	#category : 'Iceberg-Memory',
-	#package : 'Iceberg-Memory'
+	#category : 'Iceberg-Memory-Core',
+	#package : 'Iceberg-Memory',
+	#tag : 'Core'
 }
 
 { #category : 'instance creation' }

@@ -44,7 +44,7 @@ IceTipPresenter >> decorations [
 	^ decorations ifNil: [ decorations := self class buildDecorations ]
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipPresenter >> windowIcon [
 	"Answer a Form to be used during initialization when opening in a SpWindowPresenter."
 

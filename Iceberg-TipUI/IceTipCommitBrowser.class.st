@@ -128,7 +128,9 @@ IceTipCommitBrowser >> doCommit [
 		 model: selectedItems
 		 commitModel: self model
 		 acceptBlock: commitBlock
-		 cancelBlock: cancelBlock) openIfCritiques
+		 cancelBlock: cancelBlock)
+		onRefresh: [ self refreshKeepingSelection ];
+		openIfCritiques
 ]
 
 { #category : 'actions' }
@@ -218,6 +220,13 @@ IceTipCommitBrowser >> refresh [
 	diffPanel refresh
 ]
 
+{ #category : 'updating' }
+IceTipCommitBrowser >> refreshKeepingSelection [
+
+	self model reset.
+	diffPanel refreshKeepingSelection
+]
+
 { #category : 'private' }
 IceTipCommitBrowser >> refreshWhenRepository: ann [
 
@@ -274,7 +283,7 @@ IceTipCommitBrowser >> verifyNeedsRefreshOrClose [
 	diffPanel basicRefresh
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipCommitBrowser >> windowTitle [
 
 	^ 'Commit on {1} branch {2}' format: { 

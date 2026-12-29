@@ -1,3 +1,13 @@
+"
+I am the model of the preview before a checkout: I compute the diff of the checkout and run it with the strategy the user chose.
+
+## Variables
+
+### Instance variables
+
+- **checkoutStrategy** (`IceCheckoutStrategy`): the strategy chosen.
+- **checkoutStrategies** (`Collection` of `IceCheckoutStrategy`): the strategies the user can choose.
+"
 Class {
 	#name : 'IceTipCheckoutModel',
 	#superclass : 'IceTipDiffPreviewModel',

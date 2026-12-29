@@ -9,7 +9,7 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceGitHubTreeRemoveBranchesCommand class >> defaultName [
 
 	^ 'Remove Remote Branches'

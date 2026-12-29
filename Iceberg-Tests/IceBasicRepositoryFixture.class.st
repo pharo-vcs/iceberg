@@ -1,3 +1,13 @@
+"
+I am a fixture with a repository created by the test factory, in the subdirectory I am given. My subclasses set up its working copy and history for their tests.
+
+## Variables
+
+### Instance variables
+
+- **repository** (`IceRepository`): the repository created in `setUp`.
+- **subdirectory** (`String`): the code subdirectory of the repository.
+"
 Class {
 	#name : 'IceBasicRepositoryFixture',
 	#superclass : 'IceNotYetClonedRepositoryFixture',

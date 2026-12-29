@@ -1,8 +1,19 @@
+"
+I am the git index of an `IceLibgitRepository`: I write the files of a commit to disk, add them to the libgit index and create the commit. `IceLibgitRepository>>#newIndex` creates me.
+
+## Variables
+
+### Instance variables
+
+- **modifiedFilePaths** (`Set` of `RelativePath`): the paths written since I was created, which I add to the libgit index.
+- **fileModes** (`Dictionary` of `RelativePath` to `Integer`): the git modes to commit for the files whose mode is known.
+"
 Class {
 	#name : 'IceGitIndex',
 	#superclass : 'IceIndex',
 	#instVars : [
-		'modifiedFilePaths'
+		'modifiedFilePaths',
+		'fileModes'
 	],
 	#category : 'Iceberg-Libgit-Core',
 	#package : 'Iceberg-Libgit',
@@ -33,17 +44,14 @@ IceGitIndex >> addToGitIndex [
 { #category : 'API - committing' }
 IceGitIndex >> commitWithMessage: message andParents: parentCommits [
 	
-	| index |
-	repository handleLibgitError: [ | signature commitId indexTreeId |
+	repository handleLibgitError: [ | signature commitId tree |
 		self addToGitIndex.
 		[ signature := self repositoryHandle defaultSignature ]
 			on: LGit_GIT_ENOTFOUND, LGit_GIT_ERROR
 			do: [ :e | IceGitUsernameOrEmailNotFound guessKind: e ifNot: [ e pass ] ].
-		index := self repositoryHandle index.
-		indexTreeId := index writeTreeAndReturnOid.
-		index free.
+		tree := self writeTree.
 		commitId := (LGitCommitBuilder of: self repositoryHandle)
-			tree: (LGitTree of: self repositoryHandle fromId: indexTreeId);
+			tree: tree;
 			message: message withUnixLineEndings "FFI is expecting an string";
 			parents:
 				(self repositoryHandle isUnborn
@@ -72,7 +80,8 @@ IceGitIndex >> includes: aRelativePath [
 IceGitIndex >> initialize [
 
 	super initialize.
-	modifiedFilePaths := Set new
+	modifiedFilePaths := Set new.
+	fileModes := Dictionary new
 ]
 
 { #category : 'testing' }
@@ -129,6 +138,13 @@ IceGitIndex >> storeMCVersion: aMCVersion [
 ]
 
 { #category : 'storing' }
+IceGitIndex >> storeMode: anInteger ofPath: aPath [
+	"Commit the file with this mode. A mode that is not known is nil: git then takes it from the disk."
+
+	anInteger ifNotNil: [ fileModes at: aPath put: anInteger ]
+]
+
+{ #category : 'storing' }
 IceGitIndex >> storeVersion: aMCVersion [ 
 	
 	repository internalStoreVersion: aMCVersion
@@ -142,4 +158,26 @@ IceGitIndex >> updateDiskWorkingCopy: anIceDiff [
 				repository: repository;
 				index: self;
 				diff: anIceDiff)
+]
+
+{ #category : 'operations' }
+IceGitIndex >> writeTree [
+	"Answer the tree to commit, made of the entries of the libgit index.
+	Libgit takes the modes of the files from the disk, where a symbolic link is written as a regular file, and where Windows has no execute permission. So I set the modes I know in the tree, then in the index, which would otherwise undo them in the next commit."
+
+	repository handleLibgitError: [ | index tree builder |
+		index := self repositoryHandle index.
+		tree := LGitTree of: self repositoryHandle fromId: index writeTreeAndReturnOid.
+		builder := IceLibgitTreeBuilder on: tree.
+		fileModes keysAndValuesDo: [ :path :mode | | entry |
+			entry := tree entryByPath: path pathString ifAbsent: [ nil ].
+			(entry isNil or: [ entry fileMode value = mode ]) ifFalse: [
+				(builder entryByPath: path parent pathString) setMode: mode ofEntry: entry ] ].
+		builder hasChanges ifTrue: [
+			tree := builder buildTree.
+			index
+				readTree: tree;
+				writeToDisk ].
+		index free.
+		^ tree ]
 ]

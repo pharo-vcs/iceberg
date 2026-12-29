@@ -34,7 +34,7 @@ IceConflictingOperation >> actualClass [
 	^ leftOperation definition actualClass
 ]
 
-{ #category : 'resolution' }
+{ #category : 'accessing' }
 IceConflictingOperation >> chosenOperation [
 
 	^ chosen
@@ -58,12 +58,6 @@ IceConflictingOperation >> description [
 	
 	"Any of my instances should have the same description"
 	^ leftOperation description
-]
-
-{ #category : 'accessing' }
-IceConflictingOperation >> inverseDefinition [
-
-	^ leftOperation inverse
 ]
 
 { #category : 'testing' }

@@ -126,7 +126,7 @@ IceTipOptionDialogPresenter >> typeList [
 	^ typeList
 ]
 
-{ #category : 'private' }
+{ #category : 'api' }
 IceTipOptionDialogPresenter >> updateWindowTitle [
 	
 	self window title: type windowTitle

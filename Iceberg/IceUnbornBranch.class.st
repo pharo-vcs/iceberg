@@ -23,7 +23,7 @@ IceUnbornBranch >> changesFromCommit: anIceNoCommit [
 	^ #()
 ]
 
-{ #category : 'accessing' }
+{ #category : 'API - checkout' }
 IceUnbornBranch >> checkout: aCheckoutStreategy [
 
 	"Do nothing. An unborn branch is already HEAD"
@@ -138,6 +138,13 @@ IceUnbornBranch >> newCommitWalk [
 IceUnbornBranch >> outgoingCommits [
 	"I am unborn. I have no commits"
 	^ #()
+]
+
+{ #category : 'API - commits' }
+IceUnbornBranch >> outgoingCommitsTo: aRemote [
+	"I have no commit yet, so there is nothing to push."
+
+	^ #(  )
 ]
 
 { #category : 'API - packages' }

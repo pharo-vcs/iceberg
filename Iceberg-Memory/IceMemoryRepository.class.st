@@ -1,3 +1,17 @@
+"
+I am a repository kept in memory with Monticello repositories instead of git, so tests of Iceberg can run without git and without disk.
+
+## Variables
+
+### Instance variables
+
+- **branchRepository** (`MCRepository`): the versions of the branches.
+- **codeRepository** (`MCRepository`): the versions of the code.
+- **head** (`IceCommitish`): the current branch or commit.
+- **remotes** (`Dictionary` of `IceMemoryRemote`): the remotes, by name.
+- **remoteBranchRepository** (`MCRepository`): the versions of the remote branches.
+- **tagDictionary** (`Dictionary`): the tags, by name.
+"
 Class {
 	#name : 'IceMemoryRepository',
 	#superclass : 'IceRepository',
@@ -9,8 +23,9 @@ Class {
 		'remoteBranchRepository',
 		'tagDictionary'
 	],
-	#category : 'Iceberg-Memory',
-	#package : 'Iceberg-Memory'
+	#category : 'Iceberg-Memory-Core',
+	#package : 'Iceberg-Memory',
+	#tag : 'Core'
 }
 
 { #category : 'examples' }
@@ -89,7 +104,7 @@ IceMemoryRepository class >> new [
 	^ newRepository
 ]
 
-{ #category : 'branches' }
+{ #category : 'API - branches' }
 IceMemoryRepository >> allBranches [
 	
 	^ self latestMCCommits collect: [ :latestVersion |
@@ -104,14 +119,14 @@ IceMemoryRepository >> allBranches [
 			yourself ]
 ]
 
-{ #category : 'accessing' }
+{ #category : 'API - accessing' }
 IceMemoryRepository >> branch [
 	
 	head validateIsBranch.
 	^ head
 ]
 
-{ #category : 'branches' }
+{ #category : 'API - branches' }
 IceMemoryRepository >> branchNamed: aName ifPresent: presentBlock ifAbsent: absentBlock [
 	
 	^ self
@@ -129,23 +144,23 @@ IceMemoryRepository >> branchNamed: aName ifPresent: presentBlock ifAbsent: abse
 		inBranchMCRepository: branchRepository
 ]
 
-{ #category : 'private-accessing' }
+{ #category : 'private - accessing' }
 IceMemoryRepository >> branchRepository [
 	^ branchRepository
 ]
 
-{ #category : 'API-registry' }
+{ #category : 'API - registry' }
 IceMemoryRepository >> checkForRegistryConflicts [
 
 	"Nothing. I never create registry conflicts"
 ]
 
-{ #category : 'private-accessing' }
+{ #category : 'private - accessing' }
 IceMemoryRepository >> codeRepository [
 	^ codeRepository
 ]
 
-{ #category : 'private-commits' }
+{ #category : 'private - commits' }
 IceMemoryRepository >> commitPackage: aMCPackage author: aString ancestors: ancestors dependencies: dependencies inInternalRepository: aRepository [ 
 	
 	^ self
@@ -157,7 +172,7 @@ IceMemoryRepository >> commitPackage: aMCPackage author: aString ancestors: ance
 		inInternalRepository: aRepository
 ]
 
-{ #category : 'private-commits' }
+{ #category : 'private - commits' }
 IceMemoryRepository >> commitPackage: aMCPackage author: authorString message: messageString ancestors: ancestors dependencies: dependencies inInternalRepository: aRepository [
 
 	| newCommit timeStamp |
@@ -177,14 +192,14 @@ IceMemoryRepository >> commitPackage: aMCPackage author: authorString message: m
 	^ newCommit
 ]
 
-{ #category : 'TOMOVE' }
+{ #category : 'private - monticello' }
 IceMemoryRepository >> computeLoadedVersionOf: anIceSavedPackage [ 
 	^ IceSavedPackageVersion
 		fromCommit: head commit
 		package: anIceSavedPackage
 ]
 
-{ #category : 'branches' }
+{ #category : 'API - branches' }
 IceMemoryRepository >> createBranch: branchName inCommit: aCommit [
 
 	| newBranchCommit iceCommit |
@@ -224,13 +239,13 @@ IceMemoryRepository >> hasBranchNamed: aString [
 	[ self branchNamed: aString. ^ true ] on: IceBranchNotFound do: [ ^ false ]
 ]
 
-{ #category : 'API-tags' }
+{ #category : 'API - tags' }
 IceMemoryRepository >> hasTagNamed: aString [ 
 	
 	^ tagDictionary includesKey: aString
 ]
 
-{ #category : 'accessing' }
+{ #category : 'API - accessing' }
 IceMemoryRepository >> head [
 
 	^ head
@@ -244,7 +259,7 @@ IceMemoryRepository >> initialize [
 	remotes := Dictionary new
 ]
 
-{ #category : 'private-initialize-release' }
+{ #category : 'private - initialization' }
 IceMemoryRepository >> initializeWithBranchRepository: aRepository initializeWithCodeRepository: anotherRepository [
 
 	branchRepository := aRepository.
@@ -252,19 +267,19 @@ IceMemoryRepository >> initializeWithBranchRepository: aRepository initializeWit
 	self setHead: (IceMemoryUnbornBranch inRepository: self named: 'master').
 ]
 
-{ #category : 'private-monticello' }
+{ #category : 'private - commits' }
 IceMemoryRepository >> internalStoreVersion: aMCVersion [ 
 	
 	codeRepository storeVersion: aMCVersion
 ]
 
-{ #category : 'TOMOVE' }
+{ #category : 'testing' }
 IceMemoryRepository >> isPackageExported: anIceSavedPackage [ 
 	
 	^ head commit packageNames includes: anIceSavedPackage packageName
 ]
 
-{ #category : 'private-commits' }
+{ #category : 'private - commits' }
 IceMemoryRepository >> latestCommitsOf: aRepository [ 
 
 	^ (aRepository sortedVersionInfos
@@ -274,7 +289,7 @@ IceMemoryRepository >> latestCommitsOf: aRepository [
 				aRepository versionWithInfo: versionInfo ]
 ]
 
-{ #category : 'private-commits' }
+{ #category : 'private - commits' }
 IceMemoryRepository >> latestMCCommits [
 	
 	^ (branchRepository sortedVersionInfos
@@ -299,7 +314,7 @@ IceMemoryRepository >> latestMCVersionForBranchNamed: aName ifPresent: presentBl
 	presentBlock value: latestVersion
 ]
 
-{ #category : 'branches' }
+{ #category : 'API - branches' }
 IceMemoryRepository >> localBranches [
 	
 	^ (self latestCommitsOf: branchRepository) collect: [ :latestVersion |
@@ -314,7 +329,7 @@ IceMemoryRepository >> localBranches [
 			yourself ]
 ]
 
-{ #category : 'TOMOVE' }
+{ #category : 'private - monticello' }
 IceMemoryRepository >> mcVersionFor: iceVersion [
 
 	| branchCommit dependencyCommitInfo |
@@ -340,43 +355,43 @@ IceMemoryRepository >> newBranchNamed: aString commit: aCommit [
 		yourself
 ]
 
-{ #category : 'commits' }
+{ #category : 'API - history' }
 IceMemoryRepository >> newCommitWalk [
 	
 	^ IceMemoryCommitWalk forRepository: self
 ]
 
-{ #category : 'private-changes' }
+{ #category : 'private - changes' }
 IceMemoryRepository >> newIndex [
 	
 	^ IceMemoryIndex on: self
 ]
 
-{ #category : 'API-commits' }
+{ #category : 'API - commits' }
 IceMemoryRepository >> newNoCommit [
 	
 	^ IceMemoryNoCommit repository: self
 ]
 
-{ #category : 'API-project' }
+{ #category : 'API - project' }
 IceMemoryRepository >> newProjectFromCommit: aCommit [ 
 	
 	^ IceMemoryProject onRepository: self
 ]
 
-{ #category : 'API-project' }
+{ #category : 'API - project' }
 IceMemoryRepository >> newUnbornProject [
 	
 	^ IceMemoryProject onRepository: self commitish: workingCopy referenceCommit
 ]
 
-{ #category : 'accessing' }
+{ #category : 'API - remotes' }
 IceMemoryRepository >> origin [
 	
 	^ self remoteNamed: 'origin'
 ]
 
-{ #category : 'private-tags' }
+{ #category : 'private - tags' }
 IceMemoryRepository >> peelTag: anIceTag [ 
 	
 	^ tagDictionary at: anIceTag name
@@ -389,13 +404,13 @@ IceMemoryRepository >> printOn: aStream [
 		nextPutAll: self class name
 ]
 
-{ #category : 'remotes' }
+{ #category : 'private - remotes' }
 IceMemoryRepository >> remoteAt: aString put: aRemote [
 
 	remotes at: aString put: aRemote
 ]
 
-{ #category : 'remote-branches' }
+{ #category : 'API - branches' }
 IceMemoryRepository >> remoteBranchNamed: aName ifPresent: presentBlock ifAbsent: absentBlock [ 
 
 	^ self
@@ -413,43 +428,43 @@ IceMemoryRepository >> remoteBranchNamed: aName ifPresent: presentBlock ifAbsent
 		inBranchMCRepository: remoteBranchRepository
 ]
 
-{ #category : 'private-accessing' }
+{ #category : 'private - accessing' }
 IceMemoryRepository >> remoteBranchRepository [
 
 	^ remoteBranchRepository
 ]
 
-{ #category : 'initialize-release' }
+{ #category : 'initialization' }
 IceMemoryRepository >> remoteBranchRepository: aMCRepository [
 
 	remoteBranchRepository := aMCRepository
 ]
 
-{ #category : 'remotes' }
+{ #category : 'API - remotes' }
 IceMemoryRepository >> remoteNamed: aString ifAbsent: aBlockClosure [ 
 	
 	^ remotes at: aString ifAbsent: aBlockClosure
 ]
 
-{ #category : 'remote-branches' }
+{ #category : 'API - branches' }
 IceMemoryRepository >> remoteTrackedBranches [
 
 	^ remotes flatCollect: [ :each | each branches ]
 ]
 
-{ #category : 'accessing' }
+{ #category : 'API - remotes' }
 IceMemoryRepository >> remotes [
 	
 	^ remotes values
 ]
 
-{ #category : 'API-tags' }
+{ #category : 'API - tags' }
 IceMemoryRepository >> removeTag: aTag [
 	
 	tagDictionary removeKey: aTag name
 ]
 
-{ #category : 'private-head' }
+{ #category : 'API - accessing' }
 IceMemoryRepository >> setHead: aCommitish [
 
 	head := aCommitish
@@ -461,7 +476,7 @@ IceMemoryRepository >> subdirectory [
 	^ ''
 ]
 
-{ #category : 'API-accessing' }
+{ #category : 'API - accessing' }
 IceMemoryRepository >> subdirectoryPath [
 	
 	^ RelativePath new
@@ -473,19 +488,19 @@ IceMemoryRepository >> switchToBranchNamed: aString onCommit: aCommit [
 	head := self newBranchNamed: aString commit: aCommit
 ]
 
-{ #category : 'API-tags' }
+{ #category : 'API - tags' }
 IceMemoryRepository >> tags [
 	
 	^ tagDictionary keys collect: [ :k | IceTag named: k inRepository: self ]
 ]
 
-{ #category : 'private-tags' }
+{ #category : 'private - tags' }
 IceMemoryRepository >> tagsAt: aString put: anIceMemoryCommit [ 
 	
 	tagDictionary at: aString put: anIceMemoryCommit
 ]
 
-{ #category : 'private-commits' }
+{ #category : 'private - commits' }
 IceMemoryRepository >> timeStampAfter: ancestors [
 	"Branch heads are the versions with the latest timestamp, so a commit must be newer than its ancestors even when the clock did not move since they were created."
 

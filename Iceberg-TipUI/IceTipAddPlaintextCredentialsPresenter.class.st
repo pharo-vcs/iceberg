@@ -18,7 +18,7 @@ IceTipAddPlaintextCredentialsPresenter class >> defaultPreferredExtent [
 	^ (350 @ (self  inputTextHeight * 5 + self  buttonHeight))
 ]
 
-{ #category : 'testing' }
+{ #category : 'actions' }
 IceTipAddPlaintextCredentialsPresenter >> accept [
 
 	self acceptAddAction
@@ -60,7 +60,7 @@ IceTipAddPlaintextCredentialsPresenter >> isOkEnabled [
 	^ super isOkEnabled and: [ self hostnameFromInput isNotEmpty ]
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipAddPlaintextCredentialsPresenter >> windowTitle [
 
 	^ 'Add new Plain Text Credential'

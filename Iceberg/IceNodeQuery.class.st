@@ -21,7 +21,7 @@ IceNodeQuery >> className: aString [
 	entityName := aString
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceNodeQuery >> execute [
 	
 	root accept: self
@@ -80,6 +80,12 @@ IceNodeQuery >> visitClassDefinition: anIceClassDefinition [
 IceNodeQuery >> visitExtensionDefinition: anIceExtensionDefinition [
 	anIceExtensionDefinition name = entityName
 		ifTrue: [ results add: currentNode ].
+]
+
+{ #category : 'visiting' }
+IceNodeQuery >> visitFileNode: anIceFileDefinition [
+
+	"A file is not a code entity"
 ]
 
 { #category : 'visiting' }

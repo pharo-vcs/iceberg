@@ -16,13 +16,13 @@ IceTipGitHubRepositoryPanel class >> order [
 	^ 100
 ]
 
-{ #category : 'accessing' }
+{ #category : 'actions' }
 IceTipGitHubRepositoryPanel >> configureBuilder: aBuilder [
 
 	aBuilder beGithub
 ]
 
-{ #category : 'querying - github' }
+{ #category : 'querying' }
 IceTipGitHubRepositoryPanel >> getGitHubRepository [
 
 	^ [ [ IceGitHubAPI new
@@ -48,11 +48,11 @@ IceTipGitHubRepositoryPanel >> newRepository [
 		during: [ | githubRepository |
 			githubRepository := self getGitHubRepository.
 			githubRepository ifNil: [ ^ newRepository ].
-			(githubRepository at: #fork)
+			(githubRepository at: 'fork')
 				ifTrue: [ | parent remote |
-					parent := githubRepository at: #parent.
+					parent := githubRepository at: 'parent'.
 					remote := IceGitRemote
-						name: ((parent at: #owner) at: #login)
+						name: ((parent at: 'owner') at: 'login')
 						url: (parent at: self selectedProtocol githubRequestUrlKey).
 					newRepository addRemote: remote.
 					remote fetch. ] ].
@@ -66,13 +66,13 @@ IceTipGitHubRepositoryPanel >> providerName [
 	^ 'GitHub'
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipGitHubRepositoryPanel >> windowIcon [
 
 	^ (self iconNamed: #github) lighter: 0.50 "just to be sure is visible in all themes"
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipGitHubRepositoryPanel >> windowTitle [
 
 	^ 'Clone from github.com'

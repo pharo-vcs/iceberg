@@ -218,7 +218,7 @@ IceTipHistoryBrowser >> whenSelectionChangedDo: aBlock [
 	commitList whenSelectionChangedDo: aBlock
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipHistoryBrowser >> windowTitle [
 
 	^ self model

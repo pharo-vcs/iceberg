@@ -1,3 +1,6 @@
+"
+I am the project of a repository that has no project file yet, so Iceberg knows the project must still be configured.
+"
 Class {
 	#name : 'IceUnbornProject',
 	#superclass : 'IceAbstractProject',

@@ -1,3 +1,6 @@
+"
+I am the browser that previews the changes of the working copy before discarding them all.
+"
 Class {
 	#name : 'IceTipDiscardAllChangesPreviewBrowser',
 	#superclass : 'IceTipPreviewBrowser',
@@ -40,12 +43,8 @@ IceTipDiscardAllChangesPreviewBrowser >> initializePresenters [
 
 { #category : 'private' }
 IceTipDiscardAllChangesPreviewBrowser >> loadCommitShortId [
-	| shortId |
-	
-	shortId := model workingCopy referenceCommit shortId.
-	^ shortId size > 7
-		ifTrue: [ shortId first: 7 ]
-		ifFalse: [ shortId ]	
+
+	^ model workingCopy referenceCommit shortId
 ]
 
 { #category : 'private - factory' }
@@ -59,7 +58,7 @@ IceTipDiscardAllChangesPreviewBrowser >> newActionButton [
 		yourself
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipDiscardAllChangesPreviewBrowser >> windowTitle [
 	
 	^ 'Preview Changes to Discard'

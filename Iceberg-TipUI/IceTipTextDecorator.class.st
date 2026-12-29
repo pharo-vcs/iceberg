@@ -1,3 +1,6 @@
+"
+I am the root of the decorators that set the color, bold and italic of a text in the Iceberg browsers. My subclasses are stateless and used through `uniqueInstance`; `none` answers the decorator that changes nothing.
+"
 Class {
 	#name : 'IceTipTextDecorator',
 	#superclass : 'Object',

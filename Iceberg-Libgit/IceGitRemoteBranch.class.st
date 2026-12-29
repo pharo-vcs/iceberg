@@ -1,3 +1,6 @@
+"
+I am a remote tracking branch of a git repository, read through libgit.
+"
 Class {
 	#name : 'IceGitRemoteBranch',
 	#superclass : 'IceRemoteBranch',
@@ -23,7 +26,7 @@ IceGitRemoteBranch >> delete [
 		self repositoryHandle deleteBranch: found ]
 ]
 
-{ #category : 'filesystem' }
+{ #category : 'accessing' }
 IceGitRemoteBranch >> fileSystem [
 	^ self commit fileSystem
 ]
