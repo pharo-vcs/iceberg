@@ -64,17 +64,17 @@ IceGitHubPullRequest >> baseCommit [
 
 { #category : 'accessing' }
 IceGitHubPullRequest >> baseLabel [
-	^ (self jsonAt: #base) at: #label
+	^ (self jsonAt: 'base') at: 'label'
 ]
 
 { #category : 'accessing' }
 IceGitHubPullRequest >> baseSHA [
-	^ (self jsonAt: #base) at: #sha
+	^ (self jsonAt: 'base') at: 'sha'
 ]
 
 { #category : 'accessing' }
 IceGitHubPullRequest >> body [
-	^ self jsonAt: #body
+	^ self jsonAt: 'body'
 ]
 
 { #category : 'accessing' }
@@ -97,7 +97,7 @@ IceGitHubPullRequest >> commits [
 { #category : 'accessing' }
 IceGitHubPullRequest >> detail [
 	^ detail ifNil: [
-		detail := IceGitHubAPI new get: ((self jsonAt: #url) allButFirst: 23) ]
+		detail := IceGitHubAPI new get: ((self jsonAt: 'url') allButFirst: 23) ]
 ]
 
 { #category : 'actions' }
@@ -108,22 +108,22 @@ IceGitHubPullRequest >> fetch [
 
 { #category : 'accessing' }
 IceGitHubPullRequest >> headLabel [
-	^ (self jsonAt: #head) at: #label
+	^ (self jsonAt: 'head') at: 'label'
 ]
 
 { #category : 'accessing' }
 IceGitHubPullRequest >> headRef [
-	^ (self jsonAt: #head) at: #ref
+	^ (self jsonAt: 'head') at: 'ref'
 ]
 
 { #category : 'accessing' }
 IceGitHubPullRequest >> headSHA [
-	^ (self jsonAt: #head) at: #sha
+	^ (self jsonAt: 'head') at: 'sha'
 ]
 
 { #category : 'accessing' }
 IceGitHubPullRequest >> htmlUrl [
-	^ self jsonAt: #html_url
+	^ self jsonAt: 'html_url'
 ]
 
 { #category : 'initialization' }
@@ -158,7 +158,7 @@ IceGitHubPullRequest >> mergeIntoWorkingCopy [
 
 { #category : 'accessing' }
 IceGitHubPullRequest >> number [
-	^ self jsonAt: #number
+	^ self jsonAt: 'number'
 ]
 
 { #category : 'private' }
@@ -167,7 +167,7 @@ IceGitHubPullRequest >> obtainRemote [
 	
 	remoteCandidate := IceGitRemote 
 		name: self author
-		url: (((self jsonAt: #head) at: #repo) at: #ssh_url).
+		url: (((self jsonAt: 'head') at: 'repo') at: 'ssh_url').
 	^ self repository remotes 
 		detect: [ :each | each = remoteCandidate ]
 		ifFound: [ :each | each ]
@@ -179,12 +179,12 @@ IceGitHubPullRequest >> obtainRemote [
 
 { #category : 'accessing' }
 IceGitHubPullRequest >> owner [ 
-	^ (((self jsonAt: #base) at: #repo) at: #owner) at: #login
+	^ (((self jsonAt: 'base') at: 'repo') at: 'owner') at: 'login'
 ]
 
 { #category : 'accessing' }
 IceGitHubPullRequest >> projectName [
-	^ ((self jsonAt: #base) at: #repo) at: #name
+	^ ((self jsonAt: 'base') at: 'repo') at: 'name'
 ]
 
 { #category : 'actions' }
@@ -216,7 +216,7 @@ IceGitHubPullRequest >> repository: anObject [
 
 { #category : 'accessing' }
 IceGitHubPullRequest >> state [
-	^ self jsonAt: #state
+	^ self jsonAt: 'state'
 ]
 
 { #category : 'accessing' }
@@ -228,10 +228,10 @@ IceGitHubPullRequest >> status [
 
 { #category : 'accessing' }
 IceGitHubPullRequest >> title [
-	^ self jsonAt: #title
+	^ self jsonAt: 'title'
 ]
 
 { #category : 'accessing' }
 IceGitHubPullRequest >> url [
-	^ self jsonAt: #url
+	^ self jsonAt: 'url'
 ]

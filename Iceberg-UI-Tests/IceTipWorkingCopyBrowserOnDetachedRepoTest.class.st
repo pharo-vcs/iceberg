@@ -12,7 +12,7 @@ IceTipWorkingCopyBrowserOnDetachedRepoTest >> newFixture [
 	^ IceDetachedWorkingCopyFixture inGit
 ]
 
-{ #category : 'running' }
+{ #category : 'tests' }
 IceTipWorkingCopyBrowserOnDetachedRepoTest >> testStatusBarShowsStatusOfRepository [
 
 	self assert:

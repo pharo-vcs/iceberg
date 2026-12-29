@@ -9,13 +9,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipFetchRemoteCommand class >> defaultDescription [
 
 	^ 'Fetch commits from this remote'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipFetchRemoteCommand class >> defaultName [
 
 	^ 'Fetch remote'
@@ -39,7 +39,7 @@ IceTipFetchRemoteCommand >> iconName [
 	^ #smallUpdate
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceTipFetchRemoteCommand >> remoteModel [
 
 	^ self item

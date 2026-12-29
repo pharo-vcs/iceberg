@@ -1,3 +1,13 @@
+"
+I am the dialog asking for a user name, a password and a one-time password, for hosts that use two-factor authentication.
+
+## Variables
+
+### Instance variables
+
+- **tokenLabel** (`SpLabelPresenter`): the label of the one-time password.
+- **tokenInput** (`SpTextInputFieldPresenter`): the input of the one-time password.
+"
 Class {
 	#name : 'IceTipAskForPlaintextOtpCredentialsPresenter',
 	#superclass : 'IceTipAskForPlaintextCredentialsPresenter',

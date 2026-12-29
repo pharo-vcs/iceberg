@@ -15,7 +15,7 @@ IceGitHubNewPullRequestAction >> askRemote: aRepository [
 	^ aRepository remotes anyOne
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceGitHubNewPullRequestAction >> basicExecute [
 
 	credentials := IceGitHubAPI ensureCredentials.
@@ -39,7 +39,7 @@ IceGitHubNewPullRequestAction >> basicExecute [
 			open
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceGitHubNewPullRequestAction >> informPullRequestDone: pullRequest [
 	[ 
 		| pullRequestDatas url |

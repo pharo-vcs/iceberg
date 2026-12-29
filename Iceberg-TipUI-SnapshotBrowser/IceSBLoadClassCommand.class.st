@@ -4,11 +4,12 @@ I am a command to load a class in the snapshot browser.
 Class {
 	#name : 'IceSBLoadClassCommand',
 	#superclass : 'IceSBBrowserAbstractClassCommand',
-	#category : 'Iceberg-TipUI-SnapshotBrowser',
-	#package : 'Iceberg-TipUI-SnapshotBrowser'
+	#category : 'Iceberg-TipUI-SnapshotBrowser-Commands',
+	#package : 'Iceberg-TipUI-SnapshotBrowser',
+	#tag : 'Commands'
 }
 
-{ #category : 'default' }
+{ #category : 'defaults' }
 IceSBLoadClassCommand class >> defaultName [
 
 	^ 'Load class...'
@@ -32,13 +33,13 @@ IceSBLoadClassCommand >> execute [
 			loader load ]
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceSBLoadClassCommand >> methodsForSelectedClass [
 
 	^ context methodsForSelectedClass
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceSBLoadClassCommand >> packageClasses [
 
 	^ context packageClasses

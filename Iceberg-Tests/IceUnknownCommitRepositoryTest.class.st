@@ -12,7 +12,7 @@ IceUnknownCommitRepositoryTest class >> isAbstract [
 	^ self == IceUnknownCommitRepositoryTest
 ]
 
-{ #category : 'running' }
+{ #category : 'tests' }
 IceUnknownCommitRepositoryTest >> testFetchFixesUnknownCommit [
 
 	self repository fetch.
@@ -20,13 +20,13 @@ IceUnknownCommitRepositoryTest >> testFetchFixesUnknownCommit [
 	self assert: self repository workingCopy workingCopyState isSingleCommitState
 ]
 
-{ #category : 'running' }
+{ #category : 'tests' }
 IceUnknownCommitRepositoryTest >> testReferenceCommitIsUnknown [
 
 	self assert: self repository workingCopy referenceCommit isUnknownCommit
 ]
 
-{ #category : 'running' }
+{ #category : 'tests' }
 IceUnknownCommitRepositoryTest >> testWorkingCopyIsUnknownVersionWorkingCopy [
 
 	self assert: self repository workingCopy workingCopyState isUnknownCommitState

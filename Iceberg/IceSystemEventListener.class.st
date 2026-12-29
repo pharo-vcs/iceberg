@@ -13,6 +13,15 @@ Class {
 }
 
 { #category : 'event handling' }
+IceSystemEventListener class >> announceModifiedRepositories: aBlock [
+	"aBlock answers whether it modified the working copy that it receives"
+
+	IceRepository registry do: [ :repository |
+		(aBlock value: repository workingCopy) ifTrue: [
+			Iceberg announcer announce: (IceRepositoryModified for: repository) ] ]
+]
+
+{ #category : 'event handling' }
 IceSystemEventListener class >> handleClassChange: aClassChange [
 
 	"We should take care not only about the class package but also the package of the methods extending that class."
@@ -39,6 +48,18 @@ IceSystemEventListener class >> handleMethodModified: aMethodChange [
 IceSystemEventListener class >> handlePackageChange: aPackageChange [
 
 	self handlePackagesChange: aPackageChange packagesAffected
+]
+
+{ #category : 'event handling' }
+IceSystemEventListener class >> handlePackageRemoved: aPackageRemoved [
+
+	self announceModifiedRepositories: [ :workingCopy | workingCopy notifyPackageRemoved: aPackageRemoved ]
+]
+
+{ #category : 'event handling' }
+IceSystemEventListener class >> handlePackageRenamed: aPackageRenamed [
+
+	self announceModifiedRepositories: [ :workingCopy | workingCopy notifyPackageRenamed: aPackageRenamed ]
 ]
 
 { #category : 'event handling' }
@@ -80,6 +101,7 @@ IceSystemEventListener class >> handleVersionLoaded: ann [
 
 { #category : 'class initialization' }
 IceSystemEventListener class >> initialize [
+	"Loading Iceberg over an older version runs me only when my source changed, so change me too when you change #registerSystemAnnouncements."
 
 	self registerSystemAnnouncements
 ]
@@ -96,6 +118,8 @@ IceSystemEventListener class >> registerSystemAnnouncements [
 		when: MethodRemoved send: #handleMethodChange: to: self;
 		when: MethodRepackaged send: #handleMethodChange: to: self;
 		when: MethodModified send: #handleMethodModified: to: self;
+		when: PackageRemoved send: #handlePackageRemoved: to: self;
+		when: PackageRenamed send: #handlePackageRenamed: to: self;
 		when: PackageTagAnnouncement send: #handlePackageChange: to: self.
 
 	self codeSupportAnnouncer weak when: MCVersionLoaderStopped send: #handleVersionLoaded: to: self

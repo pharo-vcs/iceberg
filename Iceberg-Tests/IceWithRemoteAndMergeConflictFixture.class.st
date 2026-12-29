@@ -1,3 +1,6 @@
+"
+I am a fixture with a remote whose branch conflicts with the local one.
+"
 Class {
 	#name : 'IceWithRemoteAndMergeConflictFixture',
 	#superclass : 'IceWithRemoteFixture',

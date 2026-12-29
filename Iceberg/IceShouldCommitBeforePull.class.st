@@ -15,7 +15,7 @@ IceShouldCommitBeforePull >> acceptError: anObject [
 	anObject visitShouldCommitBeforePullError: self
 ]
 
-{ #category : 'private' }
+{ #category : 'testing' }
 IceShouldCommitBeforePull >> isResumable [
 	^ true
 ]

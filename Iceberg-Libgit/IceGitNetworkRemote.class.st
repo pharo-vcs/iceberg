@@ -58,20 +58,26 @@ IceGitNetworkRemote >> owner [
 	 ^ owner
 ]
 
-{ #category : 'accessing' }
+{ #category : 'private' }
 IceGitNetworkRemote >> parseUrl [
-	| znUrl |
-	znUrl := ZnUrl fromString: url.
+	| znUrl segments |
+	znUrl := [ ZnUrl fromString: url ]
+		on: ZnPortNotANumber , ZnCharacterEncodingError
+		do: [ IceWrongUrl signal: 'The URL is not valid: ' , url ].
 	user := znUrl username.
 	host := znUrl host.
 	port := znUrl port ifNil: [self class defaultPort].
 
-	path := znUrl segments allButLast: (2 min: znUrl segments size).
-	
-	znUrl segments size >= 2
-		ifTrue: [ owner := (znUrl segments last: 2) first ].
+	"ZnUrl adds the segment $/ for a slash at the end, and an empty segment between two slashes"
+	segments := znUrl pathSegments reject: [ :each | each = $/ or: [ each isEmpty ] ].
+	segments ifEmpty: [ IceWrongUrl signal: 'The URL has no project: ' , url ].
 
-	projectName := self stripPossibleExtension: (znUrl segments last).
+	path := segments allButLast: (2 min: segments size).
+	
+	segments size >= 2
+		ifTrue: [ owner := (segments last: 2) first ].
+
+	projectName := self stripPossibleExtension: segments last.
 ]
 
 { #category : 'accessing' }
@@ -101,11 +107,11 @@ IceGitNetworkRemote >> projectPath [
 	^ (RelativePath withAll: projectPath) pathString
 ]
 
-{ #category : 'comparing' }
+{ #category : 'testing' }
 IceGitNetworkRemote >> referencesSameRemoteLocationAs: another [
 
-	^ (self httpsUrl withoutSuffix: '.git') sameAs:
-		  (another httpsUrl withoutSuffix: '.git')
+	^ ((self httpsUrl trimRight: [ :each | each = $/ ]) withoutSuffix: '.git') sameAs:
+		  ((another httpsUrl trimRight: [ :each | each = $/ ]) withoutSuffix: '.git')
 ]
 
 { #category : 'private' }

@@ -1,3 +1,12 @@
+"
+I am the libgit callback of a push, and I report its progress through an `IceExternalJob`.
+
+## Variables
+
+### Instance variables
+
+- **job** (`IceExternalJob`): the job displaying the progress.
+"
 Class {
 	#name : 'IcePushTransferProgress',
 	#superclass : 'LGitPushTransferProgressCallback',

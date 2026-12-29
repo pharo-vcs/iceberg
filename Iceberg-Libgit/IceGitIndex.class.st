@@ -1,3 +1,12 @@
+"
+I am the git index of an `IceLibgitRepository`: I write the files of a commit to disk, add them to the libgit index and create the commit. `IceLibgitRepository>>#newIndex` creates me.
+
+## Variables
+
+### Instance variables
+
+- **modifiedFilePaths** (`Set` of `RelativePath`): the paths written since I was created, which I add to the libgit index.
+"
 Class {
 	#name : 'IceGitIndex',
 	#superclass : 'IceIndex',

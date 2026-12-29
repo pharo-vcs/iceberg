@@ -1,3 +1,12 @@
+"
+I am the model of the actions on a remote, such as pull and push.
+
+## Variables
+
+### Instance variables
+
+- **remote** (`IceRemote`): the remote of the action.
+"
 Class {
 	#name : 'IceTipRemoteActionModel',
 	#superclass : 'IceTipCommitishModel',

@@ -100,7 +100,7 @@ IceTipCommand >> isRepositoryOperational [
 			and: [ self hasUnbornProject not ] ]
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceTipCommand >> item [
 
 	^ self context selectedItem
@@ -157,5 +157,5 @@ IceTipCommand >> withErrorHandlingDo: aBlock [
 		on: IceError
 		do: [ :e |
 			e acceptError:
-				(IceTipInteractiveErrorVisitor on: self repository) ]
+				(IceTipInteractiveErrorVisitor newContext: self context repository: self repository) ]
 ]

@@ -1,3 +1,6 @@
+"
+I am a tag in the tree of the repository browser, and I accept the commands on tags.
+"
 Class {
 	#name : 'IceTipTreeTag',
 	#superclass : 'IceTipTreeItem',

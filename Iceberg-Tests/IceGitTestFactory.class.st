@@ -1,3 +1,6 @@
+"
+I create the repositories of the test fixtures as git repositories on disk, with bare repositories to play the remotes.
+"
 Class {
 	#name : 'IceGitTestFactory',
 	#superclass : 'IceAbstractTestFactory',

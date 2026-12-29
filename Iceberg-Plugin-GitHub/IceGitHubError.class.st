@@ -49,21 +49,21 @@ IceGitHubError >> contents [
 
 { #category : 'private' }
 IceGitHubError >> customError: aDictionary [
-	^ aDictionary at: #message
+	^ aDictionary at: 'message'
 		
 ]
 
 { #category : 'private' }
 IceGitHubError >> errorToString: aDictionary [ 
-	(aDictionary at: #code) = 'custom' ifTrue: [ ^ self customError: aDictionary ].
-	(aDictionary at: #code) = 'invalid' ifTrue: [ ^ self invalidError: aDictionary ].
+	(aDictionary at: 'code') = 'custom' ifTrue: [ ^ self customError: aDictionary ].
+	(aDictionary at: 'code') = 'invalid' ifTrue: [ ^ self invalidError: aDictionary ].
 	
 	^ self unknownError: aDictionary	
 ]
 
 { #category : 'private' }
 IceGitHubError >> invalidError: aDictionary [
-	^ 'Invalid field: ', (aDictionary at: #field)
+	^ 'Invalid field: ', (aDictionary at: 'field')
 	
 		
 ]
@@ -77,7 +77,7 @@ IceGitHubError >> jsonContents [
 { #category : 'accessing' }
 IceGitHubError >> messageBody [
 	| errors |
-	errors := self jsonContents at: #errors ifAbsent: [ ^ '' ].
+	errors := self jsonContents at: 'errors' ifAbsent: [ ^ '' ].
 	^ String streamContents: [ :stream | 
 		errors
 			do: [ :each | stream << (self errorToString: each) ] 
@@ -86,7 +86,7 @@ IceGitHubError >> messageBody [
 
 { #category : 'accessing' }
 IceGitHubError >> messageText [
-	^ self jsonContents at: #message
+	^ self jsonContents at: 'message'
 ]
 
 { #category : 'accessing' }

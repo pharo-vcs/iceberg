@@ -1,3 +1,19 @@
+"
+I am a commit of a git repository, read through libgit. I keep the data of the commit, so I can answer it without opening the repository again.
+
+## Variables
+
+### Instance variables
+
+- **id** (`String`): the SHA of the commit.
+- **author** (`String`): the name of the author.
+- **datetime** (`DateAndTime`): the date of the commit.
+- **ancestorIds** (`Collection` of `String`): the SHAs of the parent commits.
+- **comment** (`String`): the commit message.
+- **packageNamesCache** (`Collection` of `String`): the names of the packages of the commit, computed when first asked.
+- **writerClass** (`Class`): the writer of the file format of the commit.
+- **readerClass** (`Class`): the reader of the file format of the commit.
+"
 Class {
 	#name : 'IceGitCommit',
 	#superclass : 'IceCommit',
@@ -35,7 +51,7 @@ IceGitCommit >> ancestorIds: aCollection [
 	ancestorIds := aCollection
 ]
 
-{ #category : 'accessing' }
+{ #category : 'API - history' }
 IceGitCommit >> ancestors [
 	
 	^ ancestorIds collect: [ :each | repository lookupCommit: each ]
@@ -103,7 +119,7 @@ IceGitCommit >> datetime: aDateAndTime [
 	datetime := aDateAndTime
 ]
 
-{ #category : 'accessing - file' }
+{ #category : 'accessing' }
 IceGitCommit >> entryByPath: aString [ 
 	
 	repository handleLibgitError: [ ^ (LGitCommit of: self repositoryHandle fromHexString: self id) entryByPath: aString ]
@@ -122,7 +138,7 @@ IceGitCommit >> fetchPackageNames [
 		thenCollect: [ :each | self writerClass packageNameFromDirectory: each ]
 ]
 
-{ #category : 'accessing - file' }
+{ #category : 'accessing' }
 IceGitCommit >> fileSystem [
 	
 	^ (FileSystem onGitCommit: self libgitCommit) root
@@ -165,7 +181,7 @@ IceGitCommit >> libgitCommit [
 	repository handleLibgitError: [ ^ LGitCommit of: self repositoryHandle fromHexString: self id ]
 ]
 
-{ #category : 'accessing' }
+{ #category : 'API - packages' }
 IceGitCommit >> packageNames [
 	
 	^ self repository commitsInPackageCache
@@ -176,15 +192,22 @@ IceGitCommit >> packageNames [
 { #category : 'API - project' }
 IceGitCommit >> project [
 
-	self flag: #todo. "This is a quick fix for issue https://github.com/pharo-vcs/iceberg/issues/1002 and this should probably be improved to also cover issue https://github.com/pharo-vcs/iceberg/issues/949
-	
-	The idea is that if Iceberg contains a project at a certain commit and is associated to a local repository without the commit (because the image comes from a CI for example and the local repository is not in synch), we try to fetch the repository because the commit might be in the remote. This should cover most of the cases but might still fail if, for example, the local repository has different remotes than the one used where the repository was added to the image.
-	
-	This is a quick fix of the issue for Pharo 7 release."
+	^ [ IceProjectReader readProjectFrom: self ] on: NotFound do: [ self projectOfMissingCommit ]
+]
 
-	^ [ IceProjectReader readProjectFrom: self ] 
-		on: NotFound 
-		do: [ self repository fetch. IceProjectReader readProjectFrom: self ]
+{ #category : 'private' }
+IceGitCommit >> projectOfMissingCommit [
+	"I am missing from the local clone, for example because the image comes from a CI or because the clone was rebased. A remote might have me, so fetch and try again. If I am still missing, the working copy refers to me as an unknown commit: Iceberg then shows that a fetch is required instead of failing, and the next fetch that finds me repairs the working copy (see IceRepository>>#postFetch)."
+
+	| workingCopy |
+	workingCopy := self repository workingCopy.
+	(workingCopy referenceCommit isUnknownCommit and: [ workingCopy referenceCommit id = self id ]) ifTrue: [ ^ self repository newUnbornProject ].
+
+	[ self repository fetch ] on: Error do: [ :error | "The remotes can be unreachable. I am then reported as unknown." ].
+
+	^ [ IceProjectReader readProjectFrom: self ] on: NotFound do: [
+		  workingCopy referenceCommit = self ifTrue: [ workingCopy referenceCommit: (self repository lookupCommit: self id) ].
+		  self repository newUnbornProject ]
 ]
 
 { #category : 'API - properties' }
@@ -206,7 +229,7 @@ IceGitCommit >> resetPackageCache [
 	packageNamesCache := nil.
 ]
 
-{ #category : 'TOMOVE' }
+{ #category : 'accessing' }
 IceGitCommit >> snapshotFor: package [ 
 	^ [ (self repository mcVersionFor: (self versionFor: package)) snapshot ]
 		on: IceVersionDoesNotExist 

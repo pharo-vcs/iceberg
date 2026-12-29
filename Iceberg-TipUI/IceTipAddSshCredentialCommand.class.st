@@ -9,12 +9,12 @@ Class {
 	#tag : 'Credentials'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipAddSshCredentialCommand class >> defaultDescription [
 	^ 'Add a SSH pair of credential'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipAddSshCredentialCommand class >> defaultName [
 	^ 'SSH Pair'
 ]

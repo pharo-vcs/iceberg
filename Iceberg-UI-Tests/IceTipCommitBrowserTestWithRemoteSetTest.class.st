@@ -14,11 +14,12 @@ IceTipCommitBrowserTestWithRemoteSetTest >> newFixture [
 
 { #category : 'tests' }
 IceTipCommitBrowserTestWithRemoteSetTest >> testNotPushingAutomatically [
+
 	| previousState |
 	previousState := presenter commentPanel isPushing.
 	presenter commentPanel pushCheckbox state: false.
 	presenter doCommit.
-	self assert: fixture pushRepository branch commit ancestors isEmpty.
+	self assertEmpty: fixture pushRepository branch commit ancestors.
 	presenter commentPanel pushCheckbox state: previousState
 ]
 

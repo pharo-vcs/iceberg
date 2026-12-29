@@ -9,13 +9,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipAddRemoteCommand class >> defaultDescription [
 
 	^ 'Adds a remote to this repository'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipAddRemoteCommand class >> defaultName [
 
 	^ 'Add remote'

@@ -84,13 +84,13 @@ IceTipMergeBranchDialogPresenter >> setModelBeforeInitialization: anObject [
 	model := anObject
 ]
 
-{ #category : 'activation' }
+{ #category : 'api' }
 IceTipMergeBranchDialogPresenter >> updateWindowTitle [
 
 	self window title: self windowTitle
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipMergeBranchDialogPresenter >> windowTitle [
 
 	^ 'Select branch to merge into ' , (self model branchName contractTo: 45)

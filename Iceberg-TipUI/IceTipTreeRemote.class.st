@@ -1,3 +1,6 @@
+"
+I am a remote in the tree of the repository browser, grouping its branches.
+"
 Class {
 	#name : 'IceTipTreeRemote',
 	#superclass : 'IceTipTreeGroup',

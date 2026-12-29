@@ -68,13 +68,13 @@ IceTipCheckoutBranchDialog >> model [
 	^ model
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing - model' }
 IceTipCheckoutBranchDialog >> setModelBeforeInitialization: anObject [
 
 	model := anObject
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipCheckoutBranchDialog >> windowTitle [
 
 	^ 'Checkout branch'

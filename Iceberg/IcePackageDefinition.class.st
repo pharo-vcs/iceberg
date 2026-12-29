@@ -47,7 +47,7 @@ IcePackageDefinition >> addToPatcher: aPatcher [
 { #category : 'accessing' }
 IcePackageDefinition >> asMCDefinition [
 
-	^ MCOrganizationDefinition packageName: packageName tagNames: tagNames
+	^ MCOrganizationDefinition packageName: self packageName tagNames: self tagNames
 ]
 
 { #category : 'accessing' }
@@ -80,8 +80,9 @@ IcePackageDefinition >> package [
 
 { #category : 'accessing' }
 IcePackageDefinition >> packageName [
+	"A snapshot may have no organization definition to give the package name, such as the one of a FileTree package that holds only extensions"
 
-	^ packageName
+	^ packageName ifNil: [ self name ]
 ]
 
 { #category : 'accessing' }
@@ -101,7 +102,7 @@ IcePackageDefinition >> path: aRelativePath [
 	path := aRelativePath
 ]
 
-{ #category : 'operations' }
+{ #category : 'patching' }
 IcePackageDefinition >> removeFrom: aVisitor [ 
 	aVisitor removePackage: self
 ]
@@ -115,7 +116,7 @@ IcePackageDefinition >> removeFromPatcher: aPatcher [
 { #category : 'accessing' }
 IcePackageDefinition >> tagNames [
 
-	^ tagNames
+	^ tagNames ifNil: [ #() ]
 ]
 
 { #category : 'accessing' }

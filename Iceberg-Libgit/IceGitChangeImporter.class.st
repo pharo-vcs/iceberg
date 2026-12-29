@@ -1,3 +1,14 @@
+"
+I import the changes of a git commit into the tree of an `IceDiff`, creating the nodes of the directories, packages and files the changes touch. `IceChangeImporter>>#visitGitChange:` creates me.
+
+## Variables
+
+### Instance variables
+
+- **path** (`RelativePath`): the path of the file I import.
+- **diff** (`IceDiff`): the diff whose tree I fill.
+- **version** (`IceCommitish` or `IceWorkingCopy`): the version to import. The changed files are read from its commit, and the code of a working copy from the image.
+"
 Class {
 	#name : 'IceGitChangeImporter',
 	#superclass : 'Object',
@@ -49,41 +60,31 @@ IceGitChangeImporter >> ensurePackageFromDirectory: aFileReference inParentNode:
 
 { #category : 'importing' }
 IceGitChangeImporter >> importOn: aNode [
-	
+
 	| currentSegment fileReference filePath |
 	currentSegment := path segments first.
-	
 	filePath := aNode path / currentSegment.
-	fileReference := version fileSystem resolve: filePath.
-		
+
+	"Read the files of the commit and not the ones on the disk: the clone can be on another commit than the image, and miss a package that the image has."
+	fileReference := version referenceCommit fileSystem resolve: filePath.
+
 	"Do not import if the file does not exist in git"
-	fileReference exists
-		ifFalse: [ ^ self ].
+	fileReference exists ifFalse: [ ^ self ].
 
 	"If I represent a package, let's do it and do nothing else.
 	This could be optimized to add the exact methods and avoid MC diff afterwards"
-	((diff isCodeSubdirectory: aNode)
-		and: [ version writerClass isValidPackage: fileReference ])
-			ifTrue: [ ^ self ensurePackageFromDirectory: fileReference inParentNode: aNode ].
+	((diff isCodeSubdirectory: aNode) and: [ version writerClass isValidPackage: fileReference ]) ifTrue: [ ^ self ensurePackageFromDirectory: fileReference inParentNode: aNode ].
 
 	"If I do not represent a package, I may be a file or a directory that may (recursively) contain a method or a package.
 	For now, we only support packages inside the declared subdirectory (or root otherwise).
 	All other changes are simple directory/file changes"
-	
+
 	"If path = 1 this means it is not a directory"
-	path size = 1
-		ifTrue: [ 
-				(fileReference exists and: [ fileReference isFile ]) ifTrue: [
-				^ aNode addChild: (IceFileDefinition named: currentSegment path: filePath fileReference: fileReference) ] ].
-	
-	path size > 1 ifTrue: [ | directoryReference directoryPath |
-		directoryPath := aNode path / currentSegment.
-		directoryReference := version fileSystem resolve: directoryPath.
-			directoryReference exists ifTrue: [
-				"Otherwise, we recursively create a directory structure"
-				self nextPath importOn: (self ensureDirectory: fileReference inParentNode: aNode) ] ].
-	
-	"If path size = 0 we should stop recursion"
+	path size = 1 ifTrue: [ (fileReference exists and: [ fileReference isFile ]) ifTrue: [ ^ aNode addChild: (IceFileDefinition named: currentSegment path: filePath fileReference: fileReference) ] ].
+
+	"Otherwise, we recursively create a directory structure.
+	If path size = 0 we should stop recursion"
+	path size > 1 ifTrue: [ self nextPath importOn: (self ensureDirectory: fileReference inParentNode: aNode) ]
 ]
 
 { #category : 'building' }

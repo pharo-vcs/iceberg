@@ -1,3 +1,13 @@
+"
+I am the model of the preview of a cherry-pick: I compute the merge tree of the changes of a commit.
+
+## Variables
+
+### Instance variables
+
+- **mergeTree** (`IceNode`): the changes to apply, computed by the repository.
+- **commitish** (`IceCommitish`): the commit to cherry-pick.
+"
 Class {
 	#name : 'IceTipCherrypickModel',
 	#superclass : 'IceTipModel',

@@ -52,7 +52,7 @@ IceTipRepairDiscardAndLoad class >> title [
 	^ 'Discard image changes and load repository version'
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceTipRepairDiscardAndLoad >> basicExecute [
 			
 	(IceTipCheckoutPreviewBrowser onBranch: self repositoryModel branchModel) 

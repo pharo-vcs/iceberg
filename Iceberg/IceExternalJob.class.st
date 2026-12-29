@@ -1,3 +1,17 @@
+"
+I report the progress of a long operation run by libgit, such as a clone, a fetch or a checkout, as a job the image displays. The libgit progress callbacks create me and update me from their own process, so I protect my state with a mutex.
+
+## Variables
+
+### Instance variables
+
+- **title** (`String`): the text displayed with the progress.
+- **started** (`Boolean`): whether the job was announced as started.
+- **min** (`Integer`): the lowest value of the progress.
+- **max** (`Integer`): the highest value of the progress.
+- **current** (`Integer`): the current value of the progress.
+- **mutex** (`Mutex`): protects my state from the concurrent updates of the callbacks.
+"
 Class {
 	#name : 'IceExternalJob',
 	#superclass : 'Object',

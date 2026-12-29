@@ -49,7 +49,7 @@ IceTipPushBrowser >> newActionButton [
 
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipPushBrowser >> windowTitle [
 
 	^ 'Push {1}/{2} to {3}' format: { 

@@ -64,13 +64,13 @@ IceTipBranchPanel >> onAccept: aBlock [
 	acceptBlock := aBlock
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing - model' }
 IceTipBranchPanel >> setModelBeforeInitialization: anObject [
 
 	model := anObject
 ]
 
-{ #category : 'accessing' }
+{ #category : 'validation' }
 IceTipBranchPanel >> validate [
 	^ self subclassResponsibility
 ]

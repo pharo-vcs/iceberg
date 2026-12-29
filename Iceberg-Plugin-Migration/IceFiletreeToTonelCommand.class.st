@@ -11,7 +11,7 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceFiletreeToTonelCommand class >> defaultName [
 
 	^ 'Convert repository sources to tonel'

@@ -9,7 +9,7 @@ Class {
 	#tag : 'Manifest'
 }
 
-{ #category : 'meta-data' }
+{ #category : 'meta data' }
 ManifestIcebergLibgit class >> description [
 
 	^ 'I contains the core of the libgit binding of Iceberg. 

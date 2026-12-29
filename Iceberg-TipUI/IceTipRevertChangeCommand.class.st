@@ -10,13 +10,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipRevertChangeCommand class >> defaultDescription [
 
 	^ 'Revert selected change in the image'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipRevertChangeCommand class >> defaultName [
 
 	^ 'Revert change'
@@ -41,7 +41,7 @@ IceTipRevertChangeCommand >> iconName [
 	^ #smallUndo
 ]
 
-{ #category : 'executing' }
+{ #category : 'accessing' }
 IceTipRevertChangeCommand >> tool [
 	"We consider the diffPanel of the context as our tool. This is important because we have to announce in the same Announcer instance that is subscribed for our news."
 

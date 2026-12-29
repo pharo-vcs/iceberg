@@ -1,3 +1,6 @@
+"
+I create the repositories of the test fixtures in memory, so tests run without git.
+"
 Class {
 	#name : 'IceInMemoryTestFactory',
 	#superclass : 'IceAbstractTestFactory',

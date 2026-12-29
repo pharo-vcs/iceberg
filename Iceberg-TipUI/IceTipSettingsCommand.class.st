@@ -9,13 +9,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipSettingsCommand class >> defaultDescription [
 
 	^ 'Open settings browser to configure Iceberg'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipSettingsCommand class >> defaultName [
 
 	^ 'Settings'
@@ -48,7 +48,7 @@ IceTipSettingsCommand >> shortcutKey [
 	^ $n meta
 ]
 
-{ #category : 'accessing' }
+{ #category : 'testing' }
 IceTipSettingsCommand >> shouldBeDisplayedOnRightSideInToolbar [
 
 	^ true

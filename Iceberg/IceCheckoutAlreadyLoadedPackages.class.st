@@ -21,6 +21,7 @@ IceCheckoutAlreadyLoadedPackages class >> order [
 { #category : 'checkout' }
 IceCheckoutAlreadyLoadedPackages >> checkoutOn: anIceWorkingCopy [ 
 	
+	self restoreOldPackageNamesIn: anIceWorkingCopy.
 	anIceWorkingCopy loadChangesInWorkingCopy: self diff.
 	self repository setHead: committish.
 	anIceWorkingCopy referenceCommit: committish commit.

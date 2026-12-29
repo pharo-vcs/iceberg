@@ -1,3 +1,13 @@
+"
+I answer the classes, traits and subclass relations of the definitions of a commit, so `IceCherrypicker` can find the dependencies of a change in the commit instead of in the image.
+
+## Variables
+
+### Instance variables
+
+- **commit** (`IceCommit`): the commit I describe.
+- **definitions** (`Collection` of `MCDefinition`): the definitions of the packages of the commit, read once.
+"
 Class {
 	#name : 'IceDependencyEnvironment',
 	#superclass : 'Object',

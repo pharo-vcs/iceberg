@@ -23,7 +23,7 @@ IcePackageDependency >> = anObject [
 	^ definition name = anObject definition name
 ]
 
-{ #category : 'dependencies' }
+{ #category : 'adding' }
 IcePackageDependency >> addTransitiveDependenciesFrom: anIceDiff to: anIceCherrypicker [ 
 	"No transitive dependencies of a package"
 ]

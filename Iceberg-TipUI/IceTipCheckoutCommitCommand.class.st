@@ -10,13 +10,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipCheckoutCommitCommand class >> defaultDescription [
 
 	^ 'Set the selected commit as current commit and load the code in the image'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipCheckoutCommitCommand class >> defaultName [
 
 	^ 'Checkout'

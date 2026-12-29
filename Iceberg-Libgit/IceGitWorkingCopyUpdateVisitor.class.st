@@ -1,3 +1,14 @@
+"
+I visit a diff and write its changes to the files of the repository on disk, so they can be committed.
+
+## Variables
+
+### Instance variables
+
+- **repository** (`IceRepository`): the repository whose files I update.
+- **diff** (`IceDiff`): the diff I write.
+- **index** (`IceIndex`): the index that records the files I write.
+"
 Class {
 	#name : 'IceGitWorkingCopyUpdateVisitor',
 	#superclass : 'IceTreeVisitor',

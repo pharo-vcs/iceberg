@@ -25,10 +25,7 @@ IceLibgitTonelLog >> definitionFor: aMethod path: aPath commit: aCommit [
 		package: aMethod package mcPackage;
 		packageDirectory: (self repository directoryPathStringForPackage: aMethod package);
 		definitions)
-		detect: [ :each | 
-			each isMethodDefinition
-				and: [ each selector = aMethod selector
-						and: [ each method isClassSide = aMethod isClassSide ] ] ]
+		detect: [ :each | self isDefinition: each of: aMethod ]
 		ifNone: [  "not found, return 'NULL' object: compare will fail anyway"
 			MCMethodDefinition
 				className: aMethod origin name
@@ -48,6 +45,13 @@ IceLibgitTonelLog >> fileNameForMethod: aMethod [
 	path add: (self tonelMethodClassOrTraitName: aMethod).
 
 	^ String streamContents: [ :stream | path do: [ :elem | stream nextPutAll: elem asString ] separatedBy: [ stream nextPutAll: '/' ] ]
+]
+
+{ #category : 'private' }
+IceLibgitTonelLog >> isDefinition: aDefinition of: aMethod [
+	"Whether aDefinition, read from a commit, defines aMethod: a method definition of its selector, on its side. The side is the definition's own: the method it defined may no longer exist in the image, so it cannot be looked up there."
+
+	^ aDefinition isMethodDefinition and: [ aDefinition selector = aMethod selector and: [ aDefinition classIsMeta = aMethod isClassSide ] ]
 ]
 
 { #category : 'private' }

@@ -9,13 +9,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipCommitCommand class >> defaultDescription [
 
 	^ 'Commit changes to this repository'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipCommitCommand class >> defaultName [
 
 	^ 'Commit'
