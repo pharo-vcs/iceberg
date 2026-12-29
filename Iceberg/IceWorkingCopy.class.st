@@ -91,7 +91,7 @@ Class {
 		'shouldIgnoreNotifications',
 		'project',
 		'properties',
-		'packageRenames'
+		'renamedPackages'
 	],
 	#category : 'Iceberg-Core',
 	#package : 'Iceberg',
@@ -239,7 +239,7 @@ IceWorkingCopy >> commitChanges: aDiff withMessage: message force: forcing [
  - HEAD is a branch
  - the working copy reference commit is the same commit as #headCommit"
 
-	| newCommit |
+	| newCommit renames |
 	self validateCanCommit.
 	self repository index
 		updateDiskWorkingCopy: aDiff;
@@ -253,8 +253,13 @@ IceWorkingCopy >> commitChanges: aDiff withMessage: message force: forcing [
 		             andParents:
 			             (self workingCopyState referenceCommits reject: [
 				              :each | each isNoCommit ]).
+	"A merge loads the packages of its commit afterwards, with the names that they have there"
+	renames := self hasSingleCommit
+		           ifTrue: [ self listedPackageRenames ]
+		           ifFalse: [ #(  ) ].
 	self referenceCommit: newCommit.
 	self refreshDirtyPackages.
+	self keepPackageRenames: renames.
 
 	^ newCommit
 ]
@@ -344,6 +349,22 @@ IceWorkingCopy >> forceCalculateOneDirtyPackage: aPackage [
 		        buildForPackages: { aPackage }.
 
 	aPackage beDirty: (diff includesPackageNamed: aPackage name)
+]
+
+{ #category : 'private - packages' }
+IceWorkingCopy >> forgetPackageRenames: renames [
+	"List what I had before them. Take all the new names off my list first: one of them can be the old name of another package.
+	A package of the image can use a name that is listed again: it is another one, so its content has changed."
+
+	| listed |
+	listed := renames select: [ :each | self packagesDictionary includesKey: each name ].
+	self renamedPackages removeAll: renames copy.
+	listed do: [ :each | self packagesDictionary removeKey: each name ].
+	listed do: [ :each |
+		{ each hiddenPackage. each oldPackage } do: [ :package |
+			package ifNotNil: [
+				self basicAddPackage: package.
+				package isLoaded ifTrue: [ package beDirty ] ] ] ]
 ]
 
 { #category : 'API - commits' }
@@ -438,6 +459,28 @@ IceWorkingCopy >> isModified [
 IceWorkingCopy >> isWorkingCopy [
 	
 	^ true
+]
+
+{ #category : 'private - packages' }
+IceWorkingCopy >> keepPackageRenames: renames [
+	"My commit has changed, and my list with it: keep the renames that it does not have"
+
+	renames do: [ :each |
+		| listed |
+		listed := self packagesDictionary at: each name ifAbsent: [ nil ].
+		(listed isNil or: [ (self packagesDictionary includesKey: each oldName) or: [ each oldPackage isNil and: [ listed isDirty ] ] ]) ifTrue: [
+			self packagesDictionary removeKey: each oldName ifAbsent: [  ].
+			each hiddenPackage: listed.
+			self addPackageNamed: each name.
+			self renamedPackages add: each ] ]
+]
+
+{ #category : 'private - packages' }
+IceWorkingCopy >> listedPackageRenames [
+	"The renames that my list still shows: a package can be added to it or removed from it at any time"
+
+	^ self renamedPackages select: [ :each |
+		  (self packagesDictionary includesKey: each name) and: [ (self packagesDictionary includesKey: each oldName) not ] ]
 ]
 
 { #category : 'API - loading' }
@@ -572,24 +615,36 @@ IceWorkingCopy >> notifyPackageModified: aString [
 ]
 
 { #category : 'API - packages' }
+IceWorkingCopy >> notifyPackageRemoved: aPackageRemoved [
+	"Answer whether aPackageRemoved is about a package renamed since my commit. My next commit must not delete its old name, since the image no longer has its code."
+
+	self renamedPackages
+		detect: [ :each | each package == aPackageRemoved package ]
+		ifFound: [ :renamed |
+			self forgetPackageRenames: { renamed }.
+			^ true ].
+	^ false
+]
+
+{ #category : 'API - packages' }
 IceWorkingCopy >> notifyPackageRenamed: aPackageRenamed [
-	"Answer whether I list a package with one of the two names. The package then takes its new name in my list, also in place of a package that is not loaded.
-	I keep the packages that this takes off my list, to list them again when the rename is undone."
+	"Answer whether I list a package with one of the two names. The renamed package then takes the place of its old name, and of a package that is not loaded with its new name: this one is listed again when the name is free."
 
-	| replaced undone |
-	replaced := self packages select: [ :each | each name = aPackageRenamed oldName or: [ each name = aPackageRenamed newName ] ].
-	replaced ifEmpty: [ ^ false ].
-	replaced do: [ :each | self basicRemovePackage: each ].
+	| newName renamed |
+	newName := aPackageRenamed newName.
+	({ aPackageRenamed oldName. newName } anySatisfy: [ :each | self packagesDictionary includesKey: each ]) ifFalse: [ ^ false ].
 
-	undone := self packageRenameUndoneBy: aPackageRenamed.
-	undone
-		ifNil: [
-			self addPackageNamed: aPackageRenamed newName.
-			self packageRenames add: aPackageRenamed -> replaced ]
-		ifNotNil: [
-			self packageRenames remove: undone.
-			undone value do: [ :each | self basicAddPackage: each ].
-			self packagesDictionary at: aPackageRenamed newName ifPresent: [ :package | self refreshDirtyPackage: package ] ].
+	renamed := self renamedPackageFor: aPackageRenamed.
+	self packagesDictionary removeKey: aPackageRenamed oldName ifAbsent: [  ].
+	renamed hiddenPackage ifNotNil: [ :hidden | self basicAddPackage: hidden ].
+	renamed hiddenPackage: (self packagesDictionary at: newName ifAbsent: [ nil ]).
+
+	renamed isRename
+		ifTrue: [ self addPackageNamed: newName ]
+		ifFalse: [
+			self renamedPackages remove: renamed.
+			renamed oldPackage ifNotNil: [ :old | self basicAddPackage: old ] ].
+	self packagesDictionary at: newName ifPresent: [ :package | self refreshDirtyPackage: package ].
 	^ true
 ]
 
@@ -609,25 +664,6 @@ IceWorkingCopy >> packageNamed: aString ifAbsent: aBlock [
 IceWorkingCopy >> packageNames [
 	
 	^ self packagesDictionary keys
-]
-
-{ #category : 'private - packages' }
-IceWorkingCopy >> packageRenameUndoneBy: aPackageRenamed [
-	"Answer the rename that aPackageRenamed takes back, nil if there is none"
-
-	^ self packageRenames reversed
-		  detect: [ :each |
-			  each key package == aPackageRenamed package and: [
-				  each key newName = aPackageRenamed oldName and: [ each key oldName = aPackageRenamed newName ] ] ]
-		  ifNone: [ nil ]
-]
-
-{ #category : 'private - packages' }
-IceWorkingCopy >> packageRenames [
-	"The renames since my list of packages was last read from a commit, oldest first: each announcement with the packages it took off my list.
-	A working copy created before I had this variable has nil in it."
-
-	^ packageRenames ifNil: [ packageRenames := OrderedCollection new ]
 ]
 
 { #category : 'API - packages' }
@@ -718,7 +754,7 @@ IceWorkingCopy >> refreshPackages [
 	"Add packages not already there"
 	commitPackages \ self packages do: [ :each |
 		self basicAddPackage: each ].
-	packageRenames := nil
+	renamedPackages := nil
 ]
 
 { #category : 'private - project' }
@@ -769,6 +805,33 @@ IceWorkingCopy >> removeMethod: anIceMethodDefinition [
 	anIceMethodDefinition asMCDefinition unload
 ]
 
+{ #category : 'private - packages' }
+IceWorkingCopy >> renamedPackageFor: aPackageRenamed [
+	"A package taken off my list after a rename starts again as a new one"
+
+	| renamed |
+	self renamedPackages
+		detect: [ :each | each package == aPackageRenamed package ]
+		ifFound: [ :found |
+			(self packagesDictionary includesKey: aPackageRenamed oldName) ifTrue: [ ^ found ].
+			self renamedPackages remove: found ].
+
+	renamed := IceRenamedPackage
+		           package: aPackageRenamed package
+		           oldName: aPackageRenamed oldName
+		           oldPackage: (self packagesDictionary at: aPackageRenamed oldName ifAbsent: [ nil ]).
+	self renamedPackages add: renamed.
+	^ renamed
+]
+
+{ #category : 'private - packages' }
+IceWorkingCopy >> renamedPackages [
+	"The packages renamed since my commit.
+	A working copy created before I had this variable has nil in it."
+
+	^ renamedPackages ifNil: [ renamedPackages := OrderedCollection new ]
+]
+
 { #category : 'accessing' }
 IceWorkingCopy >> repository [
 	^ repository
@@ -817,16 +880,35 @@ IceWorkingCopy >> snapshotForPackage: aPackage [
 ]
 
 { #category : 'private - packages' }
-IceWorkingCopy >> undoPackageRenames [
-	"Start with the last rename: an older one can need the name that it frees.
-	A package keeps its new name if it was unloaded or taken off my list since, or if its old name is used again."
+IceWorkingCopy >> undoOnePackageRename [
+	"Answer whether I renamed a package: this can free the old name of another one. When packages have exchanged their names, one of them needs another name first."
 
-	self packageRenames reversed do: [ :each |
-		| rename |
-		rename := each key.
-		((self includesInWorkingCopyPackageNamed: rename newName) and: [
-			 (self packageOrganizer packageNamed: rename newName) == rename package and: [
-				 (self packageOrganizer hasPackage: rename oldName) not ] ]) ifTrue: [ rename package renameTo: rename oldName ] ]
+	| renames |
+	renames := self renamedPackages select: [ :each |
+		           (self packagesDictionary includesKey: each name) and: [ each isInImage ] ].
+
+	renames
+		detect: [ :each | each isOldNameFree ]
+		ifFound: [ :each |
+			each package renameTo: each oldName.
+			^ true ].
+	renames
+		detect: [ :each | each isInCycleOf: renames ]
+		ifFound: [ :each |
+			each package renameTo: UUID new asString asSymbol.
+			^ true ].
+	^ false
+]
+
+{ #category : 'API - packages' }
+IceWorkingCopy >> undoPackageRenames [
+	"Give the renamed packages their old names back, and answer whether there were any.
+	A package whose old name is used again by a new package keeps its name, but leaves my list."
+
+	self renamedPackages ifEmpty: [ ^ false ].
+	[ self undoOnePackageRename ] whileTrue.
+	self forgetPackageRenames: self renamedPackages.
+	^ true
 ]
 
 { #category : 'API - loading' }

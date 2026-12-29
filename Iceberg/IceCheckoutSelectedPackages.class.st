@@ -27,6 +27,7 @@ IceCheckoutSelectedPackages class >> order [
 { #category : 'checkout' }
 IceCheckoutSelectedPackages >> checkoutOn: anIceWorkingCopy [
 		
+	self undoPackageRenamesOn: anIceWorkingCopy.
 	anIceWorkingCopy loadChangesInWorkingCopy: self diff.
 	self repository setHead: committish.
 	anIceWorkingCopy referenceCommit: committish commit.

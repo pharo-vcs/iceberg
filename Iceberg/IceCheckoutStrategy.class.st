@@ -78,6 +78,13 @@ IceCheckoutStrategy >> repository [
 	^ committish repository
 ]
 
+{ #category : 'checkout' }
+IceCheckoutStrategy >> undoPackageRenamesOn: anIceWorkingCopy [
+	"The commit has the old names. A diff computed with the new ones is out of date."
+
+	anIceWorkingCopy undoPackageRenames ifTrue: [ diff := nil ]
+]
+
 { #category : 'accessing' }
 IceCheckoutStrategy >> workingCopy [
 	
