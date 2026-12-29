@@ -35,6 +35,15 @@ IceMethodContainerDefinition >> asMCDefinition [
 ]
 
 { #category : 'converting' }
+IceMethodContainerDefinition >> asMCDefinitionReplacing: aMCDefinition [
+	"A class and its class side are two definitions for Iceberg, but only one for Monticello. I replace my side and keep the other one, since each side can come from a different version."
+
+	^ isMeta
+		  ifTrue: [ aMCDefinition withClassSideOf: mcDefinition ]
+		  ifFalse: [ mcDefinition withClassSideOf: aMCDefinition ]
+]
+
+{ #category : 'converting' }
 IceMethodContainerDefinition >> asMCDefinitionWithoutMetaSide [
 	
 	self subclassResponsibility

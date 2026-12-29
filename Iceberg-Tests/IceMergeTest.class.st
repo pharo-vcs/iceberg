@@ -12,6 +12,120 @@ IceMergeTest class >> isAbstract [
 	^ self == IceMergeTest
 ]
 
+{ #category : 'asserting' }
+IceMergeTest >> assertMergeOf: baseBlock ours: oursBlock theirs: theirsBlock [
+	"Resolving all the conflicts with one version gives this version, since the other one changed nothing else."
+
+	| commits |
+	commits := self commitBase: baseBlock ours: oursBlock theirs: theirsBlock.
+	{
+		(#selectRight -> commits first).
+		(#selectLeft -> commits second) } do: [ :choice |
+		| merged |
+		merged := self merge: commits second into: commits first resolvingWith: [ :conflict | conflict perform: choice key ].
+		self assert: merged isMergeCommit.
+		self
+			assert: (self definitionsIn: (merged snapshotFor: (self repository packageNamed: self packageName1)))
+			equals: (self definitionsIn: (choice value snapshotFor: (self repository packageNamed: self packageName1))).
+		self assertWorkingCopyIsAt: merged ]
+]
+
+{ #category : 'asserting' }
+IceMergeTest >> assertWorkingCopyIsAt: aCommit [
+	"The image and the files have what the commit has."
+
+	| committedDirectory directory |
+	self assert: (self definitionsIn: (MCPackage named: self packageName1) snapshot) equals: (self definitionsIn: (aCommit snapshotFor: (self repository packageNamed: self packageName1))).
+
+	committedDirectory := aCommit fileSystem / self packageName1.
+	directory := self repository location / self packageName1.
+	self assertCollection: directory childNames hasSameElements: committedDirectory childNames.
+	directory files do: [ :file | self assert: file contents equals: (committedDirectory / file basename) contents ].
+
+	(self workingCopy packageNamed: self packageName1) beDirty.
+	self workingCopy refreshDirtyPackages.
+	self deny: self workingCopy isModified
+]
+
+{ #category : 'running' }
+IceMergeTest >> commitBase: baseBlock ours: oursBlock theirs: theirsBlock [
+	"Answer the commits of the current branch and of the incoming one.
+	I use the code of the image, since the Ring working copy of the other tests does not have the comments and the class sides."
+
+	| base ours |
+	self repository workingCopy: (IceWorkingCopy fromWorkingCopy: self workingCopy).
+	self packageOrganizer ensurePackage: self packageName1.
+	self workingCopy addPackageNamed: self packageName1.
+	base := self commitChange: baseBlock.
+	ours := self commitChange: oursBlock.
+	(self repository createBranch: 'theirs' inCommit: base) checkout.
+	^ {
+		  ours.
+		  (self commitChange: theirsBlock) }
+]
+
+{ #category : 'running' }
+IceMergeTest >> commitChange: aBlock [
+
+	aBlock value.
+	(self workingCopy packageNamed: self packageName1) beDirty.
+	^ self repository commitWithMessage: 'Change of the package'
+]
+
+{ #category : 'asserting' }
+IceMergeTest >> definitionsIn: aSnapshot [
+
+	^ aSnapshot definitions asSet
+]
+
+{ #category : 'running' }
+IceMergeTest >> makeMockClass: aBlock [
+	"The builder starts from an empty definition, so the block gives all that is not empty."
+
+	^ self class classInstaller make: [ :builder |
+		  builder
+			  name: #IcebergMockMergedClass;
+			  package: self packageName1.
+		  aBlock value: builder ]
+]
+
+{ #category : 'running' }
+IceMergeTest >> makeMockClassWithMethods: aBlock [
+
+	(self makeMockClass: aBlock)
+		compile: 'unchanged ^ 1' classified: 'accessing';
+		compile: 'changed ^ 1' classified: 'accessing'.
+	self mockClass class
+		compile: 'unchanged ^ 1' classified: 'accessing';
+		compile: 'changed ^ 1' classified: 'accessing'
+]
+
+{ #category : 'running' }
+IceMergeTest >> merge: theirs into: ours resolvingWith: aBlock [
+	"Answer the commit of the merge."
+
+	(self repository createBranch: 'merge' , self repository localBranches size asString inCommit: ours) checkout.
+	[ self workingCopy mergeCommit: theirs ]
+		on: IceMergeResolutionRequest
+		do: [ :request |
+			request merge conflictsDo: aBlock.
+			request resume: true ].
+	^ self repository headCommit
+]
+
+{ #category : 'running' }
+IceMergeTest >> mockClass [
+
+	^ self class environment at: #IcebergMockMergedClass
+]
+
+{ #category : 'running' }
+IceMergeTest >> tearDown [
+
+	(self packageOrganizer hasPackage: self packageName1) ifTrue: [ self packageOrganizer removePackage: self packageName1 ].
+	super tearDown
+]
+
 { #category : 'tests - merge conflicts' }
 IceMergeTest >> testFastForwardApplyChangesCorrectly [
 
@@ -288,6 +402,22 @@ IceMergeTest >> testMergeAheadImageCommitShouldFastForwardHEAD [
 	self assert: self repository headCommit equals: mergeCommit.
 	self assert: self repository workingCopy referenceCommit equals: mergeCommit.
 	self assert: self repository workingCopy isModified not.
+]
+
+{ #category : 'tests - merge operations' }
+IceMergeTest >> testMergeChangesInBothSidesOfSameClassKeepsThem [
+
+	| commits merged |
+	commits := self
+		           commitBase: [ self makeMockClass: [ :builder | ] ]
+		           ours: [ self makeMockClass: [ :builder | builder slots: #( ours ) ] ]
+		           theirs: [ self makeMockClass: [ :builder | builder classSlots: #( theirClassSide ) ] ].
+
+	merged := self merge: commits second into: commits first resolvingWith: [ :conflict | self fail ].
+
+	self assertWorkingCopyIsAt: merged.
+	self assert: self mockClass slotNames asArray equals: #( ours ).
+	self assert: self mockClass class slotNames asArray equals: #( theirClassSide )
 ]
 
 { #category : 'tests - merge conflicts' }
@@ -753,6 +883,195 @@ IceMergeTest >> testMergeNonFastForwardMethodRemovalIsAppliedToWorkingCopy [
 	self assertMethodExists: #m2 inClass: 'IceGeneratedClassForTesting'.
 	self denyMethodExists: #m inClass: 'IceGeneratedClassForTesting'.
 
+]
+
+{ #category : 'tests - merge resolution' }
+IceMergeTest >> testResolveConflictInClass [
+
+	self
+		assertMergeOf: [ self makeMockClassWithMethods: [ :builder | ] ]
+		ours: [ self makeMockClass: [ :builder | builder slots: #( ours ) ] ]
+		theirs: [ self makeMockClass: [ :builder | builder slots: #( theirs ) ] ]
+]
+
+{ #category : 'tests - merge resolution' }
+IceMergeTest >> testResolveConflictInClassComment [
+
+	self
+		assertMergeOf: [ self makeMockClassWithMethods: [ :builder | ] ]
+		ours: [ self makeMockClass: [ :builder | builder comment: 'Ours' ] ]
+		theirs: [ self makeMockClass: [ :builder | builder comment: 'Theirs' ] ]
+]
+
+{ #category : 'tests - merge resolution' }
+IceMergeTest >> testResolveConflictInClassKeepsIncomingClassSide [
+	"Only the instance side is a conflict: keeping ours must not drop the class side that only they changed."
+
+	| commits merged |
+	commits := self
+		           commitBase: [ self makeMockClass: [ :builder | ] ]
+		           ours: [ self makeMockClass: [ :builder | builder slots: #( ours ) ] ]
+		           theirs: [ self makeMockClass: [ :builder | builder slots: #( theirs ); classSlots: #( theirClassSide ) ] ].
+
+	merged := self merge: commits second into: commits first resolvingWith: [ :conflict | conflict selectRight ].
+
+	self assertWorkingCopyIsAt: merged.
+	self assert: self mockClass slotNames asArray equals: #( ours ).
+	self assert: self mockClass class slotNames asArray equals: #( theirClassSide )
+]
+
+{ #category : 'tests - merge resolution' }
+IceMergeTest >> testResolveConflictInClassRemovedByOurs [
+
+	self
+		assertMergeOf: [ self makeMockClassWithMethods: [ :builder | ] ]
+		ours: [ self mockClass removeFromSystem ]
+		theirs: [ self makeMockClass: [ :builder | builder slots: #( theirs ) ] ]
+]
+
+{ #category : 'tests - merge resolution' }
+IceMergeTest >> testResolveConflictInClassRemovedByTheirs [
+
+	self
+		assertMergeOf: [ self makeMockClassWithMethods: [ :builder | ] ]
+		ours: [ self makeMockClass: [ :builder | builder slots: #( ours ) ] ]
+		theirs: [ self mockClass removeFromSystem ]
+]
+
+{ #category : 'tests - merge resolution' }
+IceMergeTest >> testResolveConflictInClassSide [
+
+	self
+		assertMergeOf: [ self makeMockClassWithMethods: [ :builder | ] ]
+		ours: [ self makeMockClass: [ :builder | builder classSlots: #( ours ) ] ]
+		theirs: [ self makeMockClass: [ :builder | builder classSlots: #( theirs ) ] ]
+]
+
+{ #category : 'tests - merge resolution' }
+IceMergeTest >> testResolveConflictInClassSideMethodOfClassRemovedByOurs [
+
+	self
+		assertMergeOf: [ self makeMockClassWithMethods: [ :builder | ] ]
+		ours: [ self mockClass removeFromSystem ]
+		theirs: [ self mockClass class compile: 'changed ^ 3' ]
+]
+
+{ #category : 'tests - merge resolution' }
+IceMergeTest >> testResolveConflictInClassSideMethodOfClassRemovedByTheirs [
+
+	self
+		assertMergeOf: [ self makeMockClassWithMethods: [ :builder | ] ]
+		ours: [ self mockClass class compile: 'changed ^ 2' ]
+		theirs: [ self mockClass removeFromSystem ]
+]
+
+{ #category : 'tests - merge resolution' }
+IceMergeTest >> testResolveConflictInMethod [
+
+	self
+		assertMergeOf: [ self makeMockClassWithMethods: [ :builder | ] ]
+		ours: [ self mockClass compile: 'changed ^ 2' ]
+		theirs: [ self mockClass compile: 'changed ^ 3' ]
+]
+
+{ #category : 'tests - merge resolution' }
+IceMergeTest >> testResolveConflictInMethodKeepsOurClassSide [
+
+	| commits merged |
+	commits := self
+		           commitBase: [ self makeMockClassWithMethods: [ :builder | ] ]
+		           ours: [ (self makeMockClass: [ :builder | builder classSlots: #( ourClassSide ) ]) compile: 'changed ^ 2' ]
+		           theirs: [ self mockClass compile: 'changed ^ 3' ].
+
+	merged := self merge: commits second into: commits first resolvingWith: [ :conflict | conflict selectLeft ].
+
+	self assertWorkingCopyIsAt: merged.
+	self assert: (self mockClass >> #changed) sourceCode equals: 'changed ^ 3'.
+	self assert: self mockClass class slotNames asArray equals: #( ourClassSide )
+]
+
+{ #category : 'tests - merge resolution' }
+IceMergeTest >> testResolveConflictInMethodRemovedByOurs [
+
+	self
+		assertMergeOf: [ self makeMockClassWithMethods: [ :builder | ] ]
+		ours: [ self mockClass removeSelector: #changed ]
+		theirs: [ self mockClass compile: 'changed ^ 3' ]
+]
+
+{ #category : 'tests - merge resolution' }
+IceMergeTest >> testResolveConflictInMethodRemovedByTheirs [
+
+	self
+		assertMergeOf: [ self makeMockClassWithMethods: [ :builder | ] ]
+		ours: [ self mockClass compile: 'changed ^ 2' ]
+		theirs: [ self mockClass removeSelector: #changed ]
+]
+
+{ #category : 'tests - merge resolution' }
+IceMergeTest >> testResolveConflictInTrait [
+
+	self
+		assertMergeOf: [ self makeMockClassWithMethods: [ :builder | builder beTrait ] ]
+		ours: [ self makeMockClass: [ :builder | builder beTrait; slots: #( ours ) ] ]
+		theirs: [ self makeMockClass: [ :builder | builder beTrait; slots: #( theirs ) ] ]
+]
+
+{ #category : 'tests - merge resolution' }
+IceMergeTest >> testResolveConflictInTraitRemovedByOurs [
+
+	self
+		assertMergeOf: [ self makeMockClassWithMethods: [ :builder | builder beTrait ] ]
+		ours: [ self mockClass removeFromSystem ]
+		theirs: [ self makeMockClass: [ :builder | builder beTrait; slots: #( theirs ) ] ]
+]
+
+{ #category : 'tests - merge resolution' }
+IceMergeTest >> testResolveConflictInTraitRemovedByTheirs [
+
+	self
+		assertMergeOf: [ self makeMockClassWithMethods: [ :builder | builder beTrait ] ]
+		ours: [ self makeMockClass: [ :builder | builder beTrait; slots: #( ours ) ] ]
+		theirs: [ self mockClass removeFromSystem ]
+]
+
+{ #category : 'tests - merge resolution' }
+IceMergeTest >> testResolveConflictWithOurVersionAfterLoadingIncomingOne [
+	"The merge window can load a version in the image before the user chooses one."
+
+	| commits merged |
+	commits := self
+		           commitBase: [ self makeMockClassWithMethods: [ :builder | ] ]
+		           ours: [ self mockClass removeSelector: #changed ]
+		           theirs: [ self mockClass compile: 'changed ^ 3' ].
+
+	merged := self merge: commits second into: commits first resolvingWith: [ :conflict |
+		          self workingCopy loadChangesInWorkingCopy: (IceNode value: conflict leftOperation).
+		          self assert: (self mockClass includesSelector: #changed).
+		          conflict selectRight ].
+
+	self assertWorkingCopyIsAt: merged.
+	self deny: (self mockClass includesSelector: #changed)
+]
+
+{ #category : 'tests - merge resolution' }
+IceMergeTest >> testResolveConflictsOfClassWithOneVersionForEachSide [
+	"A class and its class side are two conflicts, but one definition for Monticello."
+
+	| commits merged |
+	commits := self
+		           commitBase: [ self makeMockClass: [ :builder | ] ]
+		           ours: [ self makeMockClass: [ :builder | builder slots: #( ours ); classSlots: #( ourClassSide ) ] ]
+		           theirs: [ self makeMockClass: [ :builder | builder slots: #( theirs ); classSlots: #( theirClassSide ) ] ].
+
+	merged := self merge: commits second into: commits first resolvingWith: [ :conflict |
+		          conflict definition isMeta
+			          ifTrue: [ conflict selectRight ]
+			          ifFalse: [ conflict selectLeft ] ].
+
+	self assertWorkingCopyIsAt: merged.
+	self assert: self mockClass slotNames asArray equals: #( theirs ).
+	self assert: self mockClass class slotNames asArray equals: #( ourClassSide )
 ]
 
 { #category : 'tests - merge cases' }

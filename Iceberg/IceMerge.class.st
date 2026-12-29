@@ -19,7 +19,8 @@ Class {
 		'repository',
 		'mergeCommit',
 		'imageCommit',
-		'changesToWorkingCopyTree'
+		'changesToWorkingCopyTree',
+		'sourceTree'
 	],
 	#category : 'Iceberg-Changes',
 	#package : 'Iceberg',
@@ -37,6 +38,7 @@ IceMerge >> calculateChanges [
 	sourceDiff := self sourceVersion diffTo: commonAncestor.
 	targetDiff := self targetVersion diffTo: commonAncestor.
 
+	sourceTree := sourceDiff mergedTree.
 	mergeTree := IceTreeMerger new merge: sourceDiff tree
 		into: targetDiff tree.
 	
@@ -46,11 +48,58 @@ IceMerge >> calculateChanges [
 	 
 ]
 
+{ #category : 'private' }
+IceMerge >> changesFromImageToHeadCommit [
+	"Answer the changes that give to the image, for each node of my tree, what the head commit has.
+	I compare with the image and not with its commit, since the user can load other versions while resolving the conflicts."
+
+	| changes packages |
+	changes := self changesToWorkingCopyTree.
+	packages := OrderedCollection new.
+	changes do: [ :operation | operation definition isPackageDefinition ifTrue: [ packages add: (IcePackage named: operation definition name repository: repository) ] ].
+
+	^ (IceDiff new
+		   sourceVersion: self headCommit;
+		   targetVersion: repository workingCopy;
+		   buildForPackages: packages;
+		   tree) selectNodes: [ :node | changes resolve: node path ifPresent: [ :operation | true ] ifAbsent: [ false ] ]
+]
+
 { #category : 'accessing' }
 IceMerge >> changesToWorkingCopyTree [
 
 	self calculateChanges.
 	^ changesToWorkingCopyTree
+]
+
+{ #category : 'private' }
+IceMerge >> complete: aNode with: sourceNodes [
+	"Add the nodes that did not change, and forget the removals that nobody chose."
+
+	sourceNodes do: [ :each |
+		(aNode includesKey: each key)
+			ifTrue: [
+				| child |
+				child := aNode / each key.
+				(child value isResolved not and: [ child value chosenOperation isRemoval ]) ifTrue: [ aNode removeChild: child ] ]
+			ifFalse: [ aNode addNode: (each collect: [ :operation | IceNonConflictingOperation operation: operation ]) ] ]
+]
+
+{ #category : 'private' }
+IceMerge >> completeKeptClassesOf: aNode from: aSourceNode [
+	"When one version removed a class or a trait and the user kept it, keep all of it. What the other version did not change in it is no conflict, so the user could not choose it.
+	aSourceNode is the same node in the changes of the source version, with also the definitions that did not change."
+
+	aNode children do: [ :child |
+		| sourceChild |
+		sourceChild := aSourceNode / child key.
+		self completeKeptClassesOf: child from: sourceChild.
+		(self isClassKeptOverRemoval: child value) ifTrue: [
+			| className bothSides |
+			className := child definition asMCDefinition className.
+			bothSides := { className. className , ' class' }.
+			self complete: child with: sourceChild children.
+			self complete: aNode with: (aSourceNode children select: [ :each | bothSides includes: each key ]) ] ]
 ]
 
 { #category : 'enumerating' }
@@ -102,6 +151,14 @@ IceMerge >> isAlreadyMerged [
 	This means the selected commit is already in the history and there is nothing to do about it."
 
 	^ mergeCommit isAncestorOf: self leftCommit
+]
+
+{ #category : 'private' }
+IceMerge >> isClassKeptOverRemoval: anOperation [
+
+	(anOperation isConflict and: [ anOperation isResolved ]) ifFalse: [ ^ false ].
+	(anOperation definition isClassDefinition or: [ anOperation definition isTraitDefinition ]) ifFalse: [ ^ false ].
+	^ (anOperation leftOperation isRemoval or: [ anOperation rightOperation isRemoval ]) and: [ anOperation chosenOperation isRemoval not ]
 ]
 
 { #category : 'testing' }
@@ -180,7 +237,8 @@ IceMerge >> resolveConflicts [
 				merger: self;
 				signal: 'Merging ' , mergeCommit description , ' into ' , self leftCommit description.
 			resolved
-				ifFalse: [ IceMergeAborted signal ] ]
+				ifFalse: [ IceMergeAborted signal ].
+			self completeKeptClassesOf: mergeTree from: sourceTree ]
 ]
 
 { #category : 'accessing' }
@@ -280,7 +338,10 @@ IceMerge >> updateHead [
 IceMerge >> updateWorkingCopy [
 
 	" 3 - Load changes in the image.
-	In case the commit was already in the history, merge is a null object with no changes"
-	repository workingCopy loadChangesInWorkingCopy: self changesToWorkingCopyTree.
+	In case the commit was already in the history, merge is a null object with no changes.
+	A new merge commit has the choices of the user, so the image gets the changes from this commit."
+	repository workingCopy loadChangesInWorkingCopy: (self headCommit = mergeCommit
+			 ifTrue: [ self changesToWorkingCopyTree ]
+			 ifFalse: [ self changesFromImageToHeadCommit ]).
 	repository workingCopy refreshDirtyPackages
 ]

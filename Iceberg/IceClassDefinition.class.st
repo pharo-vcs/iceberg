@@ -42,9 +42,7 @@ IceClassDefinition >> addModification: anIceModification toPatcher: aMCPatcher [
 	(self isMeta and: [ mcDefinition isNil ])
 		ifTrue: [ ^ self ].
 	
-	aMCPatcher
-		modifyDefinition: anIceModification rightDefinition asMCDefinition
-		to: anIceModification leftDefinition asMCDefinition
+	aMCPatcher applyModification: anIceModification
 ]
 
 { #category : 'patching' }
@@ -56,7 +54,7 @@ IceClassDefinition >> addToPatcher: aMCPatcher [
 		ifTrue: [ ^ self ].
 	
 	"We should only be in this case if there is not instace-side changes."
-	aMCPatcher addDefinition: self asMCDefinition
+	aMCPatcher applyDefinition: self
 ]
 
 { #category : 'converting' }
