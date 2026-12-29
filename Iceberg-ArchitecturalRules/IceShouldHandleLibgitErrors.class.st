@@ -56,16 +56,9 @@ IceShouldHandleLibgitErrors >> check: aNode forCritiquesDo: aBlock [
 IceShouldHandleLibgitErrors >> isLibgitRepositoryHandleAccessorSend: aMessageNode [
 	"A snippet parsed outside of a class, such as a playground expression, has no method class and no accessor."
 
-	| methodClass |
+	| methodClass method |
 	methodClass := aMessageNode methodNode ifNotNil: [ :methodNode | methodNode methodClass ].
 	methodClass ifNil: [ ^ false ].
-	^ (self libgitRepositoryHandleAccessorsForClass: methodClass) anySatisfy: [ :accessor | accessor selector = aMessageNode selector ]
-]
-
-{ #category : 'accessing' }
-IceShouldHandleLibgitErrors >> libgitRepositoryHandleAccessorsForClass: aClass [
-
-	^ aClass allMethods
-		select:
-			[ :m | m pragmas anySatisfy: [ :p | p selector = IceLibgitRepository libgitRepositoryHandleAccessorPragmaSelector ] ]
+	method := methodClass lookupSelector: aMessageNode selector.
+	^ method isNotNil and: [ method hasPragmaNamed: IceLibgitRepository libgitRepositoryHandleAccessorPragmaSelector ]
 ]

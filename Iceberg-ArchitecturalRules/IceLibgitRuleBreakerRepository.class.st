@@ -41,6 +41,12 @@ IceLibgitRuleBreakerRepository >> testMethodAccessHandleThroughAccessorWithError
 ]
 
 { #category : 'tests' }
+IceLibgitRuleBreakerRepository >> testMethodAccessHandleThroughInheritedAccessor [
+
+	^ self repositoryHandle allBranches
+]
+
+{ #category : 'tests' }
 IceLibgitRuleBreakerRepository >> testMethodNotBreakingRule [
 
 	^ 1+1
