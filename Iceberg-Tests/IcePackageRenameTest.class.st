@@ -22,6 +22,19 @@ Class {
 	#tag : 'Changes'
 }
 
+{ #category : 'helpers' }
+IcePackageRenameTest >> commitPackageNotLoaded [
+	"Commit a second package, that has the new name and a class of its own, then unload it"
+
+	self class classInstaller make: [ :builder |
+		builder
+			name: #IcebergMockNotLoadedClass;
+			package: self newName ].
+	self workingCopy addPackageNamed: self newName.
+	repository commitWithMessage: 'Second package'.
+	self packageOrganizer removePackage: self newName
+]
+
 { #category : 'accessing' }
 IcePackageRenameTest >> newName [
 
@@ -62,8 +75,76 @@ IcePackageRenameTest >> tearDown [
 	repository ifNotNil: [
 		IceRepository unregisterRepository: repository ifAbsent: [  ].
 		factory tearDownWithRepository: repository ].
-	{ self oldName. self newName } do: [ :name | self packageOrganizer removePackage: name ].
+	{ self oldName. self newName. self temporaryName } do: [ :name | self packageOrganizer removePackage: name ].
 	super tearDown
+]
+
+{ #category : 'accessing' }
+IcePackageRenameTest >> temporaryName [
+
+	^ #IcebergMockTemporaryPackage
+]
+
+{ #category : 'tests' }
+IcePackageRenameTest >> testDiscardChangesDoesNotLoadAPackageRemovedFromTheRepository [
+
+	self commitPackageNotLoaded.
+	(self workingCopy packageNamed: self newName) remove.
+
+	repository discardChanges.
+
+	self deny: (self packageOrganizer hasPackage: self newName)
+]
+
+{ #category : 'tests' }
+IcePackageRenameTest >> testDiscardChangesKeepsAPackageRemovedFromTheRepository [
+	"The package can have moved to another repository: its code is no longer a change of this one"
+
+	| class |
+	class := self packageOrganizer environment at: #IcebergMockRenamedPackageClass.
+	(self workingCopy packageNamed: self oldName) remove.
+	class compile: 'newWork' classified: 'accessing'.
+
+	repository discardChanges.
+
+	self assert: (class includesSelector: #newWork)
+]
+
+{ #category : 'tests' }
+IcePackageRenameTest >> testDiscardChangesKeepsARenameAlreadyCommitted [
+
+	self rename: self oldName to: self newName.
+	repository commitWithMessage: 'Rename the package'.
+
+	repository discardChanges.
+
+	self assertCollection: self workingCopy packageNames hasSameElements: { self newName }.
+	self assert: (self packageOrganizer hasPackage: self newName).
+	self assertEmpty: repository workingCopyDiff
+]
+
+{ #category : 'tests' }
+IcePackageRenameTest >> testDiscardChangesUndoesSeveralRenames [
+	"The first package can take its name back only once the second one has freed it"
+
+	| class |
+	class := self packageOrganizer environment at: #IcebergMockRenamedPackageClass.
+	self class classInstaller make: [ :builder |
+		builder
+			name: #IcebergMockOtherClass;
+			package: self newName ].
+	self workingCopy addPackageNamed: self newName.
+	repository commitWithMessage: 'Second package'.
+	self rename: self oldName to: self temporaryName.
+	self rename: self newName to: self oldName.
+	self rename: self temporaryName to: self newName.
+	self assert: repository isModified.
+
+	repository discardChanges.
+
+	self assertCollection: self workingCopy packageNames hasSameElements: { self oldName. self newName }.
+	self assert: class package name equals: self oldName.
+	self assertEmpty: repository workingCopyDiff
 ]
 
 { #category : 'tests' }
@@ -79,6 +160,50 @@ IcePackageRenameTest >> testDiscardChangesUndoesTheRename [
 	self assert: class package name equals: self oldName.
 	self deny: (self packageOrganizer hasPackage: self newName).
 	self assertEmpty: repository workingCopyDiff
+]
+
+{ #category : 'tests' }
+IcePackageRenameTest >> testDiscardChangesUndoesTheRenameToTheNameOfAPackageNotLoaded [
+
+	| class |
+	class := self packageOrganizer environment at: #IcebergMockRenamedPackageClass.
+	self commitPackageNotLoaded.
+	self rename: self oldName to: self newName.
+
+	repository discardChanges.
+
+	self assertCollection: self workingCopy packageNames hasSameElements: { self oldName. self newName }.
+	self assert: class package name equals: self oldName.
+	self deny: (self packageOrganizer hasPackage: self newName).
+	self assertEmpty: repository workingCopyDiff
+]
+
+{ #category : 'tests' }
+IcePackageRenameTest >> testRenameBackFromTheNameOfAPackageNotLoadedListsBoth [
+
+	self commitPackageNotLoaded.
+
+	self rename: self oldName to: self newName.
+	self rename: self newName to: self oldName.
+
+	self assertCollection: self workingCopy packageNames hasSameElements: { self oldName. self newName }.
+	self deny: repository isModified.
+	self assertEmpty: repository workingCopyDiff
+]
+
+{ #category : 'tests' }
+IcePackageRenameTest >> testRenameBackInARepositoryThatOnlyListsTheNewName [
+	"The repository has a package with the new name, not loaded, and not the renamed one"
+
+	self commitPackageNotLoaded.
+	(self workingCopy packageNamed: self oldName) remove.
+
+	self rename: self oldName to: self newName.
+	self assert: repository isModified.
+
+	self rename: self newName to: self oldName.
+	self assertCollection: self workingCopy packageNames hasSameElements: { self newName }.
+	self deny: repository isModified
 ]
 
 { #category : 'tests' }
@@ -146,19 +271,20 @@ IcePackageRenameTest >> testRenameOfPackageOutOfTheRepositoryChangesNothing [
 ]
 
 { #category : 'tests' }
-IcePackageRenameTest >> testRenameToTheNameOfAPackageNotLoadedKeepsBoth [
-	"The repository has a package with the new name, which was not loaded: undoing the rename must not lose it"
+IcePackageRenameTest >> testRenameToTheNameOfAPackageNotLoadedTakesItsPlace [
+
+	self commitPackageNotLoaded.
 
 	self rename: self oldName to: self newName.
-	self workingCopy addPackageNamed: self oldName.
-	repository commitWithMessage: 'Both packages'.
+	self assertCollection: self workingCopy packageNames hasSameElements: { self newName }.
+	self assert: repository isModified.
 
-	self rename: self newName to: self oldName.
-	self assertCollection: self workingCopy packageNames hasSameElements: { self oldName. self newName }.
+	repository commitWithMessage: 'Rename the package'.
 
-	self rename: self oldName to: self newName.
-	self assertCollection: self workingCopy packageNames hasSameElements: { self oldName. self newName }.
-	self deny: repository isModified
+	self deny: (repository location / self oldName) exists.
+	self
+		assertCollection: (repository location / self newName) fileNames
+		hasSameElements: { 'package.st'. 'IcebergMockRenamedPackageClass.class.st' }
 ]
 
 { #category : 'accessing' }

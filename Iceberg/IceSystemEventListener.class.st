@@ -45,7 +45,7 @@ IceSystemEventListener class >> handlePackageChange: aPackageChange [
 IceSystemEventListener class >> handlePackageRenamed: aPackageRenamed [
 
 	IceRepository registry do: [ :repository |
-		(repository workingCopy notifyPackageRenamed: aPackageRenamed oldName to: aPackageRenamed newName) ifTrue: [
+		(repository workingCopy notifyPackageRenamed: aPackageRenamed) ifTrue: [
 			Iceberg announcer announce: (IceRepositoryModified for: repository) ] ]
 ]
 
