@@ -20,17 +20,28 @@ Class {
 		'mergeCommit',
 		'imageCommit',
 		'changesToWorkingCopyTree',
-		'sourceTree'
+		'sourceDiff'
 	],
 	#category : 'Iceberg-Changes',
 	#package : 'Iceberg',
 	#tag : 'Changes'
 }
 
+{ #category : 'private' }
+IceMerge >> bothSidesOf: aKey [
+	"Answer the keys of a class and of its class side, from the key of one of them."
+
+	| className |
+	className := aKey withoutSuffix: ' class'.
+	^ {
+		  className.
+		  (className , ' class') }
+]
+
 { #category : 'execution' }
 IceMerge >> calculateChanges [
 
-	| commonAncestor sourceDiff targetDiff |
+	| commonAncestor targetDiff |
 
 	mergeTree ifNotNil: [ ^ self ].
 
@@ -38,31 +49,48 @@ IceMerge >> calculateChanges [
 	sourceDiff := self sourceVersion diffTo: commonAncestor.
 	targetDiff := self targetVersion diffTo: commonAncestor.
 
-	sourceTree := sourceDiff mergedTree.
 	mergeTree := IceTreeMerger new merge: sourceDiff tree
 		into: targetDiff tree.
 	
 	changesToWorkingCopyTree := self isInverseMerge 
 		ifTrue: [  IceTreeMerger new merge: targetDiff tree into: sourceDiff tree ] 
 		ifFalse: [ mergeTree  ]
-	 
+]
+
+{ #category : 'private' }
+IceMerge >> changedPackages [
+
+	| packages |
+	packages := Set new.
+	self changedTrees do: [ :tree |
+		tree do: [ :operation |
+			operation definition isPackageDefinition ifTrue: [ packages add: (IcePackage named: operation definition name repository: repository) ] ] ].
+	^ packages
+]
+
+{ #category : 'private' }
+IceMerge >> changedTrees [
+	"The image can come from any of the two versions, so I need the changes of both.
+	The tree of the merge is not enough: for a class that the user kept, it no longer has the removals of the methods."
+
+	^ {
+		  self changesToWorkingCopyTree.
+		  sourceDiff tree }
 ]
 
 { #category : 'private' }
 IceMerge >> changesFromImageToHeadCommit [
-	"Answer the changes that give to the image, for each node of my tree, what the head commit has.
+	"Answer the changes that give to the image what the head commit has, for each node that one of the two versions changed.
 	I compare with the image and not with its commit, since the user can load other versions while resolving the conflicts."
 
-	| changes packages |
-	changes := self changesToWorkingCopyTree.
-	packages := OrderedCollection new.
-	changes do: [ :operation | operation definition isPackageDefinition ifTrue: [ packages add: (IcePackage named: operation definition name repository: repository) ] ].
-
+	| trees |
+	trees := self changedTrees.
 	^ (IceDiff new
 		   sourceVersion: self headCommit;
 		   targetVersion: repository workingCopy;
-		   buildForPackages: packages;
-		   tree) selectNodes: [ :node | changes resolve: node path ifPresent: [ :operation | true ] ifAbsent: [ false ] ]
+		   buildForPackages: self changedPackages;
+		   tree) selectNodes: [ :node |
+		  trees anySatisfy: [ :each | each resolve: node path ifPresent: [ :operation | true ] ifAbsent: [ false ] ] ]
 ]
 
 { #category : 'accessing' }
@@ -74,7 +102,8 @@ IceMerge >> changesToWorkingCopyTree [
 
 { #category : 'private' }
 IceMerge >> complete: aNode with: sourceNodes [
-	"Add the nodes that did not change, and forget the removals that nobody chose."
+	"Add the nodes that did not change, and forget the removals that nobody chose.
+	A class completes its class side, then its package comes here again: a forgotten removal must not come back."
 
 	sourceNodes do: [ :each |
 		(aNode includesKey: each key)
@@ -82,24 +111,24 @@ IceMerge >> complete: aNode with: sourceNodes [
 				| child |
 				child := aNode / each key.
 				(child value isResolved not and: [ child value chosenOperation isRemoval ]) ifTrue: [ aNode removeChild: child ] ]
-			ifFalse: [ aNode addNode: (each collect: [ :operation | IceNonConflictingOperation operation: operation ]) ] ]
+			ifFalse: [ each value isRemoval ifFalse: [ aNode addNode: (each collect: [ :operation | IceNonConflictingOperation operation: operation ]) ] ] ]
 ]
 
 { #category : 'private' }
-IceMerge >> completeKeptClassesOf: aNode from: aSourceNode [
-	"When one version removed a class or a trait and the user kept it, keep all of it. What the other version did not change in it is no conflict, so the user could not choose it.
+IceMerge >> completeKeptDefinitionsOf: aNode from: aSourceNode [
+	"When one version removed a package, a class or a trait and the user kept it, keep all of it. What the other version did not change in it is no conflict, so the user could not choose it.
 	aSourceNode is the same node in the changes of the source version, with also the definitions that did not change."
 
 	aNode children do: [ :child |
 		| sourceChild |
 		sourceChild := aSourceNode / child key.
-		self completeKeptClassesOf: child from: sourceChild.
-		(self isClassKeptOverRemoval: child value) ifTrue: [
-			| className bothSides |
-			className := child definition asMCDefinition className.
-			bothSides := { className. className , ' class' }.
-			self complete: child with: sourceChild children.
-			self complete: aNode with: (aSourceNode children select: [ :each | bothSides includes: each key ]) ] ]
+		self completeKeptDefinitionsOf: child from: sourceChild.
+		(self isKeptOverRemoval: child value) ifTrue: [
+			child definition isPackageDefinition
+				ifTrue: [ self complete: child with: (sourceChild children reject: [ :each | self isRemovalChosenForClassOf: each key in: child ]) ]
+				ifFalse: [
+					self complete: child with: sourceChild children.
+					self complete: aNode with: (aSourceNode children select: [ :each | (self bothSidesOf: child key) includes: each key ]) ] ] ]
 ]
 
 { #category : 'enumerating' }
@@ -153,14 +182,6 @@ IceMerge >> isAlreadyMerged [
 	^ mergeCommit isAncestorOf: self leftCommit
 ]
 
-{ #category : 'private' }
-IceMerge >> isClassKeptOverRemoval: anOperation [
-
-	(anOperation isConflict and: [ anOperation isResolved ]) ifFalse: [ ^ false ].
-	(anOperation definition isClassDefinition or: [ anOperation definition isTraitDefinition ]) ifFalse: [ ^ false ].
-	^ (anOperation leftOperation isRemoval or: [ anOperation rightOperation isRemoval ]) and: [ anOperation chosenOperation isRemoval not ]
-]
-
 { #category : 'testing' }
 IceMerge >> isEmpty [
 	
@@ -181,11 +202,31 @@ IceMerge >> isInverseMerge [
 	^ self imageCommit = mergeCommit
 ]
 
+{ #category : 'private' }
+IceMerge >> isKeptOverRemoval: anOperation [
+
+	| definition |
+	(anOperation isConflict and: [ anOperation isResolved ]) ifFalse: [ ^ false ].
+	definition := anOperation definition.
+	(definition isPackageDefinition or: [ definition isClassDefinition or: [ definition isTraitDefinition ] ]) ifFalse: [ ^ false ].
+	^ (anOperation leftOperation isRemoval or: [ anOperation rightOperation isRemoval ]) and: [ anOperation chosenOperation isRemoval not ]
+]
+
 { #category : 'testing' }
 IceMerge >> isMerged [
 	
 	^ mergeTree allSatisfy: [ :operation |
 		operation isConflict not or: [ operation isResolved ] ]
+]
+
+{ #category : 'private' }
+IceMerge >> isRemovalChosenForClassOf: aKey in: aPackageNode [
+
+	^ (self bothSidesOf: aKey) anySatisfy: [ :each |
+		  (aPackageNode includesKey: each) and: [
+			  | operation |
+			  operation := (aPackageNode / each) value.
+			  operation isResolved and: [ operation chosenOperation isRemoval ] ] ]
 ]
 
 { #category : 'accessing' }
@@ -238,7 +279,7 @@ IceMerge >> resolveConflicts [
 				signal: 'Merging ' , mergeCommit description , ' into ' , self leftCommit description.
 			resolved
 				ifFalse: [ IceMergeAborted signal ].
-			self completeKeptClassesOf: mergeTree from: sourceTree ]
+			self completeKeptDefinitionsOf: mergeTree from: sourceDiff mergedTree ]
 ]
 
 { #category : 'accessing' }
@@ -302,6 +343,12 @@ IceMerge >> treeToShow [
 	^ self changesToWorkingCopyTree
 ]
 
+{ #category : 'private' }
+IceMerge >> unloadPackagesRemovedFromHeadCommit [
+
+	self changedPackages do: [ :package | (self headCommit includesPackageNamed: package name) ifFalse: [ repository workingCopy unloadPackage: package ] ]
+]
+
 { #category : 'accessing' }
 IceMerge >> unresolvedConflictCount [
 
@@ -342,6 +389,8 @@ IceMerge >> updateWorkingCopy [
 	A new merge commit has the choices of the user, so the image gets the changes from this commit."
 	repository workingCopy loadChangesInWorkingCopy: (self headCommit = mergeCommit
 			 ifTrue: [ self changesToWorkingCopyTree ]
-			 ifFalse: [ self changesFromImageToHeadCommit ]).
+			 ifFalse: [
+				 self unloadPackagesRemovedFromHeadCommit.
+				 self changesFromImageToHeadCommit ]).
 	repository workingCopy refreshDirtyPackages
 ]

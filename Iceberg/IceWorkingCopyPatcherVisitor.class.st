@@ -28,7 +28,9 @@ IceWorkingCopyPatcherVisitor >> initialize [
 
 { #category : 'loading' }
 IceWorkingCopyPatcherVisitor >> load [
-	loader load
+	loader
+		unloadClassesOfAnotherKind;
+		load
 ]
 
 { #category : 'actions' }
