@@ -74,15 +74,18 @@ IceMergeTest >> assertPackageIsRemovedIn: aCommit [
 
 { #category : 'asserting' }
 IceMergeTest >> assertWorkingCopyIsAt: aCommit [
-	"The image and the files have what the commit has."
+	"The image and the files have what the commit has. The files can have other line endings than the commit, since git converts them on Windows."
 
 	| committedDirectory directory |
-	self assert: (self definitionsIn: (MCPackage named: self packageName1) snapshot) equals: (self definitionsIn: (aCommit snapshotFor: (self repository packageNamed: self packageName1))).
+	self
+		assert: (self definitionsIn: (MCPackage named: self packageName1) snapshot)
+		equals: (self definitionsIn: (aCommit snapshotFor: (self repository packageNamed: self packageName1))).
 
 	committedDirectory := aCommit fileSystem / self packageName1.
 	directory := self repository location / self packageName1.
 	self assertCollection: directory childNames hasSameElements: committedDirectory childNames.
-	directory files do: [ :file | self assert: file contents equals: (committedDirectory / file basename) contents ].
+	directory files do: [ :file |
+		self assert: file contents withUnixLineEndings equals: (committedDirectory / file basename) contents withUnixLineEndings ].
 
 	(self workingCopy packageNamed: self packageName1) beDirty.
 	self workingCopy refreshDirtyPackages.
