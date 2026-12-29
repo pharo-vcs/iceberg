@@ -631,6 +631,13 @@ IceRepository >> isCloneOfUrl: aString [
 	^ self origin referencesSameRemoteLocationAs: remote
 ]
 
+{ #category : 'testing' }
+IceRepository >> isMissing [
+	"Answer whether my files cannot be found, so nothing can be read from me"
+
+	^ false
+]
+
 { #category : 'API - packages' }
 IceRepository >> isModified [
 	"Returns true if a package in the working copy has modifications"
