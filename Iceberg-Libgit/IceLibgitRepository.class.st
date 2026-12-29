@@ -310,8 +310,7 @@ IceLibgitRepository >> checkoutFilesOf: anIceGitCommit strategy: aCheckoutStrate
 	"Do as git checkout does: keep the changes that are not committed, and refuse, before a file changes, when the commit changes the same files."
 
 	| progress |
-	self refuseToOverwriteStagedFilesWith: anIceGitCommit.
-	self refuseToReplaceChangedDirectoriesWith: anIceGitCommit.
+	self refuseToLoseChangesWith: anIceGitCommit.
 	"Need to keep the reference, if not it is garbage collected. As the options are only passed to a FFI call"
 	progress := IceGitCheckoutProgress new.
 	self handleLibgitError: [
@@ -463,16 +462,27 @@ IceLibgitRepository >> description [
 ]
 
 { #category : 'private - libgit' }
+IceLibgitRepository >> directoriesOf: paths [
+	"All the directories that hold paths, up to the root"
+
+	| directories |
+	directories := Set new.
+	paths do: [ :path |
+		path withIndexDo: [ :character :position | character = $/ ifTrue: [ directories add: (path first: position - 1) ] ] ].
+	^ directories
+]
+
+{ #category : 'private - libgit' }
 IceLibgitRepository >> directoriesWithUncommittedChanges [
 	"Untracked and ignored files count too."
 
 	self handleLibgitError: [
-		| directories |
-		directories := Set new.
+		| paths |
+		paths := OrderedCollection new.
 		self repositoryHandle index allFilesStatusDo: [ :path :status :payload |
-			path withIndexDo: [ :character :position | character = $/ ifTrue: [ directories add: (path first: position - 1) ] ].
+			paths add: path.
 			0 ].
-		^ directories ]
+		^ self directoriesOf: paths ]
 ]
 
 { #category : 'API - packages' }
@@ -820,40 +830,51 @@ IceLibgitRepository >> readerClass [
 ]
 
 { #category : 'private - libgit' }
-IceLibgitRepository >> refuseToOverwriteStagedFilesWith: anIceGitCommit [
-	"The safe checkout of libgit only compares the commit with the files on the disk. A staged change that is not on the disk any more would be lost."
+IceLibgitRepository >> refuseToLoseChangesWith: anIceGitCommit [
+	"The safe checkout of libgit only compares the commit with the files on the disk, and it does not look into a directory that becomes a file."
 
 	self handleLibgitError: [
-		| gitIndex head target stagedOver conflicts |
-		self repositoryHandle isUnborn ifTrue: [ ^ self ].
-		gitIndex := self repositoryHandle index
-			            refresh;
-			            yourself.
-		head := self headCommit libgitCommit tree.
+		| head target changed staged directories |
 		target := anIceGitCommit libgitCommit tree.
-		stagedOver := [ :tree |
-		              ((LGitDiff of: self repositoryHandle)
-			               diffTree: tree toIndex: gitIndex;
-			               yourself) files ].
-		conflicts := ((stagedOver value: head) intersection: (stagedOver value: target)) intersection: (head diffTo: target) files.
-		conflicts ifNotEmpty: [ IceCheckoutConflictError signal: 'The checkout would overwrite staged changes of ' , (', ' join: conflicts sorted) ] ]
+		self repositoryHandle isUnborn ifTrue: [ ^ self refuseToReplaceDirectories: self directoriesWithUncommittedChanges with: target ].
+		head := self headCommit libgitCommit tree.
+		changed := (head diffTo: target) files.
+		changed ifEmpty: [ ^ self ].
+		staged := self stagedFilesSince: head.
+		self refuseToOverwriteStagedFiles: (changed intersection: staged) with: target.
+		directories := self directoriesOf: (changed union: staged).
+		self
+			refuseToReplaceDirectories:
+			(changed select: [ :each | (directories includes: each) or: [ (self location / each) isDirectory ] ])
+			with: target ]
 ]
 
 { #category : 'private - libgit' }
-IceLibgitRepository >> refuseToReplaceChangedDirectoriesWith: anIceGitCommit [
-	"When a directory becomes a file, the safe checkout of libgit deletes the untracked files and the staged changes it holds, or fails after it changed other files."
+IceLibgitRepository >> refuseToOverwriteStagedFiles: paths with: aTree [
+	"A staged change that is not on the disk any more would be lost. It can be the same as in aTree."
+
+	| conflicts |
+	paths ifEmpty: [ ^ self ].
+	conflicts := paths intersection: (self stagedFilesSince: aTree).
+	conflicts ifNotEmpty: [
+		IceCheckoutConflictError signal: 'The checkout would overwrite staged changes of ' , (', ' join: conflicts sorted) ]
+]
+
+{ #category : 'private - libgit' }
+IceLibgitRepository >> refuseToReplaceDirectories: paths with: aTree [
+	"When a directory becomes a file, the safe checkout of libgit deletes the untracked files and the staged changes it holds, or fails after it changed other files. The status reads the whole work tree, so ask for it only when aTree has a file in the place of a directory."
 
 	self handleLibgitError: [
-		| target directories conflicts |
-		target := anIceGitCommit libgitCommit tree.
-		directories := self directoriesWithUncommittedChanges.
-		self repositoryHandle isUnborn ifFalse: [ directories := directories intersection: (self headCommit libgitCommit tree diffTo: target) files ].
-		conflicts := directories select: [ :each |
-			             (target entryByPath: each ifAbsent: [ nil ])
-				             ifNil: [ false ]
-				             ifNotNil: [ :entry | entry type = LGitObjectTypeEnum git_obj_blob ] ].
+		| replaced conflicts |
+		replaced := paths select: [ :each |
+			            (aTree entryByPath: each ifAbsent: [ nil ])
+				            ifNil: [ false ]
+				            ifNotNil: [ :entry | entry type = LGitObjectTypeEnum git_obj_blob ] ].
+		replaced ifEmpty: [ ^ self ].
+		conflicts := replaced intersection: self directoriesWithUncommittedChanges.
 		conflicts ifNotEmpty: [
-			IceCheckoutConflictError signal: 'The checkout would lose changes in directories that become files: ' , (', ' join: conflicts sorted) ] ]
+			IceCheckoutConflictError signal:
+				'The checkout would lose changes in directories that become files: ' , (', ' join: conflicts sorted) ] ]
 ]
 
 { #category : 'private - remotes' }
@@ -963,6 +984,19 @@ IceLibgitRepository >> setHead: anIceGitCommitish [
 			ifTrue: [ self repositoryHandle setHead: (self repositoryHandle lookupLocalBranch: anIceGitCommitish gitRef) ]
 			ifFalse: [ self repositoryHandle setHeadDetached: anIceGitCommitish commit libgitCommit ].
 		self repositoryHandle cleanUpState ]
+]
+
+{ #category : 'private - libgit' }
+IceLibgitRepository >> stagedFilesSince: aTree [
+
+	self handleLibgitError: [
+		| gitIndex |
+		gitIndex := self repositoryHandle index
+			            refresh;
+			            yourself.
+		^ ((LGitDiff of: self repositoryHandle)
+			   diffTree: aTree toIndex: gitIndex;
+			   yourself) files ]
 ]
 
 { #category : 'API - accessing' }
