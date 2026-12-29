@@ -12,6 +12,24 @@ IceMultiplePackageRepositoryTest class >> isAbstract [
 	^ self == IceMultiplePackageRepositoryTest
 ]
 
+{ #category : 'utilities' }
+IceMultiplePackageRepositoryTest >> assertKeepsAnAddedPackage: aCheckoutStrategy [
+
+	| commit |
+	commit := self repository headCommit.
+	self workingCopy createClass: 'IceGeneratedClassForTesting' inPackage: self packageName1 asSymbol.
+	self repository commitWithMessage: 'Add a class'.
+	self workingCopy addPackageNamed: 'IceMockPackage3'.
+	self workingCopy createClass: 'IceAnotherGeneratedClassForTesting' inPackage: #IceMockPackage3.
+
+	commit checkout: aCheckoutStrategy.
+
+	self assert: self workingCopy referenceCommit equals: commit.
+	self assertClassExists: 'IceAnotherGeneratedClassForTesting'.
+	self assert: self workingCopy packages size equals: 3.
+	self assertCollection: (self workingCopy modifiedPackages collect: #name) hasSameElements: #( 'IceMockPackage3' )
+]
+
 { #category : 'tests - commit' }
 IceMultiplePackageRepositoryTest >> testAdoptCommitChangesWorkingCopyCommit [
 
@@ -99,15 +117,13 @@ IceMultiplePackageRepositoryTest >> testAdoptCommitMarksPackagesAsDirty [
 { #category : 'tests - checkout' }
 IceMultiplePackageRepositoryTest >> testCheckoutAllPackagesKeepsAnAddedPackage [
 
-	| commit |
-	commit := self repository headCommit.
-	self workingCopy createClass: 'IceGeneratedClassForTesting' inPackage: self packageName1 asSymbol.
-	self repository commitWithMessage: 'Add a class'.
-	self workingCopy addPackageNamed: 'IceMockPackage3'.
+	self assertKeepsAnAddedPackage: IceCheckoutAllPackages new
+]
 
-	commit checkoutAllPackages.
+{ #category : 'tests - checkout' }
+IceMultiplePackageRepositoryTest >> testCheckoutAlreadyLoadedPackagesKeepsAnAddedPackage [
 
-	self assertCollection: (self workingCopy modifiedPackages collect: #name) hasSameElements: #( 'IceMockPackage3' )
+	self assertKeepsAnAddedPackage: IceCheckoutAlreadyLoadedPackages new
 ]
 
 { #category : 'tests - checkout' }
@@ -288,6 +304,14 @@ IceMultiplePackageRepositoryTest >> testCheckoutRepositoryDoesNotLeaveDetachedHe
 	self deny: self  repository head isDetached
 ]
 
+{ #category : 'tests - checkout' }
+IceMultiplePackageRepositoryTest >> testCheckoutSelectedPackagesKeepsAnAddedPackage [
+
+	self assertKeepsAnAddedPackage: (IceCheckoutSelectedPackages new
+		 packages: { self packageName1 };
+		 yourself)
+]
+
 { #category : 'tests - commit' }
 IceMultiplePackageRepositoryTest >> testCommitModificationsCreatesNewCommit [
 
@@ -331,6 +355,7 @@ IceMultiplePackageRepositoryTest >> testCommitOfAnotherChangeKeepsAnAddedPackage
 		withMessage: 'Add a class'.
 
 	self deny: (self repository headCommit includesPackageNamed: 'IceMockPackage3').
+	self assert: self workingCopy packages size equals: 3.
 	self assertCollection: self workingCopy packageNames hasSameElements: {
 		self packageName1.
 		self packageName2.

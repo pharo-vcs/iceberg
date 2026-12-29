@@ -27,5 +27,5 @@ IceCheckoutAllPackages >> checkoutOn: anIceWorkingCopy [
 
 	anIceWorkingCopy referenceCommit: committish commit.
 	self repository setHead: committish.
-	anIceWorkingCopy markAsCleanPackagesThat: [ :each | committish commit includesPackageNamed: each name ].
+	self markCommittedPackagesAsCleanIn: anIceWorkingCopy.
 ]

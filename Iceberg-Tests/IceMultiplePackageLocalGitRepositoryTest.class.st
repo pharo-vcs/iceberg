@@ -197,3 +197,23 @@ IceMultiplePackageLocalGitRepositoryTest >> testCreateBranchRefusesToOverwriteAn
 		'other' }.
 	self assert: (self repository location / 'changed') contents equals: 'edited'
 ]
+
+{ #category : 'tests - commit' }
+IceMultiplePackageLocalGitRepositoryTest >> testPackageIsNotAddedSinceACommitMissingFromClone [
+
+	| commit missing |
+	commit := self repository headCommit.
+	missing := commit copy
+		           id: '1234567890123456789012345678901234567890';
+		           yourself.
+
+	self assert: (self workingCopy isPackageNamed: 'IceMockPackage3' addedSince: { commit }).
+	self deny: (self workingCopy isPackageNamed: 'IceMockPackage3' addedSince: { missing }).
+
+	"An error in a commit of the clone is not a missing commit"
+	(commit class newAnonymousSubclass
+		 compile: 'includesPackageNamed: aName ^ NotFound signal: aName';
+		 yourself) adoptInstance: missing.
+	missing id: commit id.
+	self should: [ self workingCopy isPackageNamed: 'IceMockPackage3' addedSince: { missing } ] raise: NotFound
+]

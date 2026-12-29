@@ -137,6 +137,20 @@ IceDiff >> copyWithOnly: aCollection [
 		  yourself
 ]
 
+{ #category : 'copying' }
+IceDiff >> copyWithoutPackagesNamed: names [
+
+	| copy |
+	copy := self class new
+		        sourceVersion: source;
+		        targetVersion: target;
+		        diffTree: (tree select: [ :operation | operation hasChanges ]);
+		        yourself.
+	(copy packages select: [ :each | names includes: each key ]) do: [ :each | copy codeSubdirectoryNode removeChild: each ].
+	"A directory that has no other change goes too"
+	^ copy diffTree: (copy tree select: [ :operation | operation hasChanges ])
+]
+
 { #category : 'accessing' }
 IceDiff >> description [
 	

@@ -23,7 +23,9 @@ Class {
 { #category : 'accessing' }
 IceTipCheckoutModel >> calculateDiff [
 
-	^ commitish entity diffTo: self repository workingCopy
+	^ (IceCheckoutAlreadyLoadedPackages new
+		   committish: self commitish;
+		   yourself) diffToLoad
 ]
 
 { #category : 'actions' }

@@ -618,6 +618,7 @@ IceMergeTest >> testMergeKeepsAnAddedPackage [
 	self workingCopy mergeCommit: mergeCommit.
 
 	self assert: self repository headCommit isMergeCommit.
+	self assert: self workingCopy packages size equals: 2.
 	self assertCollection: self workingCopy packageNames hasSameElements: {
 		self packageName1.
 		self packageName2 }.

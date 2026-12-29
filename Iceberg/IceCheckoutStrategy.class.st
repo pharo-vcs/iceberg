@@ -72,10 +72,26 @@ IceCheckoutStrategy >> diff: anIceDiff [
 	diff := anIceDiff
 ]
 
+{ #category : 'accessing' }
+IceCheckoutStrategy >> diffToLoad [
+	"My diff has a package that is not committed yet as a removed one, but it must stay in the image"
+
+	| added |
+	added := self workingCopy addedPackages reject: [ :each | committish commit includesPackageNamed: each name ].
+	added ifEmpty: [ ^ self diff ].
+	^ self diff copyWithoutPackagesNamed: (added collect: [ :each | each name ])
+]
+
 { #category : 'testing' }
 IceCheckoutStrategy >> isLoadAlreadyLoadedStrategy [
 	
 	^ false
+]
+
+{ #category : 'checkout' }
+IceCheckoutStrategy >> markCommittedPackagesAsCleanIn: anIceWorkingCopy [
+
+	anIceWorkingCopy markAsCleanPackagesThat: [ :each | committish commit includesPackageNamed: each name ]
 ]
 
 { #category : 'accessing' }

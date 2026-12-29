@@ -134,6 +134,25 @@ IceWorkingCopy >> addPackages: aCollection [
 	aCollection keysDo: [ :each | self addPackageNamed: each ]
 ]
 
+{ #category : 'API - packages' }
+IceWorkingCopy >> addedPackages [
+	"The packages of the image that are not committed yet"
+
+	^ self addedPackagesIn: self modifiedPackages renamed: self renamedPackages since: self workingCopyState referenceCommits
+]
+
+{ #category : 'private - packages' }
+IceWorkingCopy >> addedPackagesIn: aCollection renamed: renames since: commits [
+
+	^ aCollection select: [ :each |
+		  | oldName |
+		  oldName := renames
+			             detect: [ :renamed | renamed name = each name ]
+			             ifFound: [ :renamed | renamed oldName ]
+			             ifNone: [ each name ].
+		  self isPackageNamed: oldName addedSince: commits ]
+]
+
 { #category : 'accessing' }
 IceWorkingCopy >> adoptCommit: aCommit [
 
@@ -459,9 +478,9 @@ IceWorkingCopy >> isModified [
 IceWorkingCopy >> isPackageNamed: aName addedSince: commits [
 	"A package of my list that none of my commits holds is not committed yet. A commit that is not in the repository cannot tell."
 
-	^ [ commits noneSatisfy: [ :each | each isUnknownCommit or: [ each includesPackageNamed: aName ] ] ]
-		  on: NotFound
-		  do: [ false ]
+	^ commits noneSatisfy: [ :each |
+		  each isUnknownCommit or: [
+			  each isNoCommit not and: [ (repository includesCommit: each) not or: [ each includesPackageNamed: aName ] ] ] ]
 ]
 
 { #category : 'testing' }
@@ -724,13 +743,8 @@ IceWorkingCopy >> referenceCommit: aCommit [
 	oldRenames := self renamedPackages.
 	referenceCommit := aCommit.
 	self refreshProjectFromRepository.
-	(oldPackages \ self packages) do: [ :each |
-		| oldName |
-		oldName := oldRenames
-			           detect: [ :renamed | renamed name = each name ]
-			           ifFound: [ :renamed | renamed oldName ]
-			           ifNone: [ each name ].
-		(self isPackageNamed: oldName addedSince: oldCommits) ifTrue: [ self basicAddPackage: each ] ]
+	(self addedPackagesIn: oldPackages \ self packages renamed: oldRenames since: oldCommits) do: [ :each |
+		self basicAddPackage: each ]
 ]
 
 { #category : 'API - commits' }

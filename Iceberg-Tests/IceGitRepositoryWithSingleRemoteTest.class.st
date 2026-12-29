@@ -32,6 +32,7 @@ IceGitRepositoryWithSingleRemoteTest >> testPullKeepsAnAddedPackage [
 	self repository pullFrom: self remote.
 
 	self assert: self repository headCommit equals: self remoteRepository headCommit.
+	self assert: self workingCopy packages size equals: 2.
 	self assertCollection: self workingCopy packageNames hasSameElements: {
 		self packageName1.
 		self packageName2 }.
