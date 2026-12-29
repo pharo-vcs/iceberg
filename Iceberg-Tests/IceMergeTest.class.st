@@ -767,6 +767,7 @@ IceMergeTest >> testMergeClassReplacedByTraitWithItsSubclass [
 	"The incoming version makes the subclass a user of the trait, so nothing keeps the old class.
 	The subclass and its instances keep their values."
 
+	<ignoreNotImplementedSelectors: #( added shared )>
 	| commits instance |
 	commits := self
 		           commitBase: [
@@ -1206,6 +1207,7 @@ IceMergeTest >> testMergeTraitReplacedByClassKeepsUserOfAnotherPackage [
 { #category : 'tests - merge resolution' }
 IceMergeTest >> testMergeTraitReplacedByClassWithItsUser [
 
+	<ignoreNotImplementedSelectors: #( added )>
 	| commits instance |
 	commits := self
 		           commitBase: [
