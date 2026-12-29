@@ -26,5 +26,7 @@ IceTipBrowseRepositoryPackageVersionCommand class >> defaultName [
 { #category : 'executing' }
 IceTipBrowseRepositoryPackageVersionCommand >> execute [
 
+	self packageModel isInCurrentCommit ifFalse: [
+		^ self inform: ('The package {1} is not in the current commit: there is no version to browse.' format: { self packageModel packageName }) ].
 	self packageModel browseRepositoryVersion
 ]

@@ -307,6 +307,15 @@ IceSnapshotBrowserTest >> testNoSelection [
 ]
 
 { #category : 'tests' }
+IceSnapshotBrowserTest >> testOpenOnEmptySnapshot [
+
+	model := IceSnapshotBrowser forSnapshot: MCSnapshot empty.
+	[
+	model open.
+	self assert: model window title equals: 'Snapshot Browser' ] ensure: [ model withWindowDo: #close ]
+]
+
+{ #category : 'tests' }
 IceSnapshotBrowserTest >> testProtocolIsCleared [
 
 	self clickOnListItem: self mockCategoryName.
@@ -334,6 +343,12 @@ IceSnapshotBrowserTest >> testProtocolSelected [
 IceSnapshotBrowserTest >> testSwitchClassButton [
 
 	self deny: (self findButtonWithLabel: 'Class') isNil.
+]
+
+{ #category : 'tests' }
+IceSnapshotBrowserTest >> testWindowTitleHasPackageName [
+
+	self assert: model windowTitle equals: 'Snapshot Browser for: ' , self mockCategoryName
 ]
 
 { #category : 'accessing - presenters' }
