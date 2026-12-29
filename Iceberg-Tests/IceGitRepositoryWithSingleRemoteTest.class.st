@@ -13,6 +13,15 @@ IceGitRepositoryWithSingleRemoteTest >> newFixture [
 ]
 
 { #category : 'tests' }
+IceGitRepositoryWithSingleRemoteTest >> testPullFromUnbornBranchWritesTheFiles [
+
+	self repository pullFrom: self remote.
+
+	self assert: self repository headCommit equals: self remoteRepository headCommit.
+	self deny: self repository hasUncommittedFileChanges
+]
+
+{ #category : 'tests' }
 IceGitRepositoryWithSingleRemoteTest >> testPullKeepsAnAddedPackage [
 
 	self repository pullFrom: self remote.

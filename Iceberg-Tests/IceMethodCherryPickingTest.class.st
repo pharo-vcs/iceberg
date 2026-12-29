@@ -71,6 +71,8 @@ IceMethodCherryPickingTest >> testAddMethodInCommitChangingModeOfFile [
 	self repository workingCopy createMethod: 'm1 ^42' inClass: 'TestClass'.
 	storeModes value: 2.
 	commitToCherryPick := self repository commitWithMessage: 'Adding method and changing modes'.
+	"Have git write the modes to the disk, where the old ones are changes that are not committed."
+	self repository branch commit: commitToCherryPick.
 	modes do: [ :each |
 		self assert: (commitToCherryPick entryByPath: each key) fileMode value equals: each value last ].
 

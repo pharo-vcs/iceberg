@@ -48,6 +48,12 @@ IceCheckoutStrategy >> commitish: aCommittish [
 ]
 
 { #category : 'accessing' }
+IceCheckoutStrategy >> committish [
+
+	^ committish
+]
+
+{ #category : 'accessing' }
 IceCheckoutStrategy >> committish: aCommittish [
 	
 	committish := aCommittish

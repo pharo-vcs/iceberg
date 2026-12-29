@@ -19,7 +19,7 @@ IceGitMergeTest >> assertFile: aString hasContents: contents mode: anInteger [
 IceGitMergeTest >> commitFile: aString contents: contents mode: anInteger [
 	"Give the mode to the index, because the disk does not have the mode of a symbolic link, nor any mode on Windows."
 
-	| path fileRef |
+	| path fileRef commit |
 	path := Path from: aString.
 	fileRef := self repository location resolve: path.
 	fileRef parent ensureCreateDirectory.
@@ -29,7 +29,10 @@ IceGitMergeTest >> commitFile: aString contents: contents mode: anInteger [
 	self repository index
 		addPath: path;
 		storeMode: anInteger ofPath: path.
-	^ self repository commitWithMessage: 'Change ' , aString
+	commit := self repository commitWithMessage: 'Change ' , aString.
+	"Have git write the mode to the disk, where the old one is a change that is not committed."
+	self repository branch commit: commit.
+	^ commit
 ]
 
 { #category : 'utilities' }
