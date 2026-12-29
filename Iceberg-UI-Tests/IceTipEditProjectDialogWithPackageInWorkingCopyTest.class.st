@@ -15,6 +15,17 @@ Class {
 	#tag : 'Dialogs'
 }
 
+{ #category : 'asserting' }
+IceTipEditProjectDialogWithPackageInWorkingCopyTest >> assertAcceptKeepsTheFiletreePackage [
+
+	self openOn: self repository project.
+	self assert: dialog selectedFileFormat equals: IceLibgitFiletreeWriter.
+	dialog accept.
+
+	self assert: self repository properties fileFormat equals: IceLibgitFiletreeWriter.
+	self assertCollection: self workingCopy packageNames hasSameElements: #( 'IceMockPackage3' )
+]
+
 { #category : 'running' }
 IceTipEditProjectDialogWithPackageInWorkingCopyTest >> commitCodeIn: aString [
 
@@ -25,9 +36,35 @@ IceTipEditProjectDialogWithPackageInWorkingCopyTest >> commitCodeIn: aString [
 ]
 
 { #category : 'running' }
+IceTipEditProjectDialogWithPackageInWorkingCopyTest >> commitFiletreeCodeIn: aString [
+
+	self repository properties fileFormat: IceLibgitFiletreeWriter.
+	self workingCopy addPackageNamed: 'IceMockPackage3'.
+	self commitCodeIn: aString
+]
+
+{ #category : 'running' }
 IceTipEditProjectDialogWithPackageInWorkingCopyTest >> newFixture [
 
 	^ IceCleanWorkingCopyFixture inGit
+]
+
+{ #category : 'tests' }
+IceTipEditProjectDialogWithPackageInWorkingCopyTest >> testAcceptKeepsTheFormatOfAMissingCodeDirectory [
+
+	self commitFiletreeCodeIn: 'code'.
+	(self repository location / 'code') ensureDeleteAll.
+
+	self assertAcceptKeepsTheFiletreePackage
+]
+
+{ #category : 'tests' }
+IceTipEditProjectDialogWithPackageInWorkingCopyTest >> testAcceptKeepsTheFormatOfCodeAtTheRoot [
+	"The root also has the directory of Git and those of other packages, which the disk may list first"
+
+	self commitFiletreeCodeIn: ''.
+
+	self assertAcceptKeepsTheFiletreePackage
 ]
 
 { #category : 'tests' }
@@ -76,6 +113,20 @@ IceTipEditProjectDialogWithPackageInWorkingCopyTest >> testMissingCodeDirectoryI
 ]
 
 { #category : 'tests' }
+IceTipEditProjectDialogWithPackageInWorkingCopyTest >> testSelectingADirectoryGuessesItsFormat [
+
+	self commitFiletreeCodeIn: 'code'.
+	(self repository location / 'tonel' / 'Package') ensureCreateDirectory.
+	(self repository location / 'tonel' / 'Package' / 'package.st') ensureCreateFile.
+	self openOn: self repository project.
+	dialog expandAndSelect: (RelativePath with: 'tonel').
+	self assert: dialog selectedFileFormat equals: IceLibgitTonelWriter.
+	dialog createNewDirectory: 'empty'.
+
+	self assert: dialog selectedFileFormat equals: IceLibgitFiletreeWriter
+]
+
+{ #category : 'tests' }
 IceTipEditProjectDialogWithPackageInWorkingCopyTest >> testSelectsTheCodeDirectory [
 
 	#( 'src' 'code' 'code/pharo' ) do: [ :each |
@@ -91,4 +142,16 @@ IceTipEditProjectDialogWithPackageInWorkingCopyTest >> testSelectsTheRootWhenItH
 	self openOn: self repository project.
 
 	self assertSelected: ''
+]
+
+{ #category : 'tests' }
+IceTipEditProjectDialogWithPackageInWorkingCopyTest >> testWithoutProjectFileProposesTheDefaultFormat [
+
+	self workingCopy project: self repository newUnbornProject.
+	self repository commitWithMessage: 'Remove the project file'.
+	self workingCopy refreshProjectFromRepository.
+	self openOn: (IceBasicProject onRepository: self repository).
+
+	self assertSelected: 'src'.
+	self assert: dialog selectedFileFormat equals: IceLibgitRepository defaultFileFormat
 ]

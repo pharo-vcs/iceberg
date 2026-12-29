@@ -15,7 +15,7 @@ I show the directories of the repository on disk, not those of a commit, because
 - **missingDirectories** (`OrderedCollection` of `FileReference`): the source directory of the project and its parents, when they are not on disk. The tree shows them, and accepting creates the one chosen.
 - **formatList** (`SpDropListPresenter`): the file formats to choose.
 - **formats** (`Collection` of `Class`): the file formats, sorted by description.
-- **defaultFormat** (`Class`): the format selected when the project has none.
+- **defaultFormat** (`Class`): the format of the repository, or the one of the settings when it has no project. It is selected when the directory holds no package to guess from.
 - **messageIcon** (`SpImagePresenter`): the icon of the message.
 - **messageText** (`SpLabelPresenter`): a message about the selection.
 - **removeButton** (`SpButtonPresenter`): removes the selected directory.
@@ -245,24 +245,14 @@ IceTipEditProjectDialogPresenter >> formats [
 ]
 
 { #category : 'private' }
-IceTipEditProjectDialogPresenter >> guessFormatFromDirectory: aFileReference [ 
-	
-	"We take as guinea pig a sub-directory to guess what format it is on.
-	In case the current directory has no children directories, we just select the default format"
-	| guineaPig |
-	aFileReference exists ifFalse: [ ^ defaultFormat ].
-	
-	guineaPig := aFileReference children detect: [ :any | any isDirectory ] ifNone: [ ^ defaultFormat ].
-	
-	"Filetree must have precedence as it has the most restrictive name convention (directories ending with .package)"
-	((formats includes: IceLibgitFiletreeWriter)
-		and: [ IceLibgitFiletreeWriter isValidPackage: guineaPig ])
-			ifTrue: [ ^ IceLibgitFiletreeWriter ].
-	
-	"Otherwise go with the entire list"
-	^ formats
-		detect: [ :each | each isValidPackage: guineaPig ]
-		ifNone: [ ^ defaultFormat ].
+IceTipEditProjectDialogPresenter >> guessFormatFromDirectory: aFileReference [
+	"Answer the format of a package in this directory. The disk lists directories in any order, so look at all of them, and try the default format first: accepting without a change then keeps the format of the repository."
+
+	| directories |
+	directories := self directoriesIn: aFileReference.
+	^ { defaultFormat } , formats
+		  detect: [ :format | directories anySatisfy: [ :each | format isValidPackage: each ] ]
+		  ifNone: [ defaultFormat ]
 ]
 
 { #category : 'accessing' }
@@ -277,7 +267,10 @@ IceTipEditProjectDialogPresenter >> initialize [
 	selectedDirectoryPath := model sourceDirectoryPath.
 	missingDirectories := self missingDirectoriesTo: selectedDirectoryPath.
 	formats := TIceRepositoryWriter users sorted: [ :a :b | a description < b description ].
-	defaultFormat := IceLibgitRepository defaultFileFormat.
+	"Without a project, the properties answer the legacy format"
+	defaultFormat := model repository project isUnborn
+		                 ifTrue: [ IceLibgitRepository defaultFileFormat ]
+		                 ifFalse: [ model repositoryProperties fileFormat ].
 	
 	super initialize.
 ]
