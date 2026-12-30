@@ -631,6 +631,13 @@ IceRepository >> isCloneOfUrl: aString [
 	^ self origin referencesSameRemoteLocationAs: remote
 ]
 
+{ #category : 'testing' }
+IceRepository >> isMissing [
+	"Answer whether my files cannot be found, so nothing can be read from me"
+
+	^ false
+]
+
 { #category : 'API - packages' }
 IceRepository >> isModified [
 	"Returns true if a package in the working copy has modifications"
@@ -1003,7 +1010,7 @@ IceRepository >> unload [
 	self workingCopy unload
 ]
 
-{ #category : 'validating' }
+{ #category : 'validation' }
 IceRepository >> validateCanCommit [
 	"Private API. Do not rely on this.
 	
@@ -1015,13 +1022,13 @@ IceRepository >> validateCanCommit [
 		IceWorkingCopyDesyncronized signal ]
 ]
 
-{ #category : 'validating' }
+{ #category : 'validation' }
 IceRepository >> validateCanPull [
 	self isModified 
 		ifTrue: [ IceShouldCommitBeforePull signal ]
 ]
 
-{ #category : 'validating' }
+{ #category : 'validation' }
 IceRepository >> validateCanPushTo: aRemote [
 	| commits |
 	

@@ -13,7 +13,7 @@ Class {
 	#tag : 'GitActions'
 }
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceGitCommandLineClone >> execute [
 
 	| repoDirectory parent succedded stdOut stdErr |
@@ -50,7 +50,7 @@ IceGitCommandLineClone >> location: aFileLocator [
 	location := aFileLocator
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceGitCommandLineClone >> updateJobStatus: outputString [
 
 	| job lines lastLine progress matches |

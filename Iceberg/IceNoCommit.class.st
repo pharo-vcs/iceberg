@@ -20,7 +20,7 @@ IceNoCommit class >> repository: aRepository [
 { #category : 'comparing' }
 IceNoCommit >> = aNoCommit [
 
-	^ aNoCommit isNoCommit
+	^ self species = aNoCommit species
 ]
 
 { #category : 'private - changes' }
@@ -53,7 +53,7 @@ IceNoCommit >> commit [
 	^ self
 ]
 
-{ #category : 'API - changes' }
+{ #category : 'API - history' }
 IceNoCommit >> commonAncestorWith: aCommitish [
 
 	^ aCommitish
@@ -65,7 +65,7 @@ IceNoCommit >> description [
 	^ 'No code loaded'
 ]
 
-{ #category : 'accessing - file' }
+{ #category : 'accessing' }
 IceNoCommit >> fileSystem [
 	
 	"This should belong to a Git specific No-Commit only..."
@@ -133,6 +133,13 @@ IceNoCommit >> packageNames [
 IceNoCommit >> project [
 
 	^ repository newUnbornProject
+]
+
+{ #category : 'printing' }
+IceNoCommit >> shortId [
+	"Answer a text to show where a commit short id is expected: there is no commit to identify."
+
+	^ self description
 ]
 
 { #category : 'private - monticello' }

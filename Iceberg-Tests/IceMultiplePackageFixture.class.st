@@ -1,3 +1,6 @@
+"
+I am a fixture with a repository holding two packages.
+"
 Class {
 	#name : 'IceMultiplePackageFixture',
 	#superclass : 'IceBasicRepositoryFixture',

@@ -1,3 +1,6 @@
+"
+I am the root of the protocols `IceUrlBuilder` can build URLs with.
+"
 Class {
 	#name : 'IceUrlProtocol',
 	#superclass : 'Object',

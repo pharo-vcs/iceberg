@@ -150,3 +150,10 @@ IceWorkingCopyPatcherVisitor >> visitRootDefinition: anIceRootDefinition [
 	
 	self visitChildrenOf: currentNode
 ]
+
+{ #category : 'visiting' }
+IceWorkingCopyPatcherVisitor >> visitTraitDefinition: anIceTraitDefinition [
+
+	repository workingCopy applyDefinition: anIceTraitDefinition inNode: currentNode.
+	self visitChildrenOf: currentNode
+]

@@ -1,3 +1,6 @@
+"
+I decorate a status that is a warning with a color.
+"
 Class {
 	#name : 'IceTipStatusDecoratorWarning',
 	#superclass : 'IceTipStatusDecorator',
@@ -7,7 +10,7 @@ Class {
 }
 
 { #category : 'accessing' }
-IceTipStatusDecoratorWarning >> color [
+IceTipStatusDecoratorWarning >> colorRole [
 
-	^ Smalltalk ui theme warningTextColor
+	^ #warning
 ]

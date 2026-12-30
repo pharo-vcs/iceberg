@@ -127,7 +127,7 @@ IceTipGitUsernameAndEmailDialogPresenter >> onAccept: aBlockClosure [
 	acceptCallback := aBlockClosure
 ]
 
-{ #category : 'events' }
+{ #category : 'accessing - model' }
 IceTipGitUsernameAndEmailDialogPresenter >> setModelBeforeInitialization: anObject [
 
 	model := anObject
@@ -139,7 +139,7 @@ IceTipGitUsernameAndEmailDialogPresenter >> username [
 	^ self nameInput text trimBoth
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipGitUsernameAndEmailDialogPresenter >> windowTitle [
 
 	^ 'Please provide Git missing properties'

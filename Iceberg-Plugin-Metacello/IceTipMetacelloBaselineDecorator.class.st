@@ -4,8 +4,9 @@ A decorator to react to the fact that a package is a Baseline
 Class {
 	#name : 'IceTipMetacelloBaselineDecorator',
 	#superclass : 'IceTipDecorator',
-	#category : 'Iceberg-Plugin-Metacello',
-	#package : 'Iceberg-Plugin-Metacello'
+	#category : 'Iceberg-Plugin-Metacello-Plugin',
+	#package : 'Iceberg-Plugin-Metacello',
+	#tag : 'Plugin'
 }
 
 { #category : 'accessing' }

@@ -56,6 +56,13 @@ IceTipPackageModel >> descriptionDecorator [
 ]
 
 { #category : 'testing' }
+IceTipPackageModel >> isInCurrentCommit [
+	"Answer false for a package that was added to the repository and not committed yet."
+
+	^ self entity repository head includesPackageNamed: self packageName
+]
+
+{ #category : 'testing' }
 IceTipPackageModel >> isLoaded [
 	^ self entity isLoaded
 ]

@@ -145,13 +145,13 @@ IceTipAddNewPackagesDialogPresenter >> validate [
 		description: 'Please select a branch to checkout.'
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipAddNewPackagesDialogPresenter >> windowIcon [
 
 	^ self iconNamed: #branch
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipAddNewPackagesDialogPresenter >> windowTitle [ 
 
 	^ 'Select New Packages to Load'.

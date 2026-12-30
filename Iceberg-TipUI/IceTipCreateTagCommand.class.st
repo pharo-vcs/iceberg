@@ -9,13 +9,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipCreateTagCommand class >> defaultDescription [
 
 	^ 'Creates a tag for the selected commit'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipCreateTagCommand class >> defaultName [
 
 	^ 'Create tag'
@@ -39,7 +39,7 @@ IceTipCreateTagCommand >> execute [
 			open
 ]
 
-{ #category : 'activation' }
+{ #category : 'accessing' }
 IceTipCreateTagCommand >> iconName [
 
 	^ #bookmark

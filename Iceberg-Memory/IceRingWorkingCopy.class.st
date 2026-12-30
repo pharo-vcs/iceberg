@@ -1,11 +1,21 @@
+"
+I am a working copy that keeps its code in a Ring environment instead of the image, so tests can create and change classes without changing the system.
+
+## Variables
+
+### Instance variables
+
+- **ringEnvironment** (`RGEnvironment`): the environment holding the code of the working copy.
+"
 Class {
 	#name : 'IceRingWorkingCopy',
 	#superclass : 'IceWorkingCopy',
 	#instVars : [
 		'ringEnvironment'
 	],
-	#category : 'Iceberg-Memory',
-	#package : 'Iceberg-Memory'
+	#category : 'Iceberg-Memory-Core',
+	#package : 'Iceberg-Memory',
+	#tag : 'Core'
 }
 
 { #category : 'helpers' }
@@ -16,7 +26,7 @@ IceRingWorkingCopy >> addClassVariable: aVariableName to: aClassName [
 	class addClassVariable: (RGClassVariable named: aVariableName asSymbol parent: class)
 ]
 
-{ #category : 'private-impacting-changes' }
+{ #category : 'private - monticello' }
 IceRingWorkingCopy >> applyDefinition: anIceDefinition inNode: aNode [
 
 	| visitor |
@@ -24,7 +34,7 @@ IceRingWorkingCopy >> applyDefinition: anIceDefinition inNode: aNode [
 	aNode accept: visitor.
 ]
 
-{ #category : 'packages' }
+{ #category : 'API - packages' }
 IceRingWorkingCopy >> basicAddPackage: aPackage [
 	
 	super basicAddPackage: aPackage.
@@ -60,7 +70,7 @@ IceRingWorkingCopy >> createMethod: source extendingClass: aClassName inPackage:
 	| class method package |
 	package := ringEnvironment ensurePackageNamed: packageName.
 	class := ringEnvironment ensureClassNamed: aClassName.
-	method := class ensureLocalMethodNamed: (RBParser parseMethod: source) selector.
+	method := class ensureLocalMethodNamed: (OCParser parseMethod: source) selector.
 	method protocol: '*', packageName.
 	method sourceCode: source.
 	method package: method parent package.
@@ -75,7 +85,7 @@ IceRingWorkingCopy >> createMethod: source inClass: aClassName [
 	
 	| class method |
 	class := ringEnvironment ensureClassNamed: aClassName.
-	method := class ensureLocalMethodNamed: (RBParser parseMethod: source) selector.
+	method := class ensureLocalMethodNamed: (OCParser parseMethod: source) selector.
 	method sourceCode: source.
 	method package: class package.
 	self markAsDirtyPackageNamed: class package name.
@@ -88,7 +98,7 @@ IceRingWorkingCopy >> createMethod: source inClass: aClassName isMeta: aBoolean 
 	class := ringEnvironment ensureClassNamed: aClassName.
 	package := class package.
 	aBoolean ifTrue: [ class := class classSide ].
-	method := class ensureLocalMethodNamed: (RBParser parseMethod: source) selector.
+	method := class ensureLocalMethodNamed: (OCParser parseMethod: source) selector.
 	method sourceCode: source.
 	method package: package.
 	self markAsDirtyPackageNamed: package name.
@@ -100,7 +110,7 @@ IceRingWorkingCopy >> createMethod: source tagged: tagName extendingClass: aClas
 
   	package := ringEnvironment ensurePackageNamed: packageName.
  	class := ringEnvironment ensureClassNamed: aClassName.
- 	method := class ensureLocalMethodNamed: (RBParser parseMethod: source) selector.
+ 	method := class ensureLocalMethodNamed: (OCParser parseMethod: source) selector.
  	method protocol: '*', packageName, '-', tagName.
  	method sourceCode: source.
  	method package: method parent package.
@@ -143,13 +153,13 @@ IceRingWorkingCopy >> initialize [
 	ringEnvironment := RGEnvironment new.
 ]
 
-{ #category : 'packages' }
+{ #category : 'API - packages' }
 IceRingWorkingCopy >> isLoadedPackageNamed: aString [ 
 	
 	^ (ringEnvironment ask packageNamed: aString) isNotNil
 ]
 
-{ #category : 'private-changes' }
+{ #category : 'private - changes' }
 IceRingWorkingCopy >> loadChangesInWorkingCopy: aTree [
 	
 	| visitor |
@@ -161,7 +171,7 @@ IceRingWorkingCopy >> loadChangesInWorkingCopy: aTree [
 
 ]
 
-{ #category : 'private-monticello' }
+{ #category : 'private - monticello' }
 IceRingWorkingCopy >> loadPackagesNamed: packageNames fromCommit: aCommit [
 	
 	packageNames do: [ :packageName | | package snapshot |
@@ -176,7 +186,7 @@ IceRingWorkingCopy >> loadPackagesNamed: packageNames fromCommit: aCommit [
 	self referenceCommit: aCommit
 ]
 
-{ #category : 'private-impacting-changes' }
+{ #category : 'private - impacting changes' }
 IceRingWorkingCopy >> removeClassNamed: aString [ 
 	
 	| class |
@@ -187,7 +197,7 @@ IceRingWorkingCopy >> removeClassNamed: aString [
 	self markAsDirtyPackageNamed: class package name.
 ]
 
-{ #category : 'private-impacting changes' }
+{ #category : 'private - impacting changes' }
 IceRingWorkingCopy >> removeMethod: anIceMethodDefinition [ 
 	
 	self
@@ -215,13 +225,13 @@ IceRingWorkingCopy >> removeMethod: selector fromClass: aClassName [
 	self markAsDirtyPackageNamed: class package name.
 ]
 
-{ #category : 'actions' }
+{ #category : 'private - monticello' }
 IceRingWorkingCopy >> snapshotForPackage: aPackage [
 
 	^ (ringEnvironment ensurePackageNamed: aPackage name) asMCSnapshot.
 ]
 
-{ #category : 'private-monticello' }
+{ #category : 'API - loading' }
 IceRingWorkingCopy >> unloadPackage: aPackage [
 
 	| package |

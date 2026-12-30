@@ -9,13 +9,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'default' }
+{ #category : 'defaults' }
 IceTipWriteToFilesCommand class >> defaultDescription [
 
 	^ 'Writes all changes made to classes and methods to the Git working directory, without staging or committing them.'
 ]
 
-{ #category : 'default' }
+{ #category : 'defaults' }
 IceTipWriteToFilesCommand class >> defaultName [
 
 	^ 'Write to files'

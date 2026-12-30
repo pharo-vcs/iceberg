@@ -9,13 +9,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipBrowsePackageCommand class >> defaultDescription [
 
 	^ 'Browse the selected package as it is loaded in the image'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipBrowsePackageCommand class >> defaultName [
 
 	^ 'Browse'

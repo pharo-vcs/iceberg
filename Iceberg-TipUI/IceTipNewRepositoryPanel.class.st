@@ -118,7 +118,7 @@ IceTipNewRepositoryPanel >> subdirectoryLabel [
 	^ subdirectoryLabel
 ]
 
-{ #category : 'accessing' }
+{ #category : 'validation' }
 IceTipNewRepositoryPanel >> validate [
 
 	self 
@@ -129,13 +129,13 @@ IceTipNewRepositoryPanel >> validate [
 		description: 'Project location must be defined (if it does not exists, it will be created).'
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipNewRepositoryPanel >> windowIcon [
 
 	^ self iconNamed: #smallNew
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipNewRepositoryPanel >> windowTitle [
 
 	^ 'New repository'

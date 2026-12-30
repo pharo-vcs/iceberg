@@ -91,7 +91,7 @@ IceCommitish >> cherryPickFrom: anotherCommit [
 	^ anotherCommit cherryPickTo: self
 ]
 
-{ #category : 'cherry-picking' }
+{ #category : 'API - cherry-picking' }
 IceCommitish >> cherryPickTo: anotherCommit [ 
 
 	| initialDiff extendedDiff commonAncestor receiverDiff |
@@ -236,6 +236,13 @@ IceCommitish >> readerClass [
 ]
 
 { #category : 'accessing' }
+IceCommitish >> referenceCommit [
+	"Polymorphic with IceWorkingCopy, whose reference commit is the one of the code loaded in the image."
+
+	^ self commit
+]
+
+{ #category : 'accessing' }
 IceCommitish >> repository [
 	^ repository
 ]
@@ -280,7 +287,7 @@ IceCommitish >> tags [
 	^ self commit tags
 ]
 
-{ #category : 'validating' }
+{ #category : 'validation' }
 IceCommitish >> validateCanMerge [
 
 	| imageCommit headCommit mergeCommit |
@@ -300,7 +307,7 @@ IceCommitish >> validateCanMerge [
 					imageCommit description }) ].
 ]
 
-{ #category : 'validating' }
+{ #category : 'validation' }
 IceCommitish >> validateIsBranch [
 	
 	"Nothing. I'm a branch"

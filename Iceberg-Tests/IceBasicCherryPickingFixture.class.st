@@ -1,3 +1,6 @@
+"
+I am a fixture for the cherry-picking tests: a repository whose history holds the changes the tests pick.
+"
 Class {
 	#name : 'IceBasicCherryPickingFixture',
 	#superclass : 'IceBasicRepositoryFixture',

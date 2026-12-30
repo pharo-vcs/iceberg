@@ -9,13 +9,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipEditRepositoryCommand class >> defaultDescription [
 
 	^ 'Edit repository data'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipEditRepositoryCommand class >> defaultName [
 
 	^ 'Edit...'

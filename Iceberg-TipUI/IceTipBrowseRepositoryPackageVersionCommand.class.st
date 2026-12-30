@@ -11,13 +11,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipBrowseRepositoryPackageVersionCommand class >> defaultDescription [
 
 	^ 'Browse the version in the repository'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipBrowseRepositoryPackageVersionCommand class >> defaultName [
 
 	^ 'Browse this version in Monticello'
@@ -26,5 +26,7 @@ IceTipBrowseRepositoryPackageVersionCommand class >> defaultName [
 { #category : 'executing' }
 IceTipBrowseRepositoryPackageVersionCommand >> execute [
 
+	self packageModel isInCurrentCommit ifFalse: [
+		^ self inform: ('The package {1} is not in the current commit: there is no version to browse.' format: { self packageModel packageName }) ].
 	self packageModel browseRepositoryVersion
 ]

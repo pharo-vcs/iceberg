@@ -9,13 +9,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipReloadPackageCommand class >> defaultDescription [
 
 	^ 'Reload selected package, discarding all changes.'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipReloadPackageCommand class >> defaultName [
 
 	^ 'Reload'

@@ -264,12 +264,6 @@ IceNode >> initialize [
 	childrenDictionary := Dictionary new
 ]
 
-{ #category : 'accessing' }
-IceNode >> inverseDefinition [
-
-	^ value inverseDefinition
-]
-
 { #category : 'testing' }
 IceNode >> isEmpty [
 	
@@ -300,7 +294,7 @@ IceNode >> keysDo: aBlockClosure [
 	childrenDictionary keysDo: aBlockClosure
 ]
 
-{ #category : 'enumerating' }
+{ #category : 'merging' }
 IceNode >> mergeWith: anotherTree onLeft: leftBlock onRight: rightBlock onMerge: mergeBlock [
 	
 	| mergedTree newNode |
@@ -464,19 +458,15 @@ IceNode >> rootNode [
 ]
 
 { #category : 'enumerating' }
-IceNode >> select: aBlock [
+IceNode >> selectNodes: aBlock [
 
 	| selectedChildren newNode |
-	selectedChildren := self children collect: [ :childNode | 
-		childNode select: aBlock ].
-	
-	((selectedChildren anySatisfy: [ :each | each isEmptyNode not ])
-		or: [ aBlock value: self value ])
-			ifFalse: [ ^ IceEmptyNode new ].
-		
+	selectedChildren := self children collect: [ :childNode | childNode selectNodes: aBlock ].
+
+	((selectedChildren anySatisfy: [ :childNode | childNode isEmptyNode not ]) or: [ aBlock value: self ]) ifFalse: [ ^ IceEmptyNode new ].
+
 	newNode := self class value: self value.
-	selectedChildren do: [ :e |
-		e addTo: newNode ].
+	selectedChildren do: [ :childNode | childNode addTo: newNode ].
 	^ newNode
 ]
 

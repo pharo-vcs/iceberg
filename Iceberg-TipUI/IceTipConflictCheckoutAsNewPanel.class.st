@@ -19,7 +19,7 @@ IceTipConflictCheckoutAsNewPanel >> accept [
 	self executeFor: remoteBranch localBranch: existingBranch inRepository: self repository
 ]
 
-{ #category : 'action' }
+{ #category : 'actions' }
 IceTipConflictCheckoutAsNewPanel >> executeFor: aRemoteBranch localBranch: aLocalBranch inRepository: aRepository [
 
 	| newBranch |

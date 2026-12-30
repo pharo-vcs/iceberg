@@ -9,13 +9,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipTreeExpandCommand class >> defaultDescription [
 
 	^ 'Expand selected item'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipTreeExpandCommand class >> defaultName [
 
 	^ 'Expand'

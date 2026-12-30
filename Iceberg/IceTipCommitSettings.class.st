@@ -1,3 +1,6 @@
+"
+I hold the settings of the commit browser, such as pushing on commit and running critiques before a commit, and declare them in the settings browser.
+"
 Class {
 	#name : 'IceTipCommitSettings',
 	#superclass : 'Object',

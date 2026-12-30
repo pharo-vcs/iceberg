@@ -219,7 +219,7 @@ IceLibgitRepository >> addFilesToIndex: aCollection [
 			free ]
 ]
 
-{ #category : 'to-cleanup' }
+{ #category : 'adding' }
 IceLibgitRepository >> addTo: aMCRepositoryGroup [ 
 	"For now do not add me as an MCRepository"
 ]
@@ -295,6 +295,32 @@ but with a different origin URL.
 You provided {2} 
 and the original repository''s url is {3}.'
 					 format: {self location. self origin. repo origin}) ]].
+]
+
+{ #category : 'API - working copy' }
+IceLibgitRepository >> checkout: aCheckoutStrategy [
+	"Refuse before the image changes."
+
+	self checkoutFilesOf: aCheckoutStrategy committish commit strategy: self dryRunStrategy.
+	super checkout: aCheckoutStrategy
+]
+
+{ #category : 'private - libgit' }
+IceLibgitRepository >> checkoutFilesOf: anIceGitCommit strategy: aCheckoutStrategy [
+	"Do as git checkout does: keep the changes that are not committed, and refuse, before a file changes, when the commit changes the same files."
+
+	| progress |
+	self refuseToLoseChangesWith: anIceGitCommit.
+	"Need to keep the reference, if not it is garbage collected. As the options are only passed to a FFI call"
+	progress := IceGitCheckoutProgress new.
+	self handleLibgitError: [
+		self repositoryHandle withReturnHandlerDo: [
+			self repositoryHandle
+				checkout_treeish: anIceGitCommit libgitCommit
+				opts: (LGitCheckoutOptions defaults
+						checkoutStrategy: aCheckoutStrategy;
+						progressCallback: progress;
+						yourself) ] ]
 ]
 
 { #category : 'initialization' }
@@ -389,6 +415,10 @@ IceLibgitRepository >> createBranch: aString inCommit: anIceGitCommit [
 	| commit |
 	self handleLibgitError: [ (self repositoryHandle isUnborn and: [ anIceGitCommit isNoCommit ]) ifTrue: [ ^ self createBranch: aString ] ].
 	commit := self resolveCommit: anIceGitCommit.
+	"Refuse before the branch exists. A branch with the name of the unborn head is the head at once, so its files must be on the disk before."
+	self checkoutFilesOf: commit strategy: (self head isUnbornBranch
+			 ifTrue: [ self safeStrategy ]
+			 ifFalse: [ self dryRunStrategy ]).
 	self handleLibgitError: [ self repositoryHandle createBranch: aString targetId: (LGitId fromHexString: commit gitRef) force: false ].
 
 	^ (self branchNamed: aString)
@@ -431,6 +461,30 @@ IceLibgitRepository >> description [
 		  self location ifNil: [ 'Not specified location' ] ifNotNil: [ :aLocation | 'Bad location: ' , aLocation path pathString ] ]
 ]
 
+{ #category : 'private - libgit' }
+IceLibgitRepository >> directoriesOf: paths [
+	"All the directories that hold paths, up to the root"
+
+	| directories |
+	directories := Set new.
+	paths do: [ :path |
+		path withIndexDo: [ :character :position | character = $/ ifTrue: [ directories add: (path first: position - 1) ] ] ].
+	^ directories
+]
+
+{ #category : 'private - libgit' }
+IceLibgitRepository >> directoriesWithUncommittedChanges [
+	"Untracked and ignored files count too."
+
+	self handleLibgitError: [
+		| paths |
+		paths := OrderedCollection new.
+		self repositoryHandle index allFilesStatusDo: [ :path :status :payload |
+			paths add: path.
+			0 ].
+		^ self directoriesOf: paths ]
+]
+
 { #category : 'API - packages' }
 IceLibgitRepository >> directoryForPackage: mcPackage [
 	| package |
@@ -462,6 +516,13 @@ IceLibgitRepository >> doRemoveRemote: aRemote [
 		(LGitRemote of: self repositoryHandle named: aRemote name)
 			lookup;
 			delete ]
+]
+
+{ #category : 'private - libgit' }
+IceLibgitRepository >> dryRunStrategy [
+	"GIT_CHECKOUT_DRY_RUN, which LGitCheckoutStrategyEnum does not have: find the conflicts and change nothing."
+
+	^ self safeStrategy | (1 << 24)
 ]
 
 { #category : 'private - libgit' }
@@ -638,7 +699,7 @@ IceLibgitRepository >> locationIfPresent: aBlock ifAbsent: absentBlock [
 		ifFalse: [ absentBlock value ]
 ]
 
-{ #category : 'API - accessing' }
+{ #category : 'accessing' }
 IceLibgitRepository >> log [
 	^ self logClass for: self
 ]
@@ -649,7 +710,7 @@ IceLibgitRepository >> logClass [
 		detect: [ :each | each isAvailableFor: self ]
 ]
 
-{ #category : 'API - commits' }
+{ #category : 'API - history' }
 IceLibgitRepository >> lookupCommit: commitId ifAbsent: aBlock [
 	^ [ self revparse: commitId ]
 		on: NotFound
@@ -687,13 +748,13 @@ IceLibgitRepository >> mergeBaseBetween: aCommitId and: anotherCommitId [
 			and: (LGitId fromHexString: anotherCommitId)) hexString ]
 ]
 
-{ #category : 'API - accessing' }
+{ #category : 'accessing' }
 IceLibgitRepository >> name [
 
 	^ name ifNil: [ name := self obtainRepositoryName ]
 ]
 
-{ #category : 'API - accessing' }
+{ #category : 'API - history' }
 IceLibgitRepository >> newCommitWalk [
 	^ IceLibgitCommitWalk forRepository: self
 ]
@@ -768,13 +829,61 @@ IceLibgitRepository >> readerClass [
 	^ self properties readerClass
 ]
 
-{ #category : 'API - remotes' }
+{ #category : 'private - libgit' }
+IceLibgitRepository >> refuseToLoseChangesWith: anIceGitCommit [
+	"The safe checkout of libgit only compares the commit with the files on the disk, and it does not look into a directory that becomes a file."
+
+	self handleLibgitError: [
+		| head target changed staged directories |
+		target := anIceGitCommit libgitCommit tree.
+		self repositoryHandle isUnborn ifTrue: [ ^ self refuseToReplaceDirectories: self directoriesWithUncommittedChanges with: target ].
+		head := self headCommit libgitCommit tree.
+		changed := (head diffTo: target) files.
+		changed ifEmpty: [ ^ self ].
+		staged := self stagedFilesSince: head.
+		self refuseToOverwriteStagedFiles: (changed intersection: staged) with: target.
+		directories := self directoriesOf: (changed union: staged).
+		self
+			refuseToReplaceDirectories:
+			(changed select: [ :each | (directories includes: each) or: [ (self location / each) isDirectory ] ])
+			with: target ]
+]
+
+{ #category : 'private - libgit' }
+IceLibgitRepository >> refuseToOverwriteStagedFiles: paths with: aTree [
+	"A staged change that is not on the disk any more would be lost. It can be the same as in aTree."
+
+	| conflicts |
+	paths ifEmpty: [ ^ self ].
+	conflicts := paths intersection: (self stagedFilesSince: aTree).
+	conflicts ifNotEmpty: [
+		IceCheckoutConflictError signal: 'The checkout would overwrite staged changes of ' , (', ' join: conflicts sorted) ]
+]
+
+{ #category : 'private - libgit' }
+IceLibgitRepository >> refuseToReplaceDirectories: paths with: aTree [
+	"When a directory becomes a file, the safe checkout of libgit deletes the untracked files and the staged changes it holds, or fails after it changed other files. The status reads the whole work tree, so ask for it only when aTree has a file in the place of a directory."
+
+	self handleLibgitError: [
+		| replaced conflicts |
+		replaced := paths select: [ :each |
+			            (aTree entryByPath: each ifAbsent: [ nil ])
+				            ifNil: [ false ]
+				            ifNotNil: [ :entry | entry type = LGitObjectTypeEnum git_obj_blob ] ].
+		replaced ifEmpty: [ ^ self ].
+		conflicts := replaced intersection: self directoriesWithUncommittedChanges.
+		conflicts ifNotEmpty: [
+			IceCheckoutConflictError signal:
+				'The checkout would lose changes in directories that become files: ' , (', ' join: conflicts sorted) ] ]
+]
+
+{ #category : 'private - remotes' }
 IceLibgitRepository >> remoteAt: aString put: aRemote [
 
 	self handleLibgitError: [ self repositoryHandle addRemote: aRemote name url: aRemote url ]
 ]
 
-{ #category : 'API - remotes' }
+{ #category : 'API - branches' }
 IceLibgitRepository >> remoteBranchNamed: aString ifPresent: presentBlock ifAbsent: absentBlock [
 	
 	self handleLibgitError: [ | branchRef |
@@ -794,7 +903,7 @@ IceLibgitRepository >> remoteNamed: aName ifAbsent: aBlockClosure [
 		do: [ ^ aBlockClosure value ] ]
 ]
 
-{ #category : 'API - remotes' }
+{ #category : 'API - branches' }
 IceLibgitRepository >> remoteTrackedBranches [
 	
 	self handleLibgitError: [
@@ -859,21 +968,35 @@ IceLibgitRepository >> revparse: aName [
 		^ self commitFromGitCommit: gitCommit ]
 ]
 
+{ #category : 'private - libgit' }
+IceLibgitRepository >> safeStrategy [
+	"GIT_CHECKOUT_SAFE is 1 before libgit2 1.9, and 0 since. LGitCheckoutStrategyEnum has 0, which writes no file in the older versions. The newer versions ignore 1."
+
+	^ 1
+]
+
 { #category : 'API - accessing' }
 IceLibgitRepository >> setHead: anIceGitCommitish [
-	
-	"Need to keep the reference, if not it is garbage collected. As the options are only passed to a FFI call"
-	| progress |
-	progress := IceGitCheckoutProgress new.
-	
-	self handleLibgitError: [ 
-		self repositoryHandle
-			checkout: anIceGitCommitish gitRef
-			options:
-				(LGitCheckoutOptions defaults
-					checkoutStrategy: LGitCheckoutStrategyEnum git_checkout_force;
-					progressCallback: progress;
-					yourself) ]
+
+	self checkoutFilesOf: anIceGitCommitish commit strategy: self safeStrategy.
+	self handleLibgitError: [
+		(anIceGitCommitish isBranch and: [ anIceGitCommitish isLocal ])
+			ifTrue: [ self repositoryHandle setHead: (self repositoryHandle lookupLocalBranch: anIceGitCommitish gitRef) ]
+			ifFalse: [ self repositoryHandle setHeadDetached: anIceGitCommitish commit libgitCommit ].
+		self repositoryHandle cleanUpState ]
+]
+
+{ #category : 'private - libgit' }
+IceLibgitRepository >> stagedFilesSince: aTree [
+
+	self handleLibgitError: [
+		| gitIndex |
+		gitIndex := self repositoryHandle index
+			            refresh;
+			            yourself.
+		^ ((LGitDiff of: self repositoryHandle)
+			   diffTree: aTree toIndex: gitIndex;
+			   yourself) files ]
 ]
 
 { #category : 'API - accessing' }

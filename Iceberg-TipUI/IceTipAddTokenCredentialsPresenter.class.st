@@ -22,7 +22,7 @@ IceTipAddTokenCredentialsPresenter class >> defaultPreferredExtent [
 	^ (350 @ (self inputTextHeight * 5 + self buttonHeight))
 ]
 
-{ #category : 'accessing' }
+{ #category : 'actions' }
 IceTipAddTokenCredentialsPresenter >> accept [
 
 	self acceptAddAction
@@ -111,7 +111,7 @@ IceTipAddTokenCredentialsPresenter >> usernameFromInput [
 	^ usernameInput text
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipAddTokenCredentialsPresenter >> windowTitle [
 
 	^ 'Add token credentials'

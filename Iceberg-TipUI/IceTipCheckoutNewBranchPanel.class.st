@@ -106,7 +106,7 @@ IceTipCheckoutNewBranchPanel >> isNewBranch [
 	^ true
 ]
 
-{ #category : 'accessing' }
+{ #category : 'showing' }
 IceTipCheckoutNewBranchPanel >> openDialog [
 
 	^ self asDialogWindow
@@ -114,7 +114,7 @@ IceTipCheckoutNewBranchPanel >> openDialog [
 		  open
 ]
 
-{ #category : 'accessing' }
+{ #category : 'validation' }
 IceTipCheckoutNewBranchPanel >> validate [
 
 	self 
@@ -125,13 +125,13 @@ IceTipCheckoutNewBranchPanel >> validate [
 		description: 'You can''t have spaces in your branch name.'
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipCheckoutNewBranchPanel >> windowIcon [
 
 	^ self icon
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipCheckoutNewBranchPanel >> windowTitle [
 
 	^ 'New branch'

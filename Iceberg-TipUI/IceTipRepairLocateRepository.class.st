@@ -47,7 +47,7 @@ IceTipRepairLocateRepository class >> title [
 	^ 'Locate this repository in your file system'
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceTipRepairLocateRepository >> basicExecute [
 
 	| dialog |
@@ -62,10 +62,8 @@ IceTipRepairLocateRepository >> basicExecute [
 							dialog validate.
 							self repositoryModel updateLocation: dialog location.
 							true ]
-					ifFalse: [ self application inform: dialog location , 'is not a git repository' ] ];
+					ifFalse: [ self application inform: (self notAGitRepositoryMessageFor: dialog location) ] ];
 		open.
-
-	
 ]
 
 { #category : 'private' }
@@ -73,7 +71,14 @@ IceTipRepairLocateRepository >> defaultLocation [
 	^ IceLibgitRepository repositoriesLocation
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceTipRepairLocateRepository >> defaultSubdirectory [
 	^ IceLibgitRepository defaultCodeSubdirectory
+]
+
+{ #category : 'private' }
+IceTipRepairLocateRepository >> notAGitRepositoryMessageFor: aLocation [
+	"Answer the warning shown when the chosen folder is not the root of a git repository"
+
+	^ aLocation fullName , ' is not a git repository'
 ]

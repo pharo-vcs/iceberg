@@ -113,25 +113,48 @@ IceDiff >> canRevertChanges [
 
 { #category : 'accessing' }
 IceDiff >> codeSubdirectoryNode [
-	
+
+	^ self codeSubdirectoryNodeIfNone: [ NotFound signalFor: self repository subdirectory ]
+]
+
+{ #category : 'accessing' }
+IceDiff >> codeSubdirectoryNodeIfNone: aBlock [
+	"A diff whose changes are all outside the code subdirectory has no node for it"
+
 	^ self repository subdirectory
-		ifNotEmpty: [ tree firstNodeSuchThat: [ :definition | self isCodeSubdirectory: definition ] ]
-		ifEmpty: [ tree ]
-		
+		  ifNotEmpty: [ tree firstNodeSuchThat: [ :definition | self isCodeSubdirectory: definition ] ifNone: aBlock ]
+		  ifEmpty: [ tree ]
 ]
 
 { #category : 'copying' }
-IceDiff >> copyWithOnly: aCollection [ 
-	
-	| treeCopy selectedOperations |
-	selectedOperations := aCollection collect: #value.
-	treeCopy := tree select: [ :node | selectedOperations includes: node ].
-	
+IceDiff >> copyWithOnly: aCollection [
+	"Answer a copy of me with only the selected nodes that change something.
+	A selected node is found by its path, so a change selected in an earlier diff is found again with its current contents, for example after fixing critiques before committing.
+	A selected node without change of its own (a package or a class around changed methods) stays only to group a selected change below it, so a selection without change gives an empty diff."
+
+	| selectedPaths treeCopy |
+	selectedPaths := aCollection collect: [ :node | node path ] as: Set.
+	treeCopy := tree selectNodes: [ :node | node value hasChanges and: [ selectedPaths includes: node path ] ].
+
 	^ self class new
-		sourceVersion: source;
-		targetVersion: target;
-		diffTree: treeCopy;
-		yourself
+		  sourceVersion: source;
+		  targetVersion: target;
+		  diffTree: treeCopy;
+		  yourself
+]
+
+{ #category : 'copying' }
+IceDiff >> copyWithoutPackagesNamed: names [
+
+	| copy |
+	copy := self class new
+		        sourceVersion: source;
+		        targetVersion: target;
+		        diffTree: (tree select: [ :operation | operation hasChanges ]);
+		        yourself.
+	(copy packages select: [ :each | names includes: each key ]) do: [ :each | copy codeSubdirectoryNode removeChild: each ].
+	"A directory that has no other change goes too"
+	^ copy diffTree: (copy tree select: [ :operation | operation hasChanges ])
 ]
 
 { #category : 'accessing' }
@@ -218,9 +241,9 @@ IceDiff >> packageNameFromDirectory: aString [
 
 { #category : 'accessing' }
 IceDiff >> packages [
-	
-	tree isEmpty ifTrue: [ ^ #( ) ].
-	^ self codeSubdirectoryNode children
+
+	tree isEmpty ifTrue: [ ^ #(  ) ].
+	^ (self codeSubdirectoryNodeIfNone: [ ^ #(  ) ]) children
 ]
 
 { #category : 'accessing' }

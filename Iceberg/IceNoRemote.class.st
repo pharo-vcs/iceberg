@@ -1,3 +1,6 @@
+"
+I am signaled when an operation needs a remote and the repository has none.
+"
 Class {
 	#name : 'IceNoRemote',
 	#superclass : 'IceError',
@@ -5,3 +8,9 @@ Class {
 	#package : 'Iceberg',
 	#tag : 'Errors'
 }
+
+{ #category : 'visiting' }
+IceNoRemote >> acceptError: aVisitor [
+
+	aVisitor visitNoRemote: self
+]

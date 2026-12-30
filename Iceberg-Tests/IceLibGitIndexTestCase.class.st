@@ -22,7 +22,7 @@ IceLibGitIndexTestCase >> newFixture [
 	^ IceBasicRepositoryFixture inGit
 ]
 
-{ #category : 'running' }
+{ #category : 'tests' }
 IceLibGitIndexTestCase >> testGitIndexIsCleanAfterCheckoutBranch [
 
 	"If we checkout a branch, git's index should be clean.

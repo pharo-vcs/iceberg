@@ -1,3 +1,14 @@
+"
+I am the model of the preview before discarding all the changes of a working copy.
+
+## Variables
+
+### Instance variables
+
+- **workingCopy** (`IceWorkingCopy`): the working copy whose changes are discarded.
+- **diffModel** (`IceTipCommitDiffModel`): the changes to discard.
+- **repository** (`IceTipCachedModel`): the model of the repository.
+"
 Class {
 	#name : 'IceTipDiscardAllModel',
 	#superclass : 'IceTipModel',

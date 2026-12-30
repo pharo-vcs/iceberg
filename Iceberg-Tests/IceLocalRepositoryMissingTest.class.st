@@ -12,13 +12,13 @@ IceLocalRepositoryMissingTest >> newFixture [
 	^ IceMissingLocalRepositoryFixture inGit
 ]
 
-{ #category : 'running' }
+{ #category : 'tests' }
 IceLocalRepositoryMissingTest >> testDeleteDoesNothing [
 
 	self shouldnt: [ self repository delete ] raise: Error
 ]
 
-{ #category : 'running' }
+{ #category : 'tests' }
 IceLocalRepositoryMissingTest >> testRepositoryIsMissing [
 
 	self assert: self repository isMissing

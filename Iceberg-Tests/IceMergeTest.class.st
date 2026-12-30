@@ -12,7 +12,7 @@ IceMergeTest class >> isAbstract [
 	^ self == IceMergeTest
 ]
 
-{ #category : 'merge-conflicts' }
+{ #category : 'tests - merge conflicts' }
 IceMergeTest >> testFastForwardApplyChangesCorrectly [
 
 	"This is a Ring working copy"
@@ -38,7 +38,7 @@ IceMergeTest >> testFastForwardApplyChangesCorrectly [
 	self assert: (self repository workingCopy environment ask includesClassNamed: #IceGeneratedClassForTesting2)
 ]
 
-{ #category : 'merge-cases' }
+{ #category : 'tests - merge cases' }
 IceMergeTest >> testImageAndHeadBehindMergeCommitShouldMergeInImageAndAdvanceHead [
 
 	"If the image and HEAD are behind the commit to merge, we need to advance HEAD and update the image so they correspond.
@@ -82,7 +82,7 @@ IceMergeTest >> testImageAndHeadBehindMergeCommitShouldMergeInImageAndAdvanceHea
 	self assert: self workingCopy isModified not.
 ]
 
-{ #category : 'merge-cases' }
+{ #category : 'tests - merge cases' }
 IceMergeTest >> testImageAndHeadInverseMergeDivergingCommitShouldCreateMergeCommitAdvanceHeadAndImage [
 
 	"If we want to merge the image into the head commit the usual thing would be to:
@@ -144,7 +144,7 @@ IceMergeTest >> testImageAndHeadInverseMergeDivergingCommitShouldCreateMergeComm
 	self assert: self repository workingCopy isModified not.
 ]
 
-{ #category : 'merge-cases' }
+{ #category : 'tests - merge cases' }
 IceMergeTest >> testImageAndHeadMergeDivergingCommitShouldCreateMergeCommitAdvanceHeadAndImage [
 
 	"If the image and HEAD diverted from the merge commit, we need to create a merge commit and advance both HEAD and the image to it.
@@ -202,7 +202,7 @@ IceMergeTest >> testImageAndHeadMergeDivergingCommitShouldCreateMergeCommitAdvan
 	self deny: self repository workingCopy isModified.
 ]
 
-{ #category : 'merge-cases' }
+{ #category : 'tests - merge cases' }
 IceMergeTest >> testImageBehindHeadShouldOnlyMergeInImage [
 
 	"If the image is behind HEAD and we want to merge HEAD we need to update the image to be in HEAD.
@@ -247,7 +247,7 @@ IceMergeTest >> testImageBehindHeadShouldOnlyMergeInImage [
 	self assert: headCommit equals: self repository workingCopy referenceCommit.
 ]
 
-{ #category : 'merge-cases' }
+{ #category : 'tests - merge cases' }
 IceMergeTest >> testMergeAheadImageCommitShouldFastForwardHEAD [
 
 	"If the image corresponds to the head commit and the commit we want to merge is in the history of the head commit, the merge should be ignored.
@@ -290,7 +290,7 @@ IceMergeTest >> testMergeAheadImageCommitShouldFastForwardHEAD [
 	self assert: self repository workingCopy isModified not.
 ]
 
-{ #category : 'merge-conflicts' }
+{ #category : 'tests - merge conflicts' }
 IceMergeTest >> testMergeChangesInDifferentClassesButSamePackageCausesNoConflicts [
 
 	"This is a Ring working copy"
@@ -322,7 +322,7 @@ IceMergeTest >> testMergeChangesInDifferentClassesButSamePackageCausesNoConflict
 	self assert: (self repository headCommit ancestors includes: change2Commit).
 ]
 
-{ #category : 'merge-conflicts' }
+{ #category : 'tests - merge conflicts' }
 IceMergeTest >> testMergeChangesInDifferentMethodsButSameClassCausesNoConflicts [
 
 	"This is a Ring working copy"
@@ -355,7 +355,7 @@ IceMergeTest >> testMergeChangesInDifferentMethodsButSameClassCausesNoConflicts 
 	self assert: (self repository headCommit ancestors includes: change2Commit).
 ]
 
-{ #category : 'merge-conflicts' }
+{ #category : 'tests - merge conflicts' }
 IceMergeTest >> testMergeChangesInDifferentPackagesCausesNoConflicts [
 
 	"This is a Ring working copy"
@@ -388,7 +388,7 @@ IceMergeTest >> testMergeChangesInDifferentPackagesCausesNoConflicts [
 	self assert: (self repository headCommit ancestors includes: change2Commit).
 ]
 
-{ #category : 'merge-conflicts' }
+{ #category : 'tests - merge conflicts' }
 IceMergeTest >> testMergeChangesInSameClassesSamePackageCausesConflicts [
 
 	"This is a Ring working copy"
@@ -420,7 +420,7 @@ IceMergeTest >> testMergeChangesInSameClassesSamePackageCausesConflicts [
 	self should: [self repository workingCopy mergeCommit: change2Commit] raise: IceMergeResolutionRequest
 ]
 
-{ #category : 'merge-conflicts' }
+{ #category : 'tests - merge conflicts' }
 IceMergeTest >> testMergeChangesInSameMethodSameClassSamePackageCausesConflicts [
 
 	"This is a Ring working copy"
@@ -451,7 +451,7 @@ IceMergeTest >> testMergeChangesInSameMethodSameClassSamePackageCausesConflicts 
 	self should: [self repository workingCopy mergeCommit: change2Commit] raise: IceMergeResolutionRequest
 ]
 
-{ #category : 'merge-cases' }
+{ #category : 'tests - merge cases' }
 IceMergeTest >> testMergeCommitInHistoryShouldDoNothing [
 
 	"If the image corresponds to the head commit and the commit we want to merge is in the history of the head commit, the merge should be ignored.
@@ -491,7 +491,7 @@ IceMergeTest >> testMergeCommitInHistoryShouldDoNothing [
 	self assert: self repository workingCopy isModified not.
 ]
 
-{ #category : 'merge-operations' }
+{ #category : 'tests - merge operations' }
 IceMergeTest >> testMergeFastForwardClassRemovalIsAppliedToWorkingCopy [
 
 	| headCommit mergeCommit |
@@ -513,7 +513,7 @@ IceMergeTest >> testMergeFastForwardClassRemovalIsAppliedToWorkingCopy [
 	self denyClassExists: 'IceGeneratedClassForTesting'.
 ]
 
-{ #category : 'merge-operations' }
+{ #category : 'tests - merge operations' }
 IceMergeTest >> testMergeFastForwardMethodRemovalIsAppliedToWorkingCopy [
 
 	| headCommit mergeCommit |
@@ -539,7 +539,26 @@ IceMergeTest >> testMergeFastForwardMethodRemovalIsAppliedToWorkingCopy [
 
 ]
 
-{ #category : 'merge-cases' }
+{ #category : 'tests - merge cases' }
+IceMergeTest >> testMergeForgetsThePackageThatItRemoves [
+
+	| mergeCommit |
+	self workingCopy addPackageNamed: self packageName1.
+	self workingCopy addPackageNamed: self packageName2.
+	self repository createBranch: 'change' inCommit: (self repository commitWithMessage: 'First commit').
+	(self workingCopy packageNamed: self packageName2) remove.
+	mergeCommit := self repository commitWithMessage: 'Remove a package'.
+	(self repository branchNamed: 'master') checkout.
+	self workingCopy createClass: 'IceGeneratedClassForTesting' inPackage: self packageName1 asSymbol.
+	self repository commitWithMessage: 'Change 1'.
+	self assert: (self workingCopy includesPackageNamed: self packageName2).
+
+	self workingCopy mergeCommit: mergeCommit.
+
+	self assertCollection: self workingCopy packageNames hasSameElements: { self packageName1 }
+]
+
+{ #category : 'tests - merge cases' }
 IceMergeTest >> testMergeImageReferenceCommitInHistoryShouldDoNothing [
 
 	"If the image corresponds to the merge commit and is in the history of the head commit, the merge should be ignored.
@@ -582,7 +601,31 @@ IceMergeTest >> testMergeImageReferenceCommitInHistoryShouldDoNothing [
 	self assert: self repository workingCopy isModified not.
 ]
 
-{ #category : 'merge-operations' }
+{ #category : 'tests - merge cases' }
+IceMergeTest >> testMergeKeepsAnAddedPackage [
+
+	| base mergeCommit |
+	self workingCopy addPackageNamed: self packageName1.
+	base := self repository commitWithMessage: 'First commit'.
+	self repository createBranch: 'change' inCommit: base.
+	self workingCopy createClass: 'IceGeneratedClassForTesting' inPackage: self packageName1 asSymbol.
+	mergeCommit := self repository commitWithMessage: 'Change 1'.
+	(self repository branchNamed: 'master') checkout.
+	self workingCopy createClass: 'IceGeneratedClassForTesting2' inPackage: self packageName1 asSymbol.
+	self repository commitWithMessage: 'Change 2'.
+	self workingCopy addPackageNamed: self packageName2.
+
+	self workingCopy mergeCommit: mergeCommit.
+
+	self assert: self repository headCommit isMergeCommit.
+	self assert: self workingCopy packages size equals: 2.
+	self assertCollection: self workingCopy packageNames hasSameElements: {
+		self packageName1.
+		self packageName2 }.
+	self assertCollection: (self workingCopy modifiedPackages collect: #name) hasSameElements: { self packageName2 }
+]
+
+{ #category : 'tests - merge operations' }
 IceMergeTest >> testMergeNonFastForwardClassRemovalIsAppliedToWorkingCopy [
 
 	| headCommit mergeCommit |
@@ -612,7 +655,7 @@ IceMergeTest >> testMergeNonFastForwardClassRemovalIsAppliedToWorkingCopy [
 	self denyClassExists: 'IceGeneratedClassForTesting'.
 ]
 
-{ #category : 'merge-operations' }
+{ #category : 'tests - merge operations' }
 IceMergeTest >> testMergeNonFastForwardLocalMethodAdditionIsNotInMergeTree [
 
 	| headCommit mergeCommit mergeTree |
@@ -649,7 +692,7 @@ IceMergeTest >> testMergeNonFastForwardLocalMethodAdditionIsNotInMergeTree [
 
 ]
 
-{ #category : 'merge-operations' }
+{ #category : 'tests - merge operations' }
 IceMergeTest >> testMergeNonFastForwardLocalMethodModificationIsNotInMergeTree [
 
 	| headCommit mergeCommit mergeTree |
@@ -686,7 +729,7 @@ IceMergeTest >> testMergeNonFastForwardLocalMethodModificationIsNotInMergeTree [
 
 ]
 
-{ #category : 'merge-operations' }
+{ #category : 'tests - merge operations' }
 IceMergeTest >> testMergeNonFastForwardLocalMethodRemovalIsNotInMergeTree [
 
 	| headCommit mergeCommit mergeTree |
@@ -723,7 +766,7 @@ IceMergeTest >> testMergeNonFastForwardLocalMethodRemovalIsNotInMergeTree [
 
 ]
 
-{ #category : 'merge-operations' }
+{ #category : 'tests - merge operations' }
 IceMergeTest >> testMergeNonFastForwardMethodRemovalIsAppliedToWorkingCopy [
 
 	| headCommit mergeCommit |
@@ -755,7 +798,7 @@ IceMergeTest >> testMergeNonFastForwardMethodRemovalIsAppliedToWorkingCopy [
 
 ]
 
-{ #category : 'merge-cases' }
+{ #category : 'tests - merge cases' }
 IceMergeTest >> testTrimergeShouldRaiseError [
 	"If the image, HEAD and merge commit are three different commits, we should avoid merging.
 	
