@@ -61,7 +61,7 @@ IceGitLocalBranch >> commit: anIceGitCommit [
 		localBranch := self repositoryHandle lookupLocalBranch: self name.
 		gitcommit := self repositoryHandle revparse: anIceGitCommit id.
 		localBranch setTargetId: gitcommit id.
-		(repository head isBranch and: [ self = repository head ])
+		self = repository head
 			ifTrue: [ self repositoryHandle
 					checkout_treeish: gitcommit
 					opts:

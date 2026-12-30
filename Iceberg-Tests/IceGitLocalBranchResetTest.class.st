@@ -30,15 +30,17 @@ IceGitLocalBranchResetTest >> tearDown [
 { #category : 'tests' }
 IceGitLocalBranchResetTest >> testResetBranchWhileHeadIsDetached [
 
-	| repository branch parent |
+	| repository branch detachedCommit parent |
 	repository := fixture repository.
 	repository workingCopy createClass: 'IceGeneratedClassForTesting' inPackage: fixture packageName1 asSymbol.
 	repository commitWithMessage: 'Added IceGeneratedClassForTesting'.
 	branch := repository branch.
-	parent := branch commit parent.
-	branch commit checkout: IceCheckoutAllPackages new.
+	detachedCommit := branch commit.
+	parent := detachedCommit parent.
+	detachedCommit checkout: IceCheckoutAllPackages new.
 
 	branch resetToCommit: parent.
 
-	self assert: branch commit equals: parent
+	self assert: branch commit equals: parent.
+	self assert: repository head equals: detachedCommit
 ]
