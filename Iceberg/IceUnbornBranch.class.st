@@ -71,6 +71,12 @@ IceUnbornBranch >> hasUpstream [
 	^ false
 ]
 
+{ #category : 'comparing' }
+IceUnbornBranch >> hash [
+
+	^ self species hash
+]
+
 { #category : 'API - remotes' }
 IceUnbornBranch >> incomingCommits [
 	"I am unborn. I have no commits"
