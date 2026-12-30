@@ -62,6 +62,21 @@ IceLibgitRepositoryTest >> testOutgoingCommitsWithoutCommitIsEmpty [
 ]
 
 { #category : 'tests' }
+IceLibgitRepositoryTest >> testSetReferenceCommitWithoutLocation [
+
+	| repository commit |
+	repository := IceLibgitRepository new.
+	commit := IceUnknownCommit new
+		id: '1234567';
+		repository: repository;
+		yourself.
+
+	repository workingCopy referenceCommit: commit.
+
+	self assert: repository workingCopy referenceCommit equals: commit
+]
+
+{ #category : 'tests' }
 IceLibgitRepositoryTest >> testSharedRepositoriesLocation [
 
 	self assert: IceLibgitRepository sharedRepositoriesLocation exists
