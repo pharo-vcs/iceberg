@@ -138,7 +138,10 @@ IceWorkingCopy >> addPackages: aCollection [
 IceWorkingCopy >> addedPackages [
 	"The packages of the image that are not committed yet"
 
-	^ self addedPackagesIn: self modifiedPackages renamed: self renamedPackages since: self workingCopyState referenceCommits
+	| modified |
+	modified := self modifiedPackages.
+	modified ifEmpty: [ ^ #() ].
+	^ self addedPackagesIn: modified renamed: self renamedPackages since: self workingCopyState referenceCommits
 ]
 
 { #category : 'private - packages' }
@@ -738,9 +741,11 @@ IceWorkingCopy >> referenceCommit: aCommit [
 	self referenceCommit = aCommit
 		ifTrue: [ ^ self ].
 
-	oldCommits := self workingCopyState referenceCommits.
 	oldPackages := self loadedPackages.
 	oldRenames := self renamedPackages.
+	oldCommits := oldPackages
+		ifEmpty: [ #() ]
+		ifNotEmpty: [ self workingCopyState referenceCommits ].
 	referenceCommit := aCommit.
 	self refreshProjectFromRepository.
 	(self addedPackagesIn: oldPackages \ self packages renamed: oldRenames since: oldCommits) do: [ :each |
