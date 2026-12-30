@@ -113,11 +113,17 @@ IceDiff >> canRevertChanges [
 
 { #category : 'accessing' }
 IceDiff >> codeSubdirectoryNode [
-	
+
+	^ self codeSubdirectoryNodeIfNone: [ NotFound signalFor: self repository subdirectory ]
+]
+
+{ #category : 'accessing' }
+IceDiff >> codeSubdirectoryNodeIfNone: aBlock [
+	"A diff whose changes are all outside the code subdirectory has no node for it"
+
 	^ self repository subdirectory
-		ifNotEmpty: [ tree firstNodeSuchThat: [ :definition | self isCodeSubdirectory: definition ] ]
-		ifEmpty: [ tree ]
-		
+		  ifNotEmpty: [ tree firstNodeSuchThat: [ :definition | self isCodeSubdirectory: definition ] ifNone: aBlock ]
+		  ifEmpty: [ tree ]
 ]
 
 { #category : 'copying' }
@@ -235,9 +241,9 @@ IceDiff >> packageNameFromDirectory: aString [
 
 { #category : 'accessing' }
 IceDiff >> packages [
-	
-	tree isEmpty ifTrue: [ ^ #( ) ].
-	^ self codeSubdirectoryNode children
+
+	tree isEmpty ifTrue: [ ^ #(  ) ].
+	^ (self codeSubdirectoryNodeIfNone: [ ^ #(  ) ]) children
 ]
 
 { #category : 'accessing' }

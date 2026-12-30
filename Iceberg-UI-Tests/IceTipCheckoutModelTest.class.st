@@ -9,6 +9,14 @@ Class {
 	#tag : 'Browsers'
 }
 
+{ #category : 'utilities' }
+IceTipCheckoutModelTest >> modelOn: aCommit [
+
+	^ IceTipCheckoutModel new
+		  commitish: (IceTipCommitModel repositoryModel: (IceTipRepositoryModel on: self repository) on: aCommit);
+		  yourself
+]
+
 { #category : 'running' }
 IceTipCheckoutModelTest >> newFixture [
 
@@ -25,9 +33,7 @@ IceTipCheckoutModelTest >> testAddedPackageIsNotInTheDiff [
 	self repository commitWithMessage: 'Add a class'.
 	self workingCopy addPackageNamed: 'IceMockPackage3'.
 	self workingCopy createClass: 'IceAnotherGeneratedClassForTesting' inPackage: #IceMockPackage3.
-	model := IceTipCheckoutModel new
-		         commitish: (IceTipCommitModel repositoryModel: (IceTipRepositoryModel on: self repository) on: commit);
-		         yourself.
+	model := self modelOn: commit.
 
 	self assertCollection: (model diff entity packages collect: [ :each | each key ]) hasSameElements: { self packageName1 }.
 
@@ -35,4 +41,26 @@ IceTipCheckoutModelTest >> testAddedPackageIsNotInTheDiff [
 
 	self assertClassExists: 'IceAnotherGeneratedClassForTesting'.
 	self assert: (self workingCopy includesPackageNamed: 'IceMockPackage3')
+]
+
+{ #category : 'tests' }
+IceTipCheckoutModelTest >> testCheckoutKeepsAnAddedPackageWhenNoOtherPackageChanges [
+	"The diff of the preview has only a file outside the packages, and the checkout filters it again"
+
+	| commit model |
+	commit := self repository headCommit.
+	self repository location / 'README.md' writeStreamDo: [ :stream | stream << 'Read me' ].
+	self repository index addPath: (Path from: 'README.md').
+	self repository commitWithMessage: 'Add a file'.
+	self workingCopy addPackageNamed: 'IceMockPackage3'.
+	self workingCopy createClass: 'IceAnotherGeneratedClassForTesting' inPackage: #IceMockPackage3.
+	model := self modelOn: commit.
+
+	self assertEmpty: (model diff entity tree allChildren select: [ :each | each value definition isPackageDefinition ]).
+
+	model checkout.
+
+	self assert: self repository headCommit equals: commit.
+	self assertClassExists: 'IceAnotherGeneratedClassForTesting'.
+	self assert: (self workingCopy packageNamed: 'IceMockPackage3') isDirty
 ]
