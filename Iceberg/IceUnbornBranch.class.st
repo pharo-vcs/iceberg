@@ -12,7 +12,7 @@ Class {
 { #category : 'comparing' }
 IceUnbornBranch >> = anotherBranch [
 
-	^ anotherBranch isUnbornBranch
+	^ self species = anotherBranch species
 ]
 
 { #category : 'API - changes' }
@@ -69,6 +69,12 @@ IceUnbornBranch >> hasOutgoingCommitsTo: aRemote [
 { #category : 'testing' }
 IceUnbornBranch >> hasUpstream [
 	^ false
+]
+
+{ #category : 'comparing' }
+IceUnbornBranch >> hash [
+
+	^ self species hash
 ]
 
 { #category : 'API - remotes' }

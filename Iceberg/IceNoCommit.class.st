@@ -20,7 +20,7 @@ IceNoCommit class >> repository: aRepository [
 { #category : 'comparing' }
 IceNoCommit >> = aNoCommit [
 
-	^ aNoCommit isNoCommit
+	^ self species = aNoCommit species
 ]
 
 { #category : 'private - changes' }
