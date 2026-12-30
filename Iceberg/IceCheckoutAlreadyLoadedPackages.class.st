@@ -19,13 +19,13 @@ IceCheckoutAlreadyLoadedPackages class >> order [
 ]
 
 { #category : 'checkout' }
-IceCheckoutAlreadyLoadedPackages >> checkoutOn: anIceWorkingCopy [ 
-	
+IceCheckoutAlreadyLoadedPackages >> checkoutOn: anIceWorkingCopy [
+
 	self restoreOldPackageNamesIn: anIceWorkingCopy.
-	anIceWorkingCopy loadChangesInWorkingCopy: self diff.
+	anIceWorkingCopy loadChangesInWorkingCopy: self diffToLoad.
 	self repository setHead: committish.
 	anIceWorkingCopy referenceCommit: committish commit.
-	anIceWorkingCopy markAllPackagesAsClean.
+	self markCommittedPackagesAsCleanIn: anIceWorkingCopy
 ]
 
 { #category : 'testing' }

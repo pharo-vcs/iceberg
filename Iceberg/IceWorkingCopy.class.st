@@ -134,6 +134,25 @@ IceWorkingCopy >> addPackages: aCollection [
 	aCollection keysDo: [ :each | self addPackageNamed: each ]
 ]
 
+{ #category : 'API - packages' }
+IceWorkingCopy >> addedPackages [
+	"The packages of the image that are not committed yet"
+
+	^ self addedPackagesIn: self modifiedPackages renamed: self renamedPackages since: self workingCopyState referenceCommits
+]
+
+{ #category : 'private - packages' }
+IceWorkingCopy >> addedPackagesIn: aCollection renamed: renames since: commits [
+
+	^ aCollection select: [ :each |
+		  | oldName |
+		  oldName := renames
+			             detect: [ :renamed | renamed name = each name ]
+			             ifFound: [ :renamed | renamed oldName ]
+			             ifNone: [ each name ].
+		  self isPackageNamed: oldName addedSince: commits ]
+]
+
 { #category : 'accessing' }
 IceWorkingCopy >> adoptCommit: aCommit [
 
@@ -455,6 +474,15 @@ IceWorkingCopy >> isModified [
 	^ self project isDirty or: [ self loadedPackages anySatisfy: [ :e | e isDirty ] ]
 ]
 
+{ #category : 'private - packages' }
+IceWorkingCopy >> isPackageNamed: aName addedSince: commits [
+	"A package of my list that none of my commits holds is not committed yet. A commit that is not in the repository cannot tell."
+
+	^ commits noneSatisfy: [ :each |
+		  each isUnknownCommit or: [
+			  each isNoCommit not and: [ (repository includesCommit: each) not or: [ each includesPackageNamed: aName ] ] ] ]
+]
+
 { #category : 'testing' }
 IceWorkingCopy >> isWorkingCopy [
 	
@@ -706,11 +734,17 @@ IceWorkingCopy >> referenceCommit [
 { #category : 'accessing' }
 IceWorkingCopy >> referenceCommit: aCommit [
 
+	| oldCommits oldPackages oldRenames |
 	self referenceCommit = aCommit
 		ifTrue: [ ^ self ].
 
+	oldCommits := self workingCopyState referenceCommits.
+	oldPackages := self loadedPackages.
+	oldRenames := self renamedPackages.
 	referenceCommit := aCommit.
-	self refreshProjectFromRepository
+	self refreshProjectFromRepository.
+	(self addedPackagesIn: oldPackages \ self packages renamed: oldRenames since: oldCommits) do: [ :each |
+		self basicAddPackage: each ]
 ]
 
 { #category : 'API - commits' }

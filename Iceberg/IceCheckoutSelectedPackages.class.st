@@ -26,17 +26,15 @@ IceCheckoutSelectedPackages class >> order [
 
 { #category : 'checkout' }
 IceCheckoutSelectedPackages >> checkoutOn: anIceWorkingCopy [
-		
+
 	self restoreOldPackageNamesIn: anIceWorkingCopy.
-	anIceWorkingCopy loadChangesInWorkingCopy: self diff.
+	anIceWorkingCopy loadChangesInWorkingCopy: self diffToLoad.
 	self repository setHead: committish.
 	anIceWorkingCopy referenceCommit: committish commit.
 
 	anIceWorkingCopy loadPackagesNamed: packageNames.
 
-	anIceWorkingCopy markAllPackagesAsClean.
-	
-
+	self markCommittedPackagesAsCleanIn: anIceWorkingCopy
 ]
 
 { #category : 'accessing' }

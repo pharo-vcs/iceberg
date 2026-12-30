@@ -540,6 +540,25 @@ IceMergeTest >> testMergeFastForwardMethodRemovalIsAppliedToWorkingCopy [
 ]
 
 { #category : 'tests - merge cases' }
+IceMergeTest >> testMergeForgetsThePackageThatItRemoves [
+
+	| mergeCommit |
+	self workingCopy addPackageNamed: self packageName1.
+	self workingCopy addPackageNamed: self packageName2.
+	self repository createBranch: 'change' inCommit: (self repository commitWithMessage: 'First commit').
+	(self workingCopy packageNamed: self packageName2) remove.
+	mergeCommit := self repository commitWithMessage: 'Remove a package'.
+	(self repository branchNamed: 'master') checkout.
+	self workingCopy createClass: 'IceGeneratedClassForTesting' inPackage: self packageName1 asSymbol.
+	self repository commitWithMessage: 'Change 1'.
+	self assert: (self workingCopy includesPackageNamed: self packageName2).
+
+	self workingCopy mergeCommit: mergeCommit.
+
+	self assertCollection: self workingCopy packageNames hasSameElements: { self packageName1 }
+]
+
+{ #category : 'tests - merge cases' }
 IceMergeTest >> testMergeImageReferenceCommitInHistoryShouldDoNothing [
 
 	"If the image corresponds to the merge commit and is in the history of the head commit, the merge should be ignored.
@@ -580,6 +599,30 @@ IceMergeTest >> testMergeImageReferenceCommitInHistoryShouldDoNothing [
 	self assert: headCommit parent equals: self repository workingCopy referenceCommit.
 	self assert: mergeCommit equals: self repository workingCopy referenceCommit.
 	self assert: self repository workingCopy isModified not.
+]
+
+{ #category : 'tests - merge cases' }
+IceMergeTest >> testMergeKeepsAnAddedPackage [
+
+	| base mergeCommit |
+	self workingCopy addPackageNamed: self packageName1.
+	base := self repository commitWithMessage: 'First commit'.
+	self repository createBranch: 'change' inCommit: base.
+	self workingCopy createClass: 'IceGeneratedClassForTesting' inPackage: self packageName1 asSymbol.
+	mergeCommit := self repository commitWithMessage: 'Change 1'.
+	(self repository branchNamed: 'master') checkout.
+	self workingCopy createClass: 'IceGeneratedClassForTesting2' inPackage: self packageName1 asSymbol.
+	self repository commitWithMessage: 'Change 2'.
+	self workingCopy addPackageNamed: self packageName2.
+
+	self workingCopy mergeCommit: mergeCommit.
+
+	self assert: self repository headCommit isMergeCommit.
+	self assert: self workingCopy packages size equals: 2.
+	self assertCollection: self workingCopy packageNames hasSameElements: {
+		self packageName1.
+		self packageName2 }.
+	self assertCollection: (self workingCopy modifiedPackages collect: #name) hasSameElements: { self packageName2 }
 ]
 
 { #category : 'tests - merge operations' }

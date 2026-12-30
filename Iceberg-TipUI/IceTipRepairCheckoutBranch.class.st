@@ -22,7 +22,7 @@ This situation happens because the code loaded in your image does not correspond
 
 This action opens a preview window before doing any change.
 
-This operation will modify the state of your working copy on disk. All non-committed changes in your disk working copy that are not in the image will be lost (this can happen if you edited the repository from outside). If you want to keep them, perform a commit from outside before.'
+This operation will modify the state of your working copy on disk. Non-committed changes in your disk working copy that are not in the image are kept (this can happen if you edited the repository from outside). If the branch changes the same files, the checkout is refused.'
 ]
 
 { #category : 'accessing' }

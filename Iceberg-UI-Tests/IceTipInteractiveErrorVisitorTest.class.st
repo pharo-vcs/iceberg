@@ -81,9 +81,8 @@ IceTipInteractiveErrorVisitorTest >> testCheckoutConflict [
 
 { #category : 'tests' }
 IceTipInteractiveErrorVisitorTest >> testCheckoutOverAnEditedFile [
-	"Iceberg forces its own checkouts, so ask libgit for one that keeps the edited files"
 
-	| target commit file handle |
+	| target commit file |
 	target := self repository headCommit.
 	self repository workingCopy addPackageNamed: self packageName2.
 	commit := self repository commitWithMessage: 'Add a package'.
@@ -91,8 +90,7 @@ IceTipInteractiveErrorVisitorTest >> testCheckoutOverAnEditedFile [
 	file ensureDelete.
 	file writeStreamDo: [ :stream | stream nextPutAll: 'edited' ].
 
-	handle := self repository repositoryHandle.
-	self execute: [ self repository handleLibgitError: [ handle checkout_treeish: (handle revparse: target id) object ] ].
+	self execute: [ target checkout ].
 
 	self assertDialogTitle: 'Iceberg conflicts while checking out' message: '1 conflict prevents checkout'.
 	self assert: self repository headCommit equals: commit.

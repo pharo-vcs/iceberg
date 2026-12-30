@@ -329,6 +329,19 @@ IceMemoryRepository >> localBranches [
 			yourself ]
 ]
 
+{ #category : 'API - history' }
+IceMemoryRepository >> lookupCommit: commitId ifAbsent: aBlock [
+
+	^ branchRepository allVersionInfos
+		  detect: [ :each | each id asString = commitId ]
+		  ifFound: [ :info |
+			  IceMemoryCommit new
+				  repository: self;
+				  mcCommit: (branchRepository versionWithInfo: info);
+				  yourself ]
+		  ifNone: aBlock
+]
+
 { #category : 'private - monticello' }
 IceMemoryRepository >> mcVersionFor: iceVersion [
 
