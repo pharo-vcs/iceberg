@@ -54,6 +54,21 @@ IceGitHubAPITest >> testABlankTokenIsNotAccepted [
 ]
 
 { #category : 'tests' }
+IceGitHubAPITest >> testEnsureCredentialsAnswersTheCredentialsThatTheUserGives [
+
+	| credentials |
+	SpWindowSimulateOpenModal
+		value: [ :window |
+			window presenter usernameInput text: 'someone'.
+			window presenter passwordInput text: 'made-up token'.
+			window triggerOkAction ]
+		during: [ credentials := IceGitHubAPI ensureCredentials ].
+
+	self assert: credentials username equals: 'someone'.
+	self assert: credentials password equals: 'made-up token'
+]
+
+{ #category : 'tests' }
 IceGitHubAPITest >> testOtherResponsesDoNotAskForAToken [
 
 	| isAsked |
