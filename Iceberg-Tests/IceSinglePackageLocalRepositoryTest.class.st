@@ -648,6 +648,21 @@ IceSinglePackageLocalRepositoryTest >> testDetachedHeadCannotCommit [
 	self should: [self repository validateCanCommit] raise: IceWorkingCopyDesyncronized.
 ]
 
+{ #category : 'tests - changes' }
+IceSinglePackageLocalRepositoryTest >> testDiffToParentOnInitialCommit [
+
+	| initialCommit diff |
+	initialCommit := self repository headCommit.
+	[ initialCommit ancestors isEmpty ] whileFalse: [
+		initialCommit := initialCommit ancestors first ].
+
+	self assertEmpty: initialCommit ancestors.
+	diff := initialCommit diffToParent.
+	self assert: diff sourceVersion equals: initialCommit.
+	self assert: diff targetVersion isNoCommit.
+	self assert: diff targetVersion repository equals: self repository
+]
+
 { #category : 'tests - queries' }
 IceSinglePackageLocalRepositoryTest >> testIsAncestorOfFollowsTheHistory [
 
