@@ -16,6 +16,42 @@ IceGitMergeTest >> assertFile: aString hasContents: contents mode: anInteger [
 ]
 
 { #category : 'utilities' }
+IceGitMergeTest >> assertMergeKeepsUncommittedChanges: aBranch [
+
+	| location |
+	location := self repository location.
+	self editFile: 'kept'.
+	self editFile: 'untracked'.
+
+	aBranch merge.
+
+	self assertClassExists: 'IceGeneratedClassForTesting'.
+	self assert: (location / 'changed') contents equals: 'other'.
+	self deny: (location / 'removed/file') exists.
+	#( 'kept' 'untracked' ) do: [ :each | self assert: (location / each) contents equals: 'edited' ].
+	self assertCollection: self repository uncommittedFiles hasSameElements: #( 'kept' 'untracked' )
+]
+
+{ #category : 'utilities' }
+IceGitMergeTest >> assertMergeOf: aBranch isRefusedAfterEditing: aString [
+	"Neither the branch, nor the files, nor the image may change."
+
+	| head reference file |
+	head := self repository headCommit.
+	reference := self workingCopy referenceCommit.
+	file := self repository location / aString.
+	self editFile: aString.
+
+	self should: [ aBranch merge ] raise: IceCheckoutConflictError.
+
+	self assert: self repository headCommit equals: head.
+	self assert: self workingCopy referenceCommit equals: reference.
+	self denyClassExists: 'IceGeneratedClassForTesting'.
+	self assert: file contents equals: 'edited'.
+	self assertCollection: self repository uncommittedFiles hasSameElements: { aString }
+]
+
+{ #category : 'utilities' }
 IceGitMergeTest >> commitFile: aString contents: contents mode: anInteger [
 	"Give the mode to the index, because the disk does not have the mode of a symbolic link, nor any mode on Windows."
 
@@ -44,6 +80,43 @@ IceGitMergeTest >> commitOtherFile [
 	fileRef writeStreamDo: [ :stream | stream << 'other' ].
 	self repository index addPath: (fileRef relativeTo: self repository location).
 	^ self repository commitWithMessage: 'Other file'
+]
+
+{ #category : 'utilities' }
+IceGitMergeTest >> createDivergingBranch [
+	"Create the branch 'other', which changes the package and the file 'changed' and removes the only file of 'removed', then come back to the first branch and make it diverge. Answer the other branch."
+
+	| other |
+	other := self createIncomingBranch.
+	self workingCopy createClass: 'IceGeneratedClassForTesting2' inPackage: self packageName1 asSymbol.
+	self repository commitWithMessage: 'Diverge'.
+	^ other
+]
+
+{ #category : 'utilities' }
+IceGitMergeTest >> createIncomingBranch [
+	"Create the branch 'other', which changes the package and the file 'changed' and removes the only file of 'removed', then come back to the first branch. Answer the other branch."
+
+	| branch other |
+	self workingCopy addPackageNamed: self packageName1.
+	#( 'changed' 'kept' 'removed/file' ) do: [ :each | self commitFile: each contents: 'committed' mode: 8r100644 ].
+	branch := self repository branch.
+	self repository createBranch: 'other'.
+	self workingCopy createClass: 'IceGeneratedClassForTesting' inPackage: self packageName1 asSymbol.
+	(self repository location / 'removed/file') delete.
+	self repository index addPath: (Path from: 'removed/file').
+	self commitFile: 'changed' contents: 'other' mode: 8r100644.
+	other := self repository branch.
+	branch checkout.
+	^ other
+]
+
+{ #category : 'utilities' }
+IceGitMergeTest >> editFile: aString [
+
+	(self repository location / aString)
+		ensureDelete;
+		writeStreamDo: [ :stream | stream << 'edited' ]
 ]
 
 { #category : 'running' }
@@ -75,6 +148,40 @@ IceGitMergeTest >> testConflictFile [
 	self should: [ branchRemove merge ] raise: IceMergeResolutionRequest
 ]
 
+{ #category : 'tests - uncommitted files' }
+IceGitMergeTest >> testFastForwardKeepsUncommittedFileChanges [
+
+	| other |
+	other := self createIncomingBranch.
+
+	self assertMergeKeepsUncommittedChanges: other.
+
+	self assert: self repository headCommit equals: other commit
+]
+
+{ #category : 'tests' }
+IceGitMergeTest >> testFastForwardOfADetachedHeadChangesNothing [
+
+	| other head reference |
+	other := self createIncomingBranch.
+	head := self repository headCommit.
+	reference := self workingCopy referenceCommit.
+	head checkout.
+
+	self should: [ other commit merge ] raise: IceNotInBranch.
+
+	self assert: self repository headCommit equals: head.
+	self assert: self workingCopy referenceCommit equals: reference.
+	self denyClassExists: 'IceGeneratedClassForTesting'.
+	self assertEmpty: self repository uncommittedFiles
+]
+
+{ #category : 'tests - uncommitted files' }
+IceGitMergeTest >> testFastForwardRefusesToOverwriteAnEditedFile [
+
+	self assertMergeOf: self createIncomingBranch isRefusedAfterEditing: 'changed'
+]
+
 { #category : 'tests' }
 IceGitMergeTest >> testMergeBinaryFileAdditionCreatesFileInWorkingCopy [
 	| fileRef branchMaster newBranch |
@@ -99,6 +206,108 @@ IceGitMergeTest >> testMergeBinaryFileAdditionCreatesFileInWorkingCopy [
 
 	newBranch merge.
 	self assert: fileRef exists.
+]
+
+{ #category : 'tests' }
+IceGitMergeTest >> testMergeCommitIgnoresTheFilesOfTheFinder [
+	"macOS creates them in each directory that the user opens."
+
+	| other |
+	other := self createDivergingBranch.
+	self editFile: 'removed/.DS_Store'.
+
+	other merge.
+
+	self assertClassExists: 'IceGeneratedClassForTesting'
+]
+
+{ #category : 'tests - uncommitted files' }
+IceGitMergeTest >> testMergeCommitKeepsTheFilesThatOnlyTheHeadHasInARemovedDirectory [
+	"Both branches change the directory, so it is a conflict."
+
+	| other merge |
+	other := self createIncomingBranch.
+	self commitFile: 'removed/new' contents: 'committed' mode: 8r100644.
+	merge := IceMerge new
+		         repository: self repository;
+		         mergeCommit: other commit;
+		         yourself.
+	merge calculateChanges.
+	merge conflictsDo: [ :conflict | conflict selectLeft ].
+
+	merge updateHead.
+
+	self assert: self repository headCommit isMergeCommit.
+	self assert: (self repository location / 'removed/new') contents equals: 'committed'.
+	self assertEmpty: self repository uncommittedFiles
+]
+
+{ #category : 'tests - uncommitted files' }
+IceGitMergeTest >> testMergeCommitKeepsUncommittedFileChanges [
+
+	self assertMergeKeepsUncommittedChanges: self createDivergingBranch.
+
+	self assert: self repository headCommit isMergeCommit
+]
+
+{ #category : 'tests - uncommitted files' }
+IceGitMergeTest >> testMergeCommitRefusesToDeleteAnUntrackedFileOfARemovedDirectory [
+
+	self assertMergeOf: self createDivergingBranch isRefusedAfterEditing: 'removed/untracked'
+]
+
+{ #category : 'tests - uncommitted files' }
+IceGitMergeTest >> testMergeCommitRefusesToOverwriteAnEditedFile [
+
+	self assertMergeOf: self createDivergingBranch isRefusedAfterEditing: 'changed'
+]
+
+{ #category : 'tests - uncommitted files' }
+IceGitMergeTest >> testMergeCommitRefusesToOverwriteAnEditedFileOfAPackageThatItWrites [
+	"The merge does not change this file, but it writes the whole package."
+
+	self assertMergeOf: self createDivergingBranch isRefusedAfterEditing: self packageName1 , '/package.st'
+]
+
+{ #category : 'tests - uncommitted files' }
+IceGitMergeTest >> testMergeCommitWithoutChangesKeepsUncommittedFileChanges [
+	"The other branch reverts its own change, so the merge writes no file."
+
+	| branch other |
+	self commitFile: 'kept' contents: 'committed' mode: 8r100644.
+	branch := self repository branch.
+	self repository createBranch: 'other'.
+	self commitFile: 'kept' contents: 'other' mode: 8r100644.
+	self commitFile: 'kept' contents: 'committed' mode: 8r100644.
+	other := self repository branch.
+	branch checkout.
+	self commitOtherFile.
+	self editFile: 'kept'.
+
+	other merge.
+
+	self assert: self repository headCommit isMergeCommit.
+	self assert: (self repository location / 'kept') contents equals: 'edited'.
+	self assertCollection: self repository uncommittedFiles hasSameElements: #( 'kept' )
+]
+
+{ #category : 'tests - uncommitted files' }
+IceGitMergeTest >> testMergeCommitWritesTheModesOfTheFiles [
+
+	| branch other |
+	OSPlatform current isWindows ifTrue: [ ^ self skip ].
+	self commitFile: 'run.sh' contents: 'committed' mode: 8r100755.
+	branch := self repository branch.
+	self repository createBranch: 'other'.
+	self commitFile: 'run.sh' contents: 'other' mode: 8r100755.
+	other := self repository branch.
+	branch checkout.
+	self commitOtherFile.
+
+	other merge.
+
+	self assert: (self repository location / 'run.sh') isExecutable.
+	self assertEmpty: self repository uncommittedFiles
 ]
 
 { #category : 'tests - file modes' }
@@ -512,6 +721,16 @@ IceGitMergeTest >> testMergeWithMissingProjectFile [
 	incomingBranch merge.
 		
 	self assert: self repository workingCopy referenceCommit comment equals: 'Merge ' , incomingBranch commit id
+]
+
+{ #category : 'tests' }
+IceGitMergeTest >> testRefusedFastForwardNamesTheEditedFile [
+
+	| other |
+	other := self createIncomingBranch.
+	self editFile: 'changed'.
+
+	self should: [ other merge ] raise: IceCheckoutConflictError withExceptionDo: [ :error | self assert: error messageText equals: 'The merge would overwrite uncommitted changes of changed' ]
 ]
 
 { #category : 'tests' }
