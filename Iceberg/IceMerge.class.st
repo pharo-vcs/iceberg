@@ -63,18 +63,20 @@ IceMerge >> conflictsDo: aBlockClosure [
 { #category : 'execution' }
 IceMerge >> execute [
 	"at begining of this, there is a possibility that imageCommit needs to be 'fixed' to use."
+
 	| commitToAdvance |
 	mergeCommit validateCanMerge.
 	self isAlreadyMerged ifTrue: [ ^ self ].
+	self validateKeepsFileChanges.
 
 	" 1 - Merge changes.
 	If the image and merge commit are the same, and the headCommit is their ancestor, we should do nothing.
-	Otherwise, we should merge the two commits we have, discerning well which is the left and which is the right commit." 
+	Otherwise, we should merge the two commits we have, discerning well which is the left and which is the right commit."
 	self resolveConflicts.
 	commitToAdvance := self updateHead.
-	
+
 	self updateWorkingCopy.
-	
+
 	^ commitToAdvance
 ]
 
@@ -259,21 +261,19 @@ IceMerge >> updateHead [
 	 - the working copy
 	 - the current branch"
 
-	| commitToAdvance |
 	self headCommit = mergeCommit ifTrue: [ "Only the image is behind. Moving the branch to its own commit would discard the changes of the files on the disk that are not committed."
 		repository workingCopy adoptCommit: mergeCommit.
 		^ self ].
-	commitToAdvance := self isFastForward
-		                   ifTrue: [ "Fast-forward. There is no need to update the working copy in disk.
-			Changing the commit in the branch below will checkout the commit in disk."
-			                   repository workingCopy adoptCommit: mergeCommit.
-			                   mergeCommit ]
-		                   ifFalse: [ "Merge case"
-			                   repository workingCopy setMergeStateBetweenCommits: {
-				                   self leftCommit.
-				                   mergeCommit }.
-			                   repository workingCopy commitChanges: self withMessage: 'Merge ' , mergeCommit id asString force: true ].
-	repository branch commit: commitToAdvance
+	self isFastForward
+		ifTrue: [ "There is no need to write the changes on the disk. Advancing the branch checks the commit out."
+			repository workingCopy adoptCommit: mergeCommit.
+			repository fastForwardTo: mergeCommit ]
+		ifFalse: [ "Merge case. The commit advances the branch."
+			repository workingCopy setMergeStateBetweenCommits: {
+				self leftCommit.
+				mergeCommit }.
+			repository workingCopy commitChanges: self withMessage: 'Merge ' , mergeCommit id asString force: true.
+			repository checkoutFilesWrittenBy: self ]
 ]
 
 { #category : 'execution' }
@@ -283,4 +283,15 @@ IceMerge >> updateWorkingCopy [
 	In case the commit was already in the history, merge is a null object with no changes"
 	repository workingCopy loadChangesInWorkingCopy: self changesToWorkingCopyTree.
 	repository workingCopy refreshDirtyPackages
+]
+
+{ #category : 'validation' }
+IceMerge >> validateKeepsFileChanges [
+	"Signal an error, before anything changes, if I would overwrite changes of the files on the disk that are not committed, or if there is no branch to advance."
+
+	self headCommit = mergeCommit ifTrue: [ "Only the image is behind" ^ self ].
+	repository head validateIsBranch.
+	self isFastForward
+		ifTrue: [ repository validateCanFastForwardTo: mergeCommit ]
+		ifFalse: [ repository validateCanWriteMerge: self ]
 ]

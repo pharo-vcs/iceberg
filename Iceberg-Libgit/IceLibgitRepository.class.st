@@ -323,6 +323,23 @@ IceLibgitRepository >> checkoutFilesOf: anIceGitCommit strategy: aCheckoutStrate
 						yourself) ] ]
 ]
 
+{ #category : 'API - working copy' }
+IceLibgitRepository >> checkoutFilesWrittenBy: anIceMerge [
+	"The merge does not write the modes of the files nor the symbolic links, so let git write them. Leave the other files alone, because they can have changes that are not committed."
+
+	| written paths |
+	written := self pathsWrittenBy: anIceMerge.
+	"Without paths, git would check out all the files."
+	written ifEmpty: [ ^ self ].
+	"Need to keep the reference, if not it is garbage collected. As the options are only passed to a FFI call"
+	paths := LGitStringArray withAll: written asArray.
+	self handleLibgitError: [
+		self repositoryHandle checkout_treeish: self headCommit libgitCommit opts: (LGitCheckoutOptions defaults
+			 checkoutStrategy: LGitCheckoutStrategyEnum git_checkout_force value | LGitCheckoutStrategyEnum git_checkout_disable_pathspec_match value;
+			 prim_paths: paths;
+			 yourself) ]
+]
+
 { #category : 'initialization' }
 IceLibgitRepository >> close [
 	
@@ -523,6 +540,14 @@ IceLibgitRepository >> dryRunStrategy [
 	"GIT_CHECKOUT_DRY_RUN, which LGitCheckoutStrategyEnum does not have: find the conflicts and change nothing."
 
 	^ self safeStrategy | (1 << 24)
+]
+
+{ #category : 'API - working copy' }
+IceLibgitRepository >> fastForwardTo: anIceGitCommit [
+	"Check out before the branch moves: the safe checkout compares the files on the disk with the head commit."
+
+	self checkoutFilesOf: anIceGitCommit strategy: self safeStrategy.
+	self handleLibgitError: [ (self repositoryHandle lookupLocalBranch: self branch name) setTargetId: (LGitId fromHexString: anIceGitCommit id) ]
 ]
 
 { #category : 'private - libgit' }
@@ -806,6 +831,18 @@ IceLibgitRepository >> packageLocationFor: anIceSavedPackage [
 	^ packageLocation
 ]
 
+{ #category : 'private - libgit' }
+IceLibgitRepository >> pathsWrittenBy: anIceMerge [
+	"The files, and the directories that are written or deleted as a whole, such as the ones of the packages"
+
+	| visitor |
+	visitor := IceMergePathsVisitor new
+		           index: self newIndex;
+		           yourself.
+	anIceMerge tree accept: visitor.
+	^ visitor paths
+]
+
 { #category : 'private - tags' }
 IceLibgitRepository >> peelTag: anIceTag [ 
 	self handleLibgitError: [ | lgitRef |
@@ -858,6 +895,12 @@ IceLibgitRepository >> refuseToOverwriteStagedFiles: paths with: aTree [
 	conflicts := paths intersection: (self stagedFilesSince: aTree).
 	conflicts ifNotEmpty: [
 		IceCheckoutConflictError signal: 'The checkout would overwrite staged changes of ' , (', ' join: conflicts sorted) ]
+]
+
+{ #category : 'private - libgit' }
+IceLibgitRepository >> refuseToOverwriteUncommittedFiles: paths [
+
+	paths ifNotEmpty: [ IceCheckoutConflictError signal: 'The merge would overwrite uncommitted changes of ' , (', ' join: paths sorted) ]
 ]
 
 { #category : 'private - libgit' }
@@ -1033,6 +1076,40 @@ IceLibgitRepository >> tags [
 		^ self repositoryHandle tags
 			collect: [ :each | 
 				IceTag named: each inRepository: self ] ]
+]
+
+{ #category : 'private - libgit' }
+IceLibgitRepository >> uncommittedFiles [
+	"The files that differ from the head commit, staged or not, and the untracked ones. Ignored files do not count."
+
+	| paths |
+	paths := OrderedCollection new.
+	self handleLibgitError: [
+		self repositoryHandle index allFilesStatusDo: [ :path :status :payload |
+			status = LGitStatusTypeEnum git_status_ignored value ifFalse: [ paths add: path ].
+			0 ] ].
+	^ paths
+]
+
+{ #category : 'validation' }
+IceLibgitRepository >> validateCanFastForwardTo: anIceGitCommit [
+
+	[ self checkoutFilesOf: anIceGitCommit strategy: self dryRunStrategy ]
+		on: IceCheckoutConflictError
+		do: [ :error | "libgit only gives the number of conflicts."
+			self refuseToOverwriteUncommittedFiles: ((self headCommit libgitCommit tree diffTo: anIceGitCommit libgitCommit tree) files intersection: self uncommittedFiles).
+			error pass ]
+]
+
+{ #category : 'validation' }
+IceLibgitRepository >> validateCanWriteMerge: anIceMerge [
+	"A merge writes whole packages, so a change in a file of a package that it writes would be lost even if the merge does not change this file. The files that the Finder of macOS creates in the directories hold nothing to keep."
+
+	| written writtenOrParents |
+	written := self pathsWrittenBy: anIceMerge.
+	writtenOrParents := written union: (self directoriesOf: written).
+	self refuseToOverwriteUncommittedFiles: (self uncommittedFiles select: [ :path |
+		 (path endsWith: '.DS_Store') not and: [ (writtenOrParents includes: path) or: [ (self directoriesOf: { path }) anySatisfy: [ :directory | written includes: directory ] ] ] ])
 ]
 
 { #category : 'API - accessing' }

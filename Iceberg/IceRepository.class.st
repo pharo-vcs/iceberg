@@ -330,6 +330,13 @@ IceRepository >> checkoutBranch: branchName [
 			self createBranch: branchName ]) checkout
 ]
 
+{ #category : 'API - working copy' }
+IceRepository >> checkoutFilesWrittenBy: anIceMerge [
+	"Put the files that the merge wrote in the state of its commit. A repository without files on disk has none."
+
+	
+]
+
 { #category : 'API - cherry-picking' }
 IceRepository >> cherryPickFrom: anotherCommit [ 
 
@@ -461,6 +468,13 @@ IceRepository >> ensureBranch: branchName [
 	(self hasLocalBranchNamed: branchName)
 		ifFalse: [ self createBranch: branchName ]
 
+]
+
+{ #category : 'API - working copy' }
+IceRepository >> fastForwardTo: aCommit [
+	"Advance the current branch to a commit that has it in its history, and keep the changes of the files on the disk that are not committed. Does not modify the image."
+
+	self branch commit: aCommit
 ]
 
 { #category : 'API - remotes' }
@@ -1023,6 +1037,13 @@ IceRepository >> validateCanCommit [
 ]
 
 { #category : 'validation' }
+IceRepository >> validateCanFastForwardTo: aCommit [
+	"Signal an error if the files of aCommit would overwrite changes that are not committed. A repository without files on disk has none."
+
+	
+]
+
+{ #category : 'validation' }
 IceRepository >> validateCanPull [
 	self isModified 
 		ifTrue: [ IceShouldCommitBeforePull signal ]
@@ -1043,6 +1064,13 @@ IceRepository >> validateCanPushTo: aRemote [
 		asResumable;
 		remote: aRemote;
 		signal
+]
+
+{ #category : 'validation' }
+IceRepository >> validateCanWriteMerge: anIceMerge [
+	"Signal an error if the files that the merge writes would overwrite changes that are not committed. A repository without files on disk has none."
+
+	
 ]
 
 { #category : 'API - history' }

@@ -37,8 +37,9 @@ IceGitIndex >> addPath: aPath [
 
 { #category : 'operations' }
 IceGitIndex >> addToGitIndex [
+	"Without paths, git would add all the files, with their changes that are not part of the commit."
 
-	repository addFilesToIndex: modifiedFilePaths.
+	modifiedFilePaths ifNotEmpty: [ repository addFilesToIndex: modifiedFilePaths ]
 ]
 
 { #category : 'API - committing' }
@@ -95,6 +96,12 @@ IceGitIndex >> libGitCommitsFrom: aLGitRepository for: aListOfCommitish [
 	^ aListOfCommitish collect: 
 		[ :commitish | 
 		LGitCommit of: aLGitRepository fromId: (LGitId fromHexString: commitish id) ]
+]
+
+{ #category : 'accessing' }
+IceGitIndex >> modifiedFilePaths [
+
+	^ modifiedFilePaths
 ]
 
 { #category : 'storing' }
