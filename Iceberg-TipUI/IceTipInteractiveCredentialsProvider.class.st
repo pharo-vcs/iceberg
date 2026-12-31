@@ -1,5 +1,5 @@
 "
-I am a credential provider that requires the missing plaintext credential to the user.
+I am a credential provider that asks the user for the missing or refused credentials.
 "
 Class {
 	#name : 'IceTipInteractiveCredentialsProvider',
@@ -34,13 +34,14 @@ IceTipInteractiveCredentialsProvider >> obtainCredentials: credentialsToReturn [
 
 { #category : 'private' }
 IceTipInteractiveCredentialsProvider >> obtainPlaintextCredentials: credentialsToReturn [
+
 	| returnedCred |
-	
 	returnedCred := (credentialsToReturn askForModelClassOn: remote host) new
-		askingHostname: remote host;
-		credentialStore: self credentialStore;		
-		openModal;
-		credentials.
+		                askingHostname: remote host;
+		                credentialStore: self credentialStore;
+		                credentials: credentialsToReturn;
+		                openModal;
+		                credentials.
 
 	credentialsToReturn readFrom: returnedCred
 ]

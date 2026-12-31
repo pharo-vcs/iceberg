@@ -12,6 +12,20 @@ IceGitHubCreatePullRequestPresenterTest >> newFixture [
 	^ IceSinglePackageFixture inGit
 ]
 
+{ #category : 'private' }
+IceGitHubCreatePullRequestPresenterTest >> newPresenterWithPassword: aString [
+
+	self repository addRemote: (IceGitRemote name: 'origin' url: 'git@github.com:owner/name.git').
+	^ IceGitHubCreatePullRequestPresenterMock
+		  newApplication: SpApplication new
+		  repository: self repository
+		  credentials: (IcePlaintextCredentials new
+			   username: 'someone';
+			   password: aString;
+			   yourself)
+		  headRemote: self repository origin
+]
+
 { #category : 'tests' }
 IceGitHubCreatePullRequestPresenterTest >> testCommentGrowsWithTheWindow [
 
@@ -30,4 +44,16 @@ IceGitHubCreatePullRequestPresenterTest >> testCommentGrowsWithTheWindow [
 	window resize: 700 @ 600.
 	window adapter widget fullBounds.
 	self assert: presenter bodyPanel adapter widget height equals: height + 200 ] ensure: [ window close ]
+]
+
+{ #category : 'tests' }
+IceGitHubCreatePullRequestPresenterTest >> testIsAuthenticated [
+
+	self assert: (self newPresenterWithPassword: 'valid token') isAuthenticated
+]
+
+{ #category : 'tests' }
+IceGitHubCreatePullRequestPresenterTest >> testIsNotAuthenticatedWithRefusedCredentials [
+
+	self deny: (self newPresenterWithPassword: 'account password') isAuthenticated
 ]

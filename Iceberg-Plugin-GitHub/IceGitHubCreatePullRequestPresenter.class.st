@@ -312,6 +312,13 @@ IceGitHubCreatePullRequestPresenter >> initializeRepository: aRepository credent
 	self initialize
 ]
 
+{ #category : 'testing' }
+IceGitHubCreatePullRequestPresenter >> isAuthenticated [
+	"Whether GitHub accepted the credentials. GitHub gives the information of a public repository to everybody, even when it refuses the credentials, but it gives the permissions to authenticated users only."
+
+	^ self gitRepositoryInfo includesKey: 'permissions'
+]
+
 { #category : 'accessing' }
 IceGitHubCreatePullRequestPresenter >> lastCommitMessage [
 

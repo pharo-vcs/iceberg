@@ -161,9 +161,13 @@ IceCredentialsProvider >> plaintextCredentials [
 
 { #category : 'actions' }
 IceCredentialsProvider >> providePlaintextCredentials [
-	^self plaintextCredentials isPresent
-		ifTrue: [ self plaintextCredentials copy ]
-		ifFalse: [ self providePlaintextCredentialsTo: IcePlaintextCredentials new ].
+
+	| credentials |
+	self plaintextCredentials isPresent ifTrue: [ ^ self plaintextCredentials copy ].
+
+	credentials := IcePlaintextCredentials new.
+	self providePlaintextCredentialsTo: credentials.
+	^ credentials
 ]
 
 { #category : 'actions' }
