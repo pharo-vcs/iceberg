@@ -151,7 +151,7 @@ IceTipVersionHistoryBrowser >> newDiffPanelLeft: leftString right: rightString [
 { #category : 'private' }
 IceTipVersionHistoryBrowser >> newDiffPresenter [
 	
-	selectedModel ifNil: [ ^ self ].
+	selectedModel ifNil: [ ^ self newNullPresenter ].
 	^ self 
 		newDiffPanelLeft: ((self model commitModelAfter: selectedModel) 
 			ifNotNil: #source
@@ -172,7 +172,7 @@ IceTipVersionHistoryBrowser >> newInfoPage [
 { #category : 'private' }
 IceTipVersionHistoryBrowser >> newVersionInfoPresenter [
 	
-	selectedModel ifNil: [ ^ self ].
+	selectedModel ifNil: [ ^ self newNullPresenter ].
 	^ IceTipReadOnlyFormBuilder newBuiltFor: selectedModel info application: self application
 ]
 

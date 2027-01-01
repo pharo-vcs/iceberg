@@ -21,18 +21,13 @@ IceLibgitTonelLog >> basepathOf: aPath [
 
 { #category : 'private' }
 IceLibgitTonelLog >> definitionFor: aMethod path: aPath commit: aCommit [
+
 	^ ((IceLibgitTonelLogReader fileName: aPath on: aCommit)
-		package: aMethod package mcPackage;
-		packageDirectory: (self repository directoryPathStringForPackage: aMethod package);
-		definitions)
-		detect: [ :each | self isDefinition: each of: aMethod ]
-		ifNone: [  "not found, return 'NULL' object: compare will fail anyway"
-			MCMethodDefinition
-				className: aMethod origin name
-				selector: aMethod selector
-				category: #''
-				timeStamp: nil
-				source: '' ]
+		   package: aMethod package mcPackage;
+		   packageDirectory: (self repository directoryPathStringForPackage: aMethod package);
+		   definitions)
+		  detect: [ :each | self isDefinition: each of: aMethod ]
+		  ifNone: [ nil ]
 ]
 
 { #category : 'private' }
