@@ -1,3 +1,6 @@
+"
+I decorate the description of an element with changes with a color.
+"
 Class {
 	#name : 'IceTipDescriptionDecoratorModified',
 	#superclass : 'IceTipDescriptionDecorator',
@@ -7,7 +10,7 @@ Class {
 }
 
 { #category : 'accessing' }
-IceTipDescriptionDecoratorModified >> color [ 
+IceTipDescriptionDecoratorModified >> colorRole [
 
-	^ Smalltalk ui theme successTextColor
+	^ #success
 ]

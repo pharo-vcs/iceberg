@@ -1,3 +1,6 @@
+"
+I am a fixture whose repository files were removed from disk after the repository was registered.
+"
 Class {
 	#name : 'IceMissingLocalRepositoryFixture',
 	#superclass : 'IceCleanWorkingCopyFixture',

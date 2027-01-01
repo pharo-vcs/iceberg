@@ -11,7 +11,7 @@ Class {
 	#tag : 'Browsers'
 }
 
-{ #category : 'factory' }
+{ #category : 'running' }
 IceTipRepositoriesBrowserTest >> newFixture [
 	
 	^ IceSinglePackageFixture inGit
@@ -203,11 +203,10 @@ IceTipRepositoriesBrowserTest >> testListHasContextMenuHasRepairRepositoryOption
 IceTipRepositoriesBrowserTest >> testListHasContextMenuOnSelection [
 
 	| menu |
-
 	presenter projectsPanelRepositoryList selectIndex: 1.
 	menu := presenter projectsPanelRepositoryList actions.
-	
-	self assert: (menu allCommands select: [ :each | each canBeExecuted ]) isNotEmpty
+
+	self denyEmpty: (menu allCommands select: [ :each | each canBeExecuted ])
 ]
 
 { #category : 'tests - table' }
@@ -301,5 +300,8 @@ IceTipRepositoriesBrowserTest >> testSortingOriginalByStatusDoesNotFail [
 { #category : 'tests - table' }
 IceTipRepositoriesBrowserTest >> testTableHasTheCorrectColumns [
 
-	self assertCollection: (presenter projectsPanelRepositoryList columns collect: #title) hasSameElements:  { 'Repositories'. 'Status'. 'Branch'}
+	| titles |
+	titles := presenter projectsPanelRepositoryList columns collect: #title.
+	self assert: titles size equals: 4.
+	self assertCollection: titles hasSameElements: { 'Repositories'. 'Status'. 'Branch'. 'Hash' }
 ]

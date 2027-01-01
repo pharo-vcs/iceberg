@@ -71,6 +71,12 @@ IceErrorVisitor >> visitShouldCommitBeforePullError: anError [
 ]
 
 { #category : 'visiting' }
+IceErrorVisitor >> visitUnknownCommitError: anError [
+
+	self visitGenericError: anError
+]
+
+{ #category : 'visiting' }
 IceErrorVisitor >> visitWorkingCopyDesynchronizedError: anError [
 	self visitGenericError: anError
 ]

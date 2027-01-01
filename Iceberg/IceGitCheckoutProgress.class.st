@@ -1,3 +1,12 @@
+"
+I am the libgit callback of a checkout, and I report its progress through an `IceExternalJob`.
+
+## Variables
+
+### Instance variables
+
+- **job** (`IceExternalJob`): the job displaying the progress.
+"
 Class {
 	#name : 'IceGitCheckoutProgress',
 	#superclass : 'LGitCheckoutProgressCallback',

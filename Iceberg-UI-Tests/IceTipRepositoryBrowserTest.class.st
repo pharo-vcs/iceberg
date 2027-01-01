@@ -15,7 +15,7 @@ IceTipRepositoryBrowserTest class >> isAbstract [
 	^ self name = #IceTipRepositoryBrowserTest
 ]
 
-{ #category : 'testing' }
+{ #category : 'tests' }
 IceTipRepositoryBrowserTest >> testHasAddRemoteButtonOnTheRight [
 	self
 		assert:
@@ -23,7 +23,7 @@ IceTipRepositoryBrowserTest >> testHasAddRemoteButtonOnTheRight [
 				anySatisfy: [ :aButton | aButton label = 'Add remote' ])
 ]
 
-{ #category : 'testing' }
+{ #category : 'tests' }
 IceTipRepositoryBrowserTest >> testHasBranchButtonOnTheLeft [
 	self
 		assert:
@@ -31,21 +31,25 @@ IceTipRepositoryBrowserTest >> testHasBranchButtonOnTheLeft [
 				anySatisfy: [ :aButton | aButton label = 'Branch' ])
 ]
 
-{ #category : 'testing' }
+{ #category : 'tests' }
 IceTipRepositoryBrowserTest >> testHasCorrectSideTreeBar [
-	self
-		assertCollection: (presenter sidebarTree roots collect: #name)
-		hasSameElements: {'Branches' . 'Remotes' . 'Tags'}
 
+	| rootNames |
+	rootNames := presenter sidebarTree roots collect: #name.
+	self assert: rootNames size equals: 3.
+	self assertCollection: rootNames hasSameElements: {
+		('Branches ' , self repository location pathString).
+		'Remotes'.
+		'Tags' }
 ]
 
-{ #category : 'testing' }
+{ #category : 'tests' }
 IceTipRepositoryBrowserTest >> testHasHiedraHistoryBrowser [
 
-	presenter historyPanel class = IceTipHiedraAltHistoryBrowser
+	self assert: presenter historyPanel class equals: IceTipHiedraHistoryBrowser
 ]
 
-{ #category : 'testing' }
+{ #category : 'tests' }
 IceTipRepositoryBrowserTest >> testHasMergeButtonOnTheLeft [
 	self
 		assert:

@@ -88,19 +88,19 @@ IceTipMergePresenter >> changesTreeActions [
 						  name: 'Install incoming version';
 						  iconName: #smallUpdate;
 						  description: 'Install the version been merged in the image.';
-						  action: [ self selectedMethod definition install ];
+						  action: [ self installIncomingVersion ];
 						  actionEnabled: [ self selectedMethod isNotNil ] ];
 				  addActionWith: [ :action |
 					  action
 						  name: 'Revert change';
 						  iconName: #cancel;
 						  description: 'Revert the selected change.';
-						  action: [ changesTree selectedItem inverseDefinition install ];
+						  action: [ self revertChange ];
 						  actionEnabled: [ changesTree selectedItem isNotNil ] ];
 				  addActionWith: [ :action |
 					  action
 						  name: 'Keep current version';
-						  iconName: #smallBackIcon;
+						  iconName: #smallBack;
 						  description: 'For this conflict, keep the current version and not the version been merged.';
 						  shortcutKey: $c actionModifier;
 						  action: [ self chooseLocal ];
@@ -108,7 +108,7 @@ IceTipMergePresenter >> changesTreeActions [
 				  addActionWith: [ :action |
 					  action
 						  name: 'Use incoming version';
-						  iconName: #smallForwardIcon;
+						  iconName: #smallForward;
 						  description: 'For this conflict, use the incoming version and not the version currently present..';
 						  shortcutKey: $g actionModifier;
 						  action: [ self chooseRemote ];
@@ -172,8 +172,8 @@ IceTipMergePresenter >> conflictCountString [
 	| count |
 	count := self merger unresolvedConflictCount.
 	^ count = 1
-		  ifTrue: [ '1 conflict' translated ]
-		  ifFalse: [ '{1} conflicts' translated format: { count } ]
+		  ifTrue: [ '1 conflict' ]
+		  ifFalse: [ '{1} conflicts' format: { count } ]
 ]
 
 { #category : 'initialization' }
@@ -259,12 +259,12 @@ IceTipMergePresenter >> initializePresenters [
 				 help: 'Cancel all choices already made on conflicts.';
 				 action: [ self markAllAsConflict ]);
 		addItemRight: (self newToolbarButton
-				 icon: (self iconNamed: #smallForwardIcon);
+				 icon: (self iconNamed: #smallForward);
 				 label: 'Use all incoming';
 				 help: 'This action will resolve all conflict saying to use the incoming versions.';
 				 action: [ self chooseAllRemote ]);
 		addItemRight: (self newToolbarButton
-				 icon: (self iconNamed: #smallBackIcon);
+				 icon: (self iconNamed: #smallBack);
 				 label: 'Keep all currents';
 				 help: 'This action will resolve all conflict saying to keep the current versions.';
 				 action: [ self chooseAllLocal ]);
@@ -285,6 +285,24 @@ IceTipMergePresenter >> initializePresenters [
 		actions: self changesTreeActions.
 
 	self updateConflicts
+]
+
+{ #category : 'actions' }
+IceTipMergePresenter >> installIncomingVersion [
+
+	self loadOperation: changesTree selectedItem value leftOperation
+]
+
+{ #category : 'actions' }
+IceTipMergePresenter >> loadOperation: anOperation [
+	"Load only this operation, made for the selected item, in the image. The merge loads the others once the conflicts are resolved.
+	Like the merge, I skip a package that is not loaded: with only one item of it in the image, the next commit would remove the others."
+
+	| packageNode workingCopy |
+	packageNode := merger packageNodeOf: changesTree selectedItem ifNone: [ ^ self ].
+	workingCopy := merger repository workingCopy.
+	(workingCopy isLoadedPackageNamed: packageNode key) ifFalse: [ ^ self ].
+	workingCopy loadChangesInWorkingCopy: (IceNode value: anOperation)
 ]
 
 { #category : 'actions' }
@@ -318,6 +336,13 @@ IceTipMergePresenter >> nextConflict [
 	| currentNode |
 	currentNode := changesTree selectedItem ifNil: [ merger mergeTree children first ].
 	^ currentNode nextNodeSuchThat: [ :item | item value isConflict and: [ item value isResolved not ] ] ifNone: [ nil ]
+]
+
+{ #category : 'actions' }
+IceTipMergePresenter >> revertChange [
+	"Load again our version of the selected item"
+
+	self loadOperation: (merger targetOperationFor: changesTree selectedItem)
 ]
 
 { #category : 'actions' }
@@ -358,7 +383,7 @@ IceTipMergePresenter >> selectedMethodSelector [
 	^ self selectedMethod ifNotNil: [ :node | node definition selector ]
 ]
 
-{ #category : 'accessing' }
+{ #category : 'accessing - model' }
 IceTipMergePresenter >> setModelBeforeInitialization: aMerger [
 
 	super setModelBeforeInitialization: aMerger.

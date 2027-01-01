@@ -6,7 +6,7 @@ Class {
 	#tag : 'Browsers'
 }
 
-{ #category : 'factory' }
+{ #category : 'running' }
 IceTipRepositoryBrowserWithRemoteTest >> newFixture [
 	^ IceWithRemoteFixture inGit
 ]
@@ -25,7 +25,7 @@ IceTipRepositoryBrowserWithRemoteTest >> tearDown [
 	super tearDown.
 ]
 
-{ #category : 'testing' }
+{ #category : 'tests' }
 IceTipRepositoryBrowserWithRemoteTest >> testHasFetchButtonOnTheLeft [
 	self
 		assert:
@@ -33,18 +33,17 @@ IceTipRepositoryBrowserWithRemoteTest >> testHasFetchButtonOnTheLeft [
 				anySatisfy: [ :aButton | aButton label = 'Fetch' ])
 ]
 
-{ #category : 'testing' }
+{ #category : 'tests' }
+IceTipRepositoryBrowserWithRemoteTest >> testHasNoPushButtonOnTheLeftBeforeFirstCommit [
+	"The fixture has a remote but no commit yet: there is nothing to push"
+
+	self deny: (presenter toolbar leftItems anySatisfy: [ :aButton | aButton label = 'Push' ])
+]
+
+{ #category : 'tests' }
 IceTipRepositoryBrowserWithRemoteTest >> testHasPullButtonOnTheLeft [
 	self
 		assert:
 			(presenter toolbar leftItems
 				anySatisfy: [ :aButton | aButton label = 'Pull' ])
-]
-
-{ #category : 'testing' }
-IceTipRepositoryBrowserWithRemoteTest >> testHasPushButtonOnTheLeft [
-	self
-		assert:
-			(presenter toolbar leftItems
-				anySatisfy: [ :aButton | aButton label = 'Push' ])
 ]

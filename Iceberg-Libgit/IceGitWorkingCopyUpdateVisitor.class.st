@@ -1,3 +1,14 @@
+"
+I visit a diff and write its changes to the files of the repository on disk, so they can be committed.
+
+## Variables
+
+### Instance variables
+
+- **repository** (`IceRepository`): the repository whose files I update.
+- **diff** (`IceDiff`): the diff I write.
+- **index** (`IceIndex`): the index that records the files I write.
+"
 Class {
 	#name : 'IceGitWorkingCopyUpdateVisitor',
 	#superclass : 'IceTreeVisitor',
@@ -10,6 +21,15 @@ Class {
 	#package : 'Iceberg-Libgit',
 	#tag : 'Commit'
 }
+
+{ #category : 'operations' }
+IceGitWorkingCopyUpdateVisitor >> deleteFile: aFileReference [
+	"A symbolic link to a missing file does not exist for #ensureDelete, and writing to it would create the missing file."
+
+	aFileReference isSymlink
+		ifTrue: [ aFileReference delete ]
+		ifFalse: [ aFileReference ensureDelete ]
+]
 
 { #category : 'accessing' }
 IceGitWorkingCopyUpdateVisitor >> diff: anIceDiff [ 
@@ -24,8 +44,7 @@ IceGitWorkingCopyUpdateVisitor >> index: anIndex [
 { #category : 'operations' }
 IceGitWorkingCopyUpdateVisitor >> removeFile: anIceFileDefinition [ 
 	
-	(repository location resolvePath: anIceFileDefinition path)
-		ensureDelete
+	self deleteFile: (repository location resolvePath: anIceFileDefinition path)
 ]
 
 { #category : 'actions' }
@@ -62,10 +81,11 @@ IceGitWorkingCopyUpdateVisitor >> visitFileNode: anIceFileDefinition [
 	| reference |
 	reference := repository location resolve: anIceFileDefinition path.
 	reference parent ensureCreateDirectory.
+	self deleteFile: reference.
 	reference
-		ensureDelete;
 		binaryWriteStreamDo: [ :writeStream |
 			writeStream nextPutAll: anIceFileDefinition basicContents ].
+	index storeMode: anIceFileDefinition mode ofPath: anIceFileDefinition path
 ]
 
 { #category : 'visiting' }

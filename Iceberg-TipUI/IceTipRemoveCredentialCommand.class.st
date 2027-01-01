@@ -9,13 +9,13 @@ Class {
 	#tag : 'Credentials'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipRemoveCredentialCommand class >> defaultDescription [
 
 	^ 'Removes the credential from the store'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipRemoveCredentialCommand class >> defaultName [
 
 	^ 'Remove'

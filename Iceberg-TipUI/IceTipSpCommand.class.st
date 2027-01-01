@@ -5,7 +5,7 @@ In particular, I'm used to wrap instances of IceTipCommand in a IceTipBrowser.
 "
 Class {
 	#name : 'IceTipSpCommand',
-	#superclass : 'CmUICommand',
+	#superclass : 'SpCommand',
 	#instVars : [
 		'presenterBuildingStrategy'
 	],
@@ -27,25 +27,9 @@ IceTipSpCommand >> configureAsToolbarButton [
 ]
 
 { #category : 'displaying' }
-IceTipSpCommand >> displayIn: aMenuGroupOrPresenter do: aBlock [
-
-	self displayStrategy 
-		display: self 
-		in: aMenuGroupOrPresenter 
-		do: aBlock
-]
-
-{ #category : 'displaying' }
 IceTipSpCommand >> ifVisible: aBlock [
 
 	self displayStrategy ifVisible: self do: aBlock
-]
-
-{ #category : 'initialization' }
-IceTipSpCommand >> initialize [
-
-	super initialize.
-	self configureAsToolbarButton
 ]
 
 { #category : 'accessing' }
@@ -56,12 +40,6 @@ IceTipSpCommand >> presenterBuildingStrategy [
 { #category : 'accessing' }
 IceTipSpCommand >> presenterBuildingStrategy: aStrategy [
 	presenterBuildingStrategy := aStrategy
-]
-
-{ #category : 'accessing' }
-IceTipSpCommand >> priority [
-
-	^ 1
 ]
 
 { #category : 'accessing' }

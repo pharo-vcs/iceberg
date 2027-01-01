@@ -20,11 +20,12 @@ IceCheckoutAllPackages class >> order [
 IceCheckoutAllPackages >> checkoutOn: anIceWorkingCopy [
 
 	
+	self restoreOldPackageNamesIn: anIceWorkingCopy.
 	anIceWorkingCopy
 		loadPackagesNamed: committish packageNames
 		fromCommit: committish commit.
 
 	anIceWorkingCopy referenceCommit: committish commit.
 	self repository setHead: committish.
-	anIceWorkingCopy markAllPackagesAsClean.
+	self markCommittedPackagesAsCleanIn: anIceWorkingCopy.
 ]

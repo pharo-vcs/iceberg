@@ -15,7 +15,7 @@ Class {
 	#tag : 'Model'
 }
 
-{ #category : 'credentials' }
+{ #category : 'actions' }
 IceGitHubAPI class >> ensureCredentials [
 	| provider |
 
@@ -117,10 +117,40 @@ IceGitHubAPI >> addPullRequest: owner project: projectName data: aDictionary [
 				contentType: ZnMimeType applicationJson ]
 ]
 
+{ #category : 'requesting' }
+IceGitHubAPI >> askForToken [
+	"Ask the user for a new token because GitHub refused the credentials. Then signal an `IceAuthenticationError`, so that the caller tries again with the new credentials."
+
+	| newCredentials |
+	newCredentials := IcePlaintextCredentials new.
+	self credentials ifNotNil: [ :refusedCredentials | newCredentials username: refusedCredentials username ].
+
+	(IceCredentialsProvider defaultForHost: 'github.com') obtainPlaintextCredentials: newCredentials.
+	IceAuthenticationError signal: 'GitHub refused the credentials. Check your token, then try again.'
+]
+
 { #category : 'accessing' }
 IceGitHubAPI >> beAnonymous [
 
 	isAnonymous := true
+]
+
+{ #category : 'requesting' }
+IceGitHubAPI >> canPushTo: owner project: projectName [
+	"Whether the authenticated user may push to the GitHub repository owner/projectName. GitHub tells the permissions to an authenticated user only: anonymously the answer is false"
+
+	| permissions |
+	permissions := (self getRepository: owner project: projectName) at: 'permissions' ifAbsent: [ ^ false ].
+	^ permissions at: 'push' ifAbsent: [ false ]
+]
+
+{ #category : 'requesting' }
+IceGitHubAPI >> checkCredentials [
+	"Ask for a token if GitHub refuses my credentials."
+
+	self handleUnauthorized: ((self newRequestTo: 'user')
+		 get;
+		 response)
 ]
 
 { #category : 'private' }
@@ -225,24 +255,10 @@ IceGitHubAPI >> getTagsOwner: owner project: project [
 ]
 
 { #category : 'responses' }
-IceGitHubAPI >> handleUnauthorized: aZnResponse [ 
-	"If we are in unauthorized we require the correct credentials."
-	
-	| newCredentials githubOtp |
-	aZnResponse isSuccess ifTrue: [ ^ self ].
-	aZnResponse status ~= 401 ifTrue: [ ^ self ].
+IceGitHubAPI >> handleUnauthorized: aZnResponse [
+	"GitHub refused the credentials. It no longer accepts passwords, so ask for a token."
 
-	"Does this require two factor authentication now?"
-	githubOtp := aZnResponse headers at: 'X-Github-Otp' ifAbsent: [ nil ].
-	newCredentials := githubOtp = 'required; app'
-		ifTrue: [ IcePlaintextOtpCredentials new ]
-		ifFalse: [ IcePlaintextCredentials new ].
-	
-	"Ignoring if you press cancel"
-	(IceCredentialsProvider defaultForHost: 'github.com')
-		obtainCredentials: newCredentials.
-	IceAuthenticationError signal: 'Retry to use the new credentials'
-	
+	aZnResponse status = 401 ifTrue: [ self askForToken ]
 ]
 
 { #category : 'initialization' }
@@ -290,7 +306,7 @@ IceGitHubAPI >> post: aString with: aBlock [
 			response ]
 ]
 
-{ #category : 'requesting - gists' }
+{ #category : 'requesting' }
 IceGitHubAPI >> postGist: descriptionString public: aBoolean files: anArrayOfAssociations [
 
 	^ self 
@@ -308,7 +324,7 @@ IceGitHubAPI >> postGist: descriptionString public: aBoolean files: anArrayOfAss
 				contentType: ZnMimeType applicationJson ]
 ]
 
-{ #category : 'requesting - gists' }
+{ #category : 'requesting' }
 IceGitHubAPI >> postGist: descriptionString public: aBoolean name: fileName contents: contentsString [
 
 	^ self 

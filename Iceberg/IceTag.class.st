@@ -18,9 +18,16 @@ IceTag class >> named: aTagName inRepository: anIceRepository [
 	^ self new name: aTagName; repository: anIceRepository; yourself
 ]
 
-{ #category : 'querying' }
+{ #category : 'accessing' }
 IceTag >> commit [
 	^ commit ifNil: [ commit := self repository peelTag: self ]
+]
+
+{ #category : 'accessing' }
+IceTag >> date [
+	"When the commit I name was made: a lightweight tag has no date of its own"
+
+	^ self commit datetime
 ]
 
 { #category : 'API - tags' }
@@ -44,6 +51,12 @@ IceTag >> gitRef [
 IceTag >> isTag [
 
 	^ true
+]
+
+{ #category : 'testing' }
+IceTag >> isVersionTag [
+
+	^ self semanticVersion isNotNil
 ]
 
 { #category : 'querying' }
@@ -77,7 +90,15 @@ IceTag >> printOn: aStream [
 		print: self name
 ]
 
-{ #category : 'querying' }
+{ #category : 'accessing' }
+IceTag >> semanticVersion [
+	"The version I name when my name is strictly vMAJOR.MINOR.PATCH (v1.5.0), nil for any other name"
+
+	(name isNotNil and: [ name beginsWith: 'v' ]) ifFalse: [ ^ nil ].
+	^ IceSemanticVersion fromString: name allButFirst
+]
+
+{ #category : 'private - monticello' }
 IceTag >> versionFor: package [
 	^ self commit versionFor: package
 ]

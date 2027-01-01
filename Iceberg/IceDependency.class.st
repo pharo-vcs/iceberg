@@ -28,7 +28,7 @@ IceDependency >> cherrypicker: anIceCherrypicker [
 	cherrypicker :=anIceCherrypicker 
 ]
 
-{ #category : 'adding' }
+{ #category : 'testing' }
 IceDependency >> isDependencyTo: aDefinition [
 	^ self subclassResponsibility
 ]

@@ -19,9 +19,10 @@ IceTreeConstructionTest >> newWorkingCopy [
 ]
 
 { #category : 'helpers' }
-IceTreeConstructionTest >> snapshotForPackage: anIcePackage [ 
-	
-	^ anIcePackage name asPackage mcWorkingCopy snapshot
+IceTreeConstructionTest >> snapshotForPackage: anIcePackage [
+	"The package's snapshot, read from the image. It needs no Monticello working copy, which another test may have unregistered"
+
+	^ (MCPackage named: anIcePackage name) snapshot
 ]
 
 { #category : 'tests' }
@@ -151,4 +152,27 @@ IceTreeConstructionTest >> testEmptyTreeIsRootNode [
 	tree := IceNode value: IceRootDefinition new.
 	
 	self assert: tree value isRootDefinition
+]
+
+{ #category : 'tests' }
+IceTreeConstructionTest >> testImportSnapshotWithoutOrganizationDefinition [
+	"A FileTree package that holds only extensions has no categories file, so its snapshot has no organization definition."
+
+	| packageNode snapshot importer |
+	packageNode := IceNode value: (IcePackageDefinition named: 'IcebergMockPackage').
+	snapshot := MCSnapshot fromDefinitions: { (MCMethodDefinition
+		             className: 'Object'
+		             classIsMeta: false
+		             selector: 'mockExtension'
+		             category: '*IcebergMockPackage'
+		             timeStamp: ''
+		             source: 'mockExtension ^ 42') }.
+	importer := IceMCDefinitionImporter new
+		            packageNode: packageNode;
+		            snapshot: snapshot;
+		            yourself.
+
+	snapshot definitions do: [ :each | each accept: importer ].
+
+	self assert: packageNode value asMCDefinition equals: (MCOrganizationDefinition packageName: 'IcebergMockPackage')
 ]

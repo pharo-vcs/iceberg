@@ -46,7 +46,7 @@ IceCherrypicker >> addExtendedClassDependency: aIceExtensionDefinition [
 				yourself)
 ]
 
-{ #category : 'execution - private' }
+{ #category : 'private' }
 IceCherrypicker >> addInitialDependencies [
 
 	sourceDiff accept: (IceCherrypickerInitialDependenciesCollector new
@@ -94,7 +94,7 @@ IceCherrypicker >> addTraitDependencyOf: aIceTraitDefinition [
 				yourself)
 ]
 
-{ #category : 'execution - private' }
+{ #category : 'private' }
 IceCherrypicker >> addTransitiveDependencies [
 	| originalDependencies |
 	originalDependencies := nil.
@@ -120,7 +120,7 @@ IceCherrypicker >> environment: anObject [
 	environment:= anObject 
 ]
 
-{ #category : 'execution - public' }
+{ #category : 'execution' }
 IceCherrypicker >> execute [
 	"Obtain the initial change set (ICS)"
 
@@ -157,7 +157,7 @@ IceCherrypicker >> mergeWithCurrentBranch [
 		into: self receiverToAncestorDiff tree
 ]
 
-{ #category : 'execution - private' }
+{ #category : 'private' }
 IceCherrypicker >> pruneUndependedNodesInTargetDiff [
 
 	IceCherrypickerDiffPruner new

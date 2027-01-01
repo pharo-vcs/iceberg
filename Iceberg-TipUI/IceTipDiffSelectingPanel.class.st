@@ -99,6 +99,26 @@ IceTipDiffSelectingPanel >> refreshCheckbox [
 	iceNodesTree refresh
 ]
 
+{ #category : 'updating' }
+IceTipDiffSelectingPanel >> refreshKeepingSelection [
+	"Show the current changes, with only the changes checked before still checked. I find them by path because their contents may have changed. A change that was not there before is not checked, since the user did not select it."
+
+	| checkedPaths |
+	checkedPaths := checkedIceNodes collect: [ :iceNode | iceNode path ] as: Set.
+	self model reset.
+	checkedIceNodes := Set new.
+	self model treeRoots do: [ :root | root withAllChildrenDo: [ :iceNode | (checkedPaths includes: iceNode path) ifTrue: [ checkedIceNodes add: iceNode ] ] ].
+	self basicRefresh
+]
+
+{ #category : 'actions' }
+IceTipDiffSelectingPanel >> selectAllItems [
+	"Check every change, at every level of the tree"
+
+	self model treeRoots do: [ :root | root withAllChildrenDo: [ :each | checkedIceNodes add: each ] ].
+	self refreshCheckbox
+]
+
 { #category : 'accessing' }
 IceTipDiffSelectingPanel >> selectedItems [
 
@@ -113,4 +133,12 @@ IceTipDiffSelectingPanel >> toggleActivationItem: iceNode [
 		ifFalse: [ self activateItem: iceNode ]
 
 	
+]
+
+{ #category : 'actions' }
+IceTipDiffSelectingPanel >> unselectAllItems [
+	"Uncheck every change, at every level of the tree"
+
+	checkedIceNodes removeAll.
+	self refreshCheckbox
 ]

@@ -1,3 +1,6 @@
+"
+I decorate the description of an element not loaded in the image with a color.
+"
 Class {
 	#name : 'IceTipDescriptionDecoratorNotLoaded',
 	#superclass : 'IceTipDescriptionDecorator',
@@ -7,7 +10,7 @@ Class {
 }
 
 { #category : 'accessing' }
-IceTipDescriptionDecoratorNotLoaded >> color [
+IceTipDescriptionDecoratorNotLoaded >> colorRole [
 
-	^ Smalltalk ui theme disabledTextColor
+	^ #disabledText
 ]

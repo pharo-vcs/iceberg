@@ -9,13 +9,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipDeleteBranchCommand class >> defaultDescription [
 
 	^ 'Delete this branch for this repository'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipDeleteBranchCommand class >> defaultName [
 
 	^ 'Delete branch'

@@ -32,10 +32,16 @@ IceRepositoryCreator class >> defaultSubdirectory [
 
 { #category : 'testing' }
 IceRepositoryCreator class >> isGitRoot: aReference [
-	self flag: #pharoTodo. "This does not understand submodules"
-	^ aReference isDirectory 
-		and: [ (aReference directoriesMatching: '.git') isNotEmpty
-		and: [ (aReference / '.git' / 'config') exists ] ]
+	"A Git working tree holds .git: a directory, or a file naming the Git directory (gitdir: path) in a linked worktree or a submodule"
+
+	| dotGit |
+	dotGit := aReference / '.git'.
+	dotGit isDirectory ifTrue: [ ^ (dotGit / 'config') exists ].
+	dotGit isFile ifFalse: [ ^ false ].
+	^ dotGit contents lines
+		  detect: [ :line | line beginsWith: 'gitdir:' ]
+		  ifFound: [ :line | ((aReference resolveString: (line allButFirst: 'gitdir:' size) trimBoth) / 'HEAD') exists ]
+		  ifNone: [ false ]
 ]
 
 { #category : 'private - actions' }
@@ -75,7 +81,7 @@ IceRepositoryCreator >> addPropertiesFileTo: aRepository [
 	aRepository properties fileFormat: self formatToUse
 ]
 
-{ #category : 'remotes' }
+{ #category : 'accessing' }
 IceRepositoryCreator >> addRemote: aString [ 
 	
 	self remote: (IceGitRemote url: aString)
@@ -96,15 +102,14 @@ IceRepositoryCreator >> cloneRepository [
 		execute.
 
 	self repository location: self locationToUse.
-	
-	(self commitishName isNotNil and: [ (self repository head name = self commitishName) not ])
-		ifTrue: [ self repository switchToCommitishNamed: self commitishName ].
 
-	self repository pluginManager repositoryWillBeCreated: self repository.	
+	(self commitishName isNotNil and: [ self repository head name ~= self commitishName ]) ifTrue: [ self repository switchToCommitishNamed: self commitishName ].
+
+	self repository pluginManager repositoryWillBeCreated: self repository.
 
 	self repository workingCopy initializePackagesFromRepository.
 	self doEnsureProject.
-		
+
 	self repository pluginManager repositoryWasCreated: self repository.
 	^ self repository
 ]
@@ -182,7 +187,7 @@ IceRepositoryCreator >> doEnsureProject [
 	self repository workingCopy refreshPackages.
 ]
 
-{ #category : 'API-project' }
+{ #category : 'API - project' }
 IceRepositoryCreator >> ensureProjectFile [
 	ensureProjectFile := true
 ]

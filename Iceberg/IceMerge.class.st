@@ -26,7 +26,7 @@ Class {
 	#tag : 'Changes'
 }
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceMerge >> calculateChanges [
 
 	| commonAncestor sourceDiff targetDiff |
@@ -60,21 +60,23 @@ IceMerge >> conflictsDo: aBlockClosure [
 		each isConflict ifTrue: [ aBlockClosure value: each value ] ]
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceMerge >> execute [
 	"at begining of this, there is a possibility that imageCommit needs to be 'fixed' to use."
+
 	| commitToAdvance |
 	mergeCommit validateCanMerge.
 	self isAlreadyMerged ifTrue: [ ^ self ].
+	self validateKeepsFileChanges.
 
 	" 1 - Merge changes.
 	If the image and merge commit are the same, and the headCommit is their ancestor, we should do nothing.
-	Otherwise, we should merge the two commits we have, discerning well which is the left and which is the right commit." 
+	Otherwise, we should merge the two commits we have, discerning well which is the left and which is the right commit."
 	self resolveConflicts.
 	commitToAdvance := self updateHead.
-	
+
 	self updateWorkingCopy.
-	
+
 	^ commitToAdvance
 ]
 
@@ -152,6 +154,13 @@ IceMerge >> mergeTree [
 ]
 
 { #category : 'accessing' }
+IceMerge >> packageNodeOf: aNode ifNone: aBlock [
+	"Answer the node of the package that holds this node of my tree. The files of the repository have none."
+
+	^ aNode withAllParentNodes detect: [ :each | each definition isPackageDefinition ] ifNone: aBlock
+]
+
+{ #category : 'accessing' }
 IceMerge >> repository [
 	
 	^ repository
@@ -162,7 +171,7 @@ IceMerge >> repository: anIceRepository [
 	repository := anIceRepository
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceMerge >> resolveConflicts [
 	self hasConflicts
 		ifTrue: [ | resolved |
@@ -176,7 +185,7 @@ IceMerge >> resolveConflicts [
 				ifFalse: [ IceMergeAborted signal ] ]
 ]
 
-{ #category : 'descriptions' }
+{ #category : 'accessing' }
 IceMerge >> sourceDescription [
 	^ 'Working Copy version: ' , self repository workingCopy description
 ]
@@ -189,9 +198,31 @@ IceMerge >> sourceVersion [
 	^ mergeCommit
 ]
 
-{ #category : 'descriptions' }
+{ #category : 'accessing' }
 IceMerge >> targetDescription [
 	^ 'Merging commit: ' , self sourceVersion description
+]
+
+{ #category : 'accessing' }
+IceMerge >> targetOperationFor: aNode [
+	"Answer the operation that puts back in the image what the target version has for a node of my tree.
+	I read it from the target version, since the operations of the tree only know the common ancestor when the target version did not change the node."
+
+	| packageNode tree |
+	packageNode := self
+		               packageNodeOf: aNode
+		               ifNone: [ "Only packages are loaded in the image" ^ IceNoModification definition: aNode definition ].
+
+	tree := IceNode new.
+	IceMCPackageImporter new
+		package: (IcePackage named: packageNode key repository: repository);
+		version: self targetVersion;
+		importOn: tree.
+
+	^ tree
+		  resolve: (RelativePath withAll: (aNode allPathSegments allButFirst: packageNode allPathSegments size - 1))
+		  ifPresent: [ :definition | IceNoModification definition: definition ]
+		  ifAbsent: [ IceRemoval definition: aNode definition ]
 ]
 
 { #category : 'accessing' }
@@ -222,7 +253,7 @@ IceMerge >> unresolvedConflictCount [
 		operation isConflict and: [ operation isResolved not ] ]
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceMerge >> updateHead [
 	" 2 - Update HEAD.
 	If the merged commits are from diverging branches, generate a merge commit.
@@ -230,26 +261,37 @@ IceMerge >> updateHead [
 	 - the working copy
 	 - the current branch"
 
-	| commitToAdvance |
-	commitToAdvance := self isFastForward
-		ifTrue: [ "Fast-forward. There is no need to update the working copy in disk.
-			Changing the commit in the branch below will checkout the commit in disk."
+	self headCommit = mergeCommit ifTrue: [ "Only the image is behind. Moving the branch to its own commit would discard the changes of the files on the disk that are not committed."
+		repository workingCopy adoptCommit: mergeCommit.
+		^ self ].
+	self isFastForward
+		ifTrue: [ "There is no need to write the changes on the disk. Advancing the branch checks the commit out."
 			repository workingCopy adoptCommit: mergeCommit.
-			mergeCommit ]
-		ifFalse: [ "Merge case"
-			repository workingCopy
-				setMergeStateBetweenCommits:
-					{self leftCommit.
-					mergeCommit}.
-			repository workingCopy commitChanges: self withMessage: 'Merge ' , mergeCommit id asString force: true ].
-	repository branch commit: commitToAdvance
+			repository fastForwardTo: mergeCommit ]
+		ifFalse: [ "Merge case. The commit advances the branch."
+			repository workingCopy setMergeStateBetweenCommits: {
+				self leftCommit.
+				mergeCommit }.
+			repository workingCopy commitChanges: self withMessage: 'Merge ' , mergeCommit id asString force: true.
+			repository checkoutFilesWrittenBy: self ]
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceMerge >> updateWorkingCopy [
 
 	" 3 - Load changes in the image.
 	In case the commit was already in the history, merge is a null object with no changes"
 	repository workingCopy loadChangesInWorkingCopy: self changesToWorkingCopyTree.
 	repository workingCopy refreshDirtyPackages
+]
+
+{ #category : 'validation' }
+IceMerge >> validateKeepsFileChanges [
+	"Signal an error, before anything changes, if I would overwrite changes of the files on the disk that are not committed, or if there is no branch to advance."
+
+	self headCommit = mergeCommit ifTrue: [ "Only the image is behind" ^ self ].
+	repository head validateIsBranch.
+	self isFastForward
+		ifTrue: [ repository validateCanFastForwardTo: mergeCommit ]
+		ifFalse: [ repository validateCanWriteMerge: self ]
 ]

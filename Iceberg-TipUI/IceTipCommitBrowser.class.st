@@ -19,7 +19,11 @@ Class {
 { #category : 'commands' }
 IceTipCommitBrowser class >> buildGeneralCommandGroupWith: presenter for: aCommandGroup [
 
-	aCommandGroup register: (IceTipRefreshCommitCommand forSpecContext: presenter)
+	{
+		IceTipRefreshCommitCommand.
+		IceTipSelectAllChangesCommand.
+		IceTipUnselectAllChangesCommand }
+		do: [ :each | aCommandGroup register: (each forSpecContext: presenter) ]
 ]
 
 { #category : 'commands' }
@@ -124,7 +128,9 @@ IceTipCommitBrowser >> doCommit [
 		 model: selectedItems
 		 commitModel: self model
 		 acceptBlock: commitBlock
-		 cancelBlock: cancelBlock) openIfCritiques
+		 cancelBlock: cancelBlock)
+		onRefresh: [ self refreshKeepingSelection ];
+		openIfCritiques
 ]
 
 { #category : 'actions' }
@@ -214,6 +220,13 @@ IceTipCommitBrowser >> refresh [
 	diffPanel refresh
 ]
 
+{ #category : 'updating' }
+IceTipCommitBrowser >> refreshKeepingSelection [
+
+	self model reset.
+	diffPanel refreshKeepingSelection
+]
+
 { #category : 'private' }
 IceTipCommitBrowser >> refreshWhenRepository: ann [
 
@@ -235,6 +248,12 @@ IceTipCommitBrowser >> saveAction: anAction [
 	saveAction := anAction
 ]
 
+{ #category : 'actions' }
+IceTipCommitBrowser >> selectAllChanges [
+
+	diffPanel selectAllItems
+]
+
 { #category : 'initialization' }
 IceTipCommitBrowser >> subscribeToAnnouncements [
 
@@ -242,6 +261,12 @@ IceTipCommitBrowser >> subscribeToAnnouncements [
 		when: IceTipDiffRefreshed
 		send: #refreshWhenRepository:
 		to: self
+]
+
+{ #category : 'actions' }
+IceTipCommitBrowser >> unselectAllChanges [
+
+	diffPanel unselectAllItems
 ]
 
 { #category : 'private' }
@@ -258,7 +283,7 @@ IceTipCommitBrowser >> verifyNeedsRefreshOrClose [
 	diffPanel basicRefresh
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipCommitBrowser >> windowTitle [
 
 	^ 'Commit on {1} branch {2}' format: { 

@@ -118,7 +118,7 @@ IceTipRepositoryTypePanel >> repository: aRepository [
 	repository := aRepository
 ]
 
-{ #category : 'accessing' }
+{ #category : 'validation' }
 IceTipRepositoryTypePanel >> validate [
 
 	^ self subclassResponsibility

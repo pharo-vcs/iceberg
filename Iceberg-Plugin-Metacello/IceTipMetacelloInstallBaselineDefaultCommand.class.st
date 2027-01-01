@@ -4,11 +4,12 @@ I'm a command to install a baseline (default group)
 Class {
 	#name : 'IceTipMetacelloInstallBaselineDefaultCommand',
 	#superclass : 'IceTipMetacelloInstallBaselineCommand',
-	#category : 'Iceberg-Plugin-Metacello',
-	#package : 'Iceberg-Plugin-Metacello'
+	#category : 'Iceberg-Plugin-Metacello-Commands',
+	#package : 'Iceberg-Plugin-Metacello',
+	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipMetacelloInstallBaselineDefaultCommand class >> defaultName [
 
 	^ 'Install baseline (default)'

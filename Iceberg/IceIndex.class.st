@@ -54,6 +54,11 @@ IceIndex >> repository: anIceLibgitRepository [
 ]
 
 { #category : 'storing' }
+IceIndex >> storeMode: anInteger ofPath: aPath [
+	"Only git keeps the modes of the files."
+]
+
+{ #category : 'storing' }
 IceIndex >> storeVersion: aMCVersion [ 
 	
 	self subclassResponsibility

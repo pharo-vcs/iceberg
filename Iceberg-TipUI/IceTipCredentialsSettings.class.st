@@ -1,3 +1,6 @@
+"
+I declare the credentials settings of Iceberg in the settings browser, with a button that opens the credentials store browser.
+"
 Class {
 	#name : 'IceTipCredentialsSettings',
 	#superclass : 'Object',
@@ -27,7 +30,7 @@ IceTipCredentialsSettings class >> settingsOn: aBuilder [
 	<systemsettings>
 
 	(aBuilder button: #editButtonAction)
-		parent: #icebergCredentials;
+		parentName: #icebergCredentials;
 		noOrdering;
 		target: self;
 		label: 'Current list of credentials';

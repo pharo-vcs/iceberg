@@ -33,6 +33,16 @@ IceProviderRepositoryType class >> isAbstract [
 		or: [ self = IceProviderRepositoryType ]
 ]
 
+{ #category : 'private' }
+IceProviderRepositoryType >> adapterFor: anIceRepository [
+	"The adapter Metacello loads my project version through. A clone made for an earlier load may not have the ref this one names yet, a newer tag for instance: it fetches once before Metacello looks for it"
+
+	| adapter |
+	adapter := anIceRepository metacelloAdapter: self projectVersion type: self.
+	self projectVersion isEmptyOrNil ifFalse: [ adapter fetchUnlessItHas: self projectVersion ].
+	^ adapter
+]
+
 { #category : 'accessing' }
 IceProviderRepositoryType >> guessRegisteredRepository [
 	"I get the project name and try to find it into the already registered projects. 
@@ -48,7 +58,7 @@ IceProviderRepositoryType >> mcRepository [
 
 	| baseRepo |
 	self guessRegisteredRepository ifNotNil: [ :repo |
-		repo isValid ifTrue: [ ^ repo metacelloAdapter: self projectVersion ].
+		repo isValid ifTrue: [ ^ self adapterFor: repo ].
 		"If the repo is not valid, we forget it and reget a new one.
 			Because Metacello want to use it"
 		repo forget ].
@@ -61,7 +71,7 @@ IceProviderRepositoryType >> mcRepository [
 			see https://github.com/pharo-vcs/iceberg/issues/168"
 			  baseRepo ]
 		  ifFalse: [
-			  baseRepo getOrCreateIcebergRepository metacelloAdapter: self projectVersion ]
+			  self adapterFor: baseRepo getOrCreateIcebergRepository ]
 ]
 
 { #category : 'accessing' }
@@ -85,6 +95,15 @@ IceProviderRepositoryType >> projectName [
 		detect: [ :e | e includes: $: ]
 		ifFound: [ :e | e copyUpTo: $: ]
 		ifNone: [ parts third ]
+]
+
+{ #category : 'metacello' }
+IceProviderRepositoryType >> projectUrl [
+	"type://owner/name: the Monticello repository of my description, without its version and path"
+
+	| repository |
+	repository := self mcRepositoryClass location: self location version: nil.
+	^ repository class basicDescription , '://' , repository projectPath
 ]
 
 { #category : 'accessing' }

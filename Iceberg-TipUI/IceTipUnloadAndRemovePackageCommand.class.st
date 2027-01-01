@@ -14,13 +14,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipUnloadAndRemovePackageCommand class >> defaultDescription [
 
 	^ 'Opens a dialog to choose between unloading from system and/or removing a package from the repository'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipUnloadAndRemovePackageCommand class >> defaultName [
 
 	^ 'Unload and/or remove from repository'

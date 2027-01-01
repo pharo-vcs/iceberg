@@ -69,7 +69,7 @@ IceTipExistingBranchPanel >> defaultLayout [
 		  yourself
 ]
 
-{ #category : 'accessing - ui' }
+{ #category : 'accessing' }
 IceTipExistingBranchPanel >> icon [
 
 	^ icon ifNil: [ self iconNamed: #branch ]
@@ -91,8 +91,9 @@ IceTipExistingBranchPanel >> initializeBranchesList [
 		expandAll;
 		enableSearch;
 		children: [ :node | node branches ];
-		roots: (self createBranchHierarchy: self model branchModels);
-		selectItem: branchesList roots first
+		roots: (self createBranchHierarchy: self model branchModels).
+
+	branchesList roots ifNotEmpty: [ :roots | branchesList selectItem: roots first ]
 ]
 
 { #category : 'initialization' }
@@ -120,20 +121,20 @@ IceTipExistingBranchPanel >> titleForWindow: aString [
 	title := aString
 ]
 
-{ #category : 'accessing' }
+{ #category : 'validation' }
 IceTipExistingBranchPanel >> validate [
 
 	self selectedBranch ifNil: [ 
 		IceError signal: 'Please select a branch to checkout.' ]
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipExistingBranchPanel >> windowIcon [
 
 	^ self icon
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipExistingBranchPanel >> windowTitle [
 
 	^ title ifNil: [ self model name ]

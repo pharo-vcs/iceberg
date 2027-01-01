@@ -1,14 +1,26 @@
+"
+I walk the history of an `IceMemoryRepository`, from a commit, branch or tag to its ancestors. `IceMemoryRepository>>#newCommitWalk` creates me.
+
+## Variables
+
+### Instance variables
+
+- **queue** (`OrderedCollection` of `IceCommit`): the commits still to visit.
+- **hiddenCommits** (`OrderedCollection` of `IceCommit`): the commits not to answer, set by `uptoCommit:`.
+"
 Class {
 	#name : 'IceMemoryCommitWalk',
 	#superclass : 'IceAbstractCommitWalk',
 	#instVars : [
-		'queue'
+		'queue',
+		'hiddenCommits'
 	],
-	#category : 'Iceberg-Memory',
-	#package : 'Iceberg-Memory'
+	#category : 'Iceberg-Memory-Core',
+	#package : 'Iceberg-Memory',
+	#tag : 'Core'
 }
 
-{ #category : 'initialize-release' }
+{ #category : 'initialization' }
 IceMemoryCommitWalk >> close [
 	"Nothing to do in memory"
 
@@ -26,13 +38,13 @@ IceMemoryCommitWalk >> fromBranch: aBranch [
 	self fromCommit: aBranch commit
 ]
 
-{ #category : 'instance creation' }
+{ #category : 'walk definition' }
 IceMemoryCommitWalk >> fromCommit: anIceMemoryCommit [ 
 	
 	queue add: anIceMemoryCommit
 ]
 
-{ #category : 'instance creation' }
+{ #category : 'walk definition' }
 IceMemoryCommitWalk >> fromTag: anIceTag [ 
 	self shouldBeImplemented.
 ]
@@ -41,16 +53,31 @@ IceMemoryCommitWalk >> fromTag: anIceTag [
 IceMemoryCommitWalk >> initialize [
 
 	super initialize.
-	queue := OrderedCollection new
+	queue := OrderedCollection new.
+	hiddenCommits := OrderedCollection new
 ]
 
-{ #category : 'iterating' }
-IceMemoryCommitWalk >> rawResultsDo: aBlockClosure [ 
-	
+{ #category : 'walk definition' }
+IceMemoryCommitWalk >> rawResultsDo: aBlockClosure [
+
 	| current |
-	[ queue notEmpty ] whileTrue: [
-		current := queue removeFirst.
-		queue addAllLast: current ancestors.
-		aBlockClosure value: current.
-	]
+	[ queue isNotEmpty ] whileTrue: [
+			current := queue removeFirst.
+			(hiddenCommits includes: current) ifFalse: [
+					queue addAllLast: current ancestors.
+					aBlockClosure value: current ] ]
+]
+
+{ #category : 'walk definition' }
+IceMemoryCommitWalk >> uptoCommit: aCommit [
+	"Stop at aCommit and at everything reachable from it"
+
+	| pending |
+	pending := OrderedCollection with: aCommit.
+	[ pending isNotEmpty ] whileTrue: [
+			| current |
+			current := pending removeFirst.
+			(hiddenCommits includes: current) ifFalse: [
+					hiddenCommits add: current.
+					pending addAll: current ancestors ] ]
 ]

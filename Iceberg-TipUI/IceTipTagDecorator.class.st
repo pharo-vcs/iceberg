@@ -1,3 +1,6 @@
+"
+I decorate the name of a tag in italic and with a color.
+"
 Class {
 	#name : 'IceTipTagDecorator',
 	#superclass : 'IceTipTextDecorator',
@@ -7,9 +10,9 @@ Class {
 }
 
 { #category : 'accessing' }
-IceTipTagDecorator >> color [
+IceTipTagDecorator >> colorRole [
 
-	^ Smalltalk ui theme disabledColor
+	^ #disabled
 ]
 
 { #category : 'testing' }

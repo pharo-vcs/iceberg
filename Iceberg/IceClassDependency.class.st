@@ -22,7 +22,7 @@ IceClassDependency >> hash [
 	^ super hash bitXor: self definition asMCDefinition superclassName hash
 ]
 
-{ #category : 'visiting' }
+{ #category : 'testing' }
 IceClassDependency >> isDependencyTo: aIceDefinition [
 	^ aIceDefinition asMCDefinition className
 		= definition asMCDefinition className
@@ -47,8 +47,8 @@ IceClassDependency >> referencedSharedPool [
 
 { #category : 'dependencies' }
 IceClassDependency >> referencedTraits [
-	^ ((OCParser parseExpression: definition asMCDefinition traitComposition)
-		allChildren select: #isVariable) collect: #name
+
+	^ (OCParser parseExpression: definition asMCDefinition traitComposition) withAllChildren select: #isVariable thenCollect: #name
 ]
 
 { #category : 'private' }

@@ -1,11 +1,15 @@
+"
+I am the snapshot browser command that loads the methods of the selected class category.
+"
 Class {
 	#name : 'IceSBLoadCategoryCommand',
 	#superclass : 'IceSnapshotBrowserCommand',
-	#category : 'Iceberg-TipUI-SnapshotBrowser',
-	#package : 'Iceberg-TipUI-SnapshotBrowser'
+	#category : 'Iceberg-TipUI-SnapshotBrowser-Commands',
+	#package : 'Iceberg-TipUI-SnapshotBrowser',
+	#tag : 'Commands'
 }
 
-{ #category : 'default' }
+{ #category : 'defaults' }
 IceSBLoadCategoryCommand class >> defaultName [
 
 	^ 'Load category...'
@@ -14,10 +18,10 @@ IceSBLoadCategoryCommand class >> defaultName [
 { #category : 'testing' }
 IceSBLoadCategoryCommand >> canBeExecuted [ 
 
-	^ self categorySelection notNil
+	^ self categorySelection isNotNil
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceSBLoadCategoryCommand >> categorySelection [
 
 	^ context categorySelection
@@ -27,12 +31,17 @@ IceSBLoadCategoryCommand >> categorySelection [
 IceSBLoadCategoryCommand >> execute [
 	"Load the entire selected category"
 
+	| loader |
+
+	loader := MCPackageLoader new.
+
 	self methodsForSelectedClassCategory 
-		do: [ :m | m load ]
-		displayingProgress: 'Loading definitions...'
+		do: [ :m | loader addDefinition: m ].
+		
+	loader load
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceSBLoadCategoryCommand >> methodsForSelectedClassCategory [
 
 	^ context methodsForSelectedClassCategory 

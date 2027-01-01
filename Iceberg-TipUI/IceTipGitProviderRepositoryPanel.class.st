@@ -172,14 +172,20 @@ IceTipGitProviderRepositoryPanel >> userNameLabel [
 	^ userNameLabel
 ]
 
-{ #category : 'accessing' }
+{ #category : 'validation' }
 IceTipGitProviderRepositoryPanel >> validate [
 
 	self
 		assert: self userName isNotEmpty
 		description: 'You must enter a GitHub owner (e.g. username).'.
 	self
+		assert: (self userName noneSatisfy: [ :each | each isSeparator ])
+		description: 'A GitHub owner cannot contain spaces.'.
+	self
 		assert: self projectName isNotEmpty
 		description: 'You must enter a GitHub project name.'.
+	self
+		assert: (self projectName noneSatisfy: [ :each | each isSeparator ])
+		description: 'A GitHub project name cannot contain spaces.'.
 	super validate
 ]

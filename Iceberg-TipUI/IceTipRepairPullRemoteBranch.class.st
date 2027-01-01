@@ -49,7 +49,7 @@ IceTipRepairPullRemoteBranch class >> title [
 	^ 'Pull remote commits to put your repository in sync'
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceTipRepairPullRemoteBranch >> basicExecute [
 	"Fetching remotes is necessary in case the current image commit is not in the repository.
 	Could be optimized"

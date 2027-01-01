@@ -33,12 +33,13 @@ IceHttpRemoteTest >> protocolURLFor: aString [
 
 { #category : 'tests - providers' }
 IceHttpRemoteTest >> testBitBucketURL [
-	|remote|
+
+	| remote |
 	remote := self protocolURLFor: 'bitbucket.org/owner/repo.git'.
-	self 
+	self
 		assert: remote host equals: 'bitbucket.org';
-		assert: remote owner equals: 'owner';	
-		assert: remote path isEmpty;
+		assert: remote owner equals: 'owner';
+		assertEmpty: remote path;
 		assert: remote projectName equals: 'repo'
 ]
 
@@ -61,12 +62,13 @@ IceHttpRemoteTest >> testFullURL [
 
 { #category : 'tests - providers' }
 IceHttpRemoteTest >> testGitHubURL [
-	|remote|
+
+	| remote |
 	remote := self protocolURLFor: 'github.com/owner/repo.git'.
-	self 
+	self
 		assert: remote host equals: 'github.com';
-		assert: remote owner equals: 'owner';	
-		assert: remote path isEmpty;
+		assert: remote owner equals: 'owner';
+		assertEmpty: remote path;
 		assert: remote projectName equals: 'repo'
 ]
 
@@ -94,10 +96,10 @@ IceHttpRemoteTest >> testURLWithDeepPath [
 
 { #category : 'tests' }
 IceHttpRemoteTest >> testURLWithEmpty [
-	|remote|
+
+	| remote |
 	remote := self protocolURLFor: 'hostname:8080/owner/repo.git'.
-	self 
-		assert: remote path isEmpty 
+	self assertEmpty: remote path
 ]
 
 { #category : 'tests' }

@@ -14,7 +14,7 @@ Class {
 	#tag : 'GitActions'
 }
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceGitCommandLineFetch >> execute [
 	
 	| args succedded stdOut stdErr |

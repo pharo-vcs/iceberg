@@ -34,7 +34,7 @@ IceTipEditSSHCredentialsPresenter >> defaultLayout [
 		yourself
 ]
 
-{ #category : 'actions' }
+{ #category : 'accessing' }
 IceTipEditSSHCredentialsPresenter >> refreshCredentialsFromPresenter [
 
 	credentials
@@ -53,8 +53,9 @@ IceTipEditSSHCredentialsPresenter >> refreshPresenterFromCredentials [
 	publicKeyInput location: credentials publicKey
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipEditSSHCredentialsPresenter >> windowTitle [
 
+	credentials ifNil: [ ^ 'Edit SSH keys' ].
 	^ 'Edit SSH keys for ' , self credentials hostDescription
 ]

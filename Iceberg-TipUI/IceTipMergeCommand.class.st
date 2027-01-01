@@ -9,13 +9,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipMergeCommand class >> defaultDescription [
 
 	^ 'Merge a given branch into your current branch.'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipMergeCommand class >> defaultName [
 
 	^ 'Merge to current'

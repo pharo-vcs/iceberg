@@ -1,3 +1,15 @@
+"
+I am the dialog that confirms forgetting a repository, and asks whether to delete its files too.
+
+## Variables
+
+### Instance variables
+
+- **model** (`Object`): the model the dialog acts on.
+- **iconPanel** (`SpImagePresenter`): the question icon.
+- **confirmLabel** (`SpLabelPresenter`): the question asked.
+- **removeFileSystemCheckbox** (`SpCheckBoxPresenter`): whether to delete the files of the repository.
+"
 Class {
 	#name : 'IceTipRemoveRepositoryDialogPresenter',
 	#superclass : 'IceTipDialogPresenter',
@@ -98,13 +110,13 @@ IceTipRemoveRepositoryDialogPresenter >> removeMessage [
 	^ 'Also remove repository from file system'
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing - model' }
 IceTipRemoveRepositoryDialogPresenter >> setModelBeforeInitialization: anObject [
 
 	model := anObject
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipRemoveRepositoryDialogPresenter >> windowTitle [
 
 	^ 'Remove repository'

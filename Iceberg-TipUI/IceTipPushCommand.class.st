@@ -10,19 +10,19 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipPushCommand class >> defaultDescription [
 
 	^ 'Pushes pending commits to the origin repository (in current branch)'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipPushCommand class >> defaultName [
 
 	^ 'Push'
 ]
 
-{ #category : 'executing' }
+{ #category : 'accessing' }
 IceTipPushCommand >> badge [
 
 	| result |
@@ -34,6 +34,13 @@ IceTipPushCommand >> badge [
 
 	^ result
 
+]
+
+{ #category : 'testing' }
+IceTipPushCommand >> canBeExecuted [
+	"A branch without commits has nothing to push."
+
+	^ super canBeExecuted and: [ self repositoryModel hasUnbornBranch not ]
 ]
 
 { #category : 'executing' }

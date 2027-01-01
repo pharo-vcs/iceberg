@@ -33,7 +33,8 @@ Class {
 
 { #category : 'accessing' }
 IceGitHubCreatePullRequestPresenter class >> defaultPreferredExtent [
-	^ (700 @ 300)
+
+	^ 700 @ 400
 ]
 
 { #category : 'class initialization' }
@@ -108,7 +109,7 @@ IceGitHubCreatePullRequestPresenter >> baseBranchList [
 { #category : 'private' }
 IceGitHubCreatePullRequestPresenter >> baseBranchNames [
 
-	^ self baseBranches collect: [ :each | each at: #name ]
+	^ self baseBranches collect: [ :each | each at: 'name' ]
 ]
 
 { #category : 'private' }
@@ -120,7 +121,7 @@ IceGitHubCreatePullRequestPresenter >> baseBranches [
 { #category : 'accessing' }
 IceGitHubCreatePullRequestPresenter >> baseDefaultBranchName [
 
-	^ self gitBase at: #default_branch
+	^ self gitBase at: 'default_branch'
 ]
 
 { #category : 'accessing - ui' }
@@ -201,16 +202,32 @@ IceGitHubCreatePullRequestPresenter >> defaultHeadBranchName [
 { #category : 'layout' }
 IceGitHubCreatePullRequestPresenter >> defaultLayout [
 
-	^ SpGridLayout new 
-		beColumnNotHomogeneous;
-		column: 2 expand: true;
-		column: 3 expand: true;
-		build: [ :builder | builder
-			add: titleLabel; add: titleTextInput span: 2@1; nextRow;
-			add: headLabel; add: headForkList; add: headBranchList; nextRow;
-			add: baseLabel; add: baseForkList; add: baseBranchList; nextRow;
-			add: bodyLabel; add: bodyText span: 2@1; nextRow ]; 
-		yourself
+	^ SpBoxLayout newTopToBottom
+		  borderWidth: 5;
+		  spacing: 5;
+		  add: (SpGridLayout new
+			   borderWidth: 0;
+			   beColumnNotHomogeneous;
+			   column: 2 expand: true;
+			   column: 3 expand: true;
+			   build: [ :builder |
+				   builder
+					   add: titleLabel;
+					   add: titleTextInput span: 2 @ 1;
+					   nextRow;
+					   add: headLabel;
+					   add: headForkList;
+					   add: headBranchList;
+					   nextRow;
+					   add: baseLabel;
+					   add: baseForkList;
+					   add: baseBranchList;
+					   nextRow ];
+			   yourself)
+		  expand: false;
+		  add: bodyLabel expand: false;
+		  add: bodyText;
+		  yourself
 ]
 
 { #category : 'private' }
@@ -218,7 +235,7 @@ IceGitHubCreatePullRequestPresenter >> gitBase [
 
 	| json |
 	json := self gitRepositoryInfo.
-	^ json at: #parent ifAbsent: [ json ]
+	^ json at: 'parent' ifAbsent: [ json ]
 ]
 
 { #category : 'private' }
@@ -231,7 +248,7 @@ IceGitHubCreatePullRequestPresenter >> gitRepositoryInfo [
 { #category : 'private' }
 IceGitHubCreatePullRequestPresenter >> hasParent [
 
-	^ self gitRepositoryInfo includesKey: #parent
+	^ self gitRepositoryInfo includesKey: 'parent'
 ]
 
 { #category : 'accessing - ui' }
@@ -284,8 +301,6 @@ IceGitHubCreatePullRequestPresenter >> initializePresenters [
 	baseBranchList := self newDropList.
 
 	bodyText := self newText
-		addStyle: 'lines8';
-		yourself
 ]
 
 { #category : 'initialization' }
@@ -295,6 +310,13 @@ IceGitHubCreatePullRequestPresenter >> initializeRepository: aRepository credent
 	credentials := aCredentials.
 	headRemote := aRemote.
 	self initialize
+]
+
+{ #category : 'testing' }
+IceGitHubCreatePullRequestPresenter >> isAuthenticated [
+	"Whether GitHub accepted the credentials. GitHub gives the information of a public repository to everybody, even when it refuses the credentials, but it gives the permissions to authenticated users only."
+
+	^ self gitRepositoryInfo includesKey: 'permissions'
 ]
 
 { #category : 'accessing' }
@@ -329,13 +351,13 @@ IceGitHubCreatePullRequestPresenter >> obtainBaseRemote [
 	| base sshUrl httpUrl |
 	
 	base := self gitBase.
-	sshUrl := base at: #ssh_url.
-	httpUrl := (base at: #git_url) copyReplaceAll: 'git://' with: 'https://'.
+	sshUrl := base at: 'ssh_url'.
+	httpUrl := (base at: 'git_url') copyReplaceAll: 'git://' with: 'https://'.
 	^ self repository remotes 
 		detect: [ :each | { sshUrl. httpUrl } includes: each url ]
 		ifNone: [  
 			(IceGitRemote url: httpUrl)
-				name: (base at: #full_name);
+				name: (base at: 'full_name');
 				yourself ]
 ]
 
@@ -353,21 +375,20 @@ IceGitHubCreatePullRequestPresenter >> onAccept: aBlock [
 
 { #category : 'private' }
 IceGitHubCreatePullRequestPresenter >> proposedComment [
+
 	| lines firstLine remainingLines |
-	
 	lines := self lastCommitMessage lines.
 	remainingLines := lines allButFirst.
-	firstLine := lines first size > self class titleSize
-		ifTrue: [ '...', (lines first allButFirst: (self class titleSize - 3)) ]
-		ifFalse: [ nil ].
-		
+	firstLine := lines first size > self class titleSize ifTrue: [ '...' , (lines first allButFirst: self class titleSize - 3) ].
+
 	^ String streamContents: [ :stream |
-		firstLine 
-			ifNotNil: [ stream << firstLine; cr ]
-			ifNil: [ remainingLines ifNotEmpty: [ stream << '...' ] ].
-			remainingLines 
-				do: [ :each | stream << each ]
-				separatedBy: [ stream cr ] ]
+		  firstLine
+			  ifNotNil: [
+				  stream
+					  << firstLine;
+					  cr ]
+			  ifNil: [ remainingLines ifNotEmpty: [ stream << '...' ] ].
+		  remainingLines do: [ :each | stream << each ] separatedBy: [ stream cr ] ]
 ]
 
 { #category : 'private' }
@@ -440,7 +461,7 @@ IceGitHubCreatePullRequestPresenter >> updatePresenter [
 	bodyText text: self proposedComment
 ]
 
-{ #category : 'specs' }
+{ #category : 'accessing' }
 IceGitHubCreatePullRequestPresenter >> windowTitle [
 
 	^ 'New pull request'

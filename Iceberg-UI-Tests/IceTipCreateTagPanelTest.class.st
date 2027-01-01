@@ -4,9 +4,18 @@ Class {
 	#instVars : [
 		'panel'
 	],
-	#category : 'Iceberg-UI-Tests',
-	#package : 'Iceberg-UI-Tests'
+	#category : 'Iceberg-UI-Tests-Dialogs',
+	#package : 'Iceberg-UI-Tests',
+	#tag : 'Dialogs'
 }
+
+{ #category : 'tests' }
+IceTipCreateTagPanelTest >> testLatestTagPartsComparesNumerically [
+
+	panel := IceTipCreateTagPanel basicNew.
+	self assert: (panel latestTagPartsIn: #( 'v9.0.0' 'v12.0.0' 'v1.10.2' 'v1.9.0' )) equals: #( 'v' 12 0 0 ).
+	self assert: (panel latestTagPartsIn: #( 'v1.9.0' 'v1.10.0' )) equals: #( 'v' 1 10 0 )
+]
 
 { #category : 'tests' }
 IceTipCreateTagPanelTest >> testLatestTagPartsNoNumeric [

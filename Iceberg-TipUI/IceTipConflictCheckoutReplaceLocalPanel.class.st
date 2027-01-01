@@ -24,7 +24,7 @@ IceTipConflictCheckoutReplaceLocalPanel >> confirmDeletionOf: aBranch [
 
 	^ SpConfirmDialog new
 		  title: 'Confirm Destructive Action';
-		  label: ('Are you sure you want to delete the local branch "{1}"?
+		  message: ('Are you sure you want to delete the local branch "{1}"?
 This action cannot be undone and you may LOSE CODE!' format: { aBranch name });
 		  openModal
 ]
@@ -62,7 +62,7 @@ IceTipConflictCheckoutReplaceLocalPanel >> descriptionText [
 		  yourself
 ]
 
-{ #category : 'action' }
+{ #category : 'actions' }
 IceTipConflictCheckoutReplaceLocalPanel >> executeFor: aRemoteBranch localBranch: aLocalBranch inRepository: aRepository [
 
 	self validate.
@@ -83,7 +83,7 @@ IceTipConflictCheckoutReplaceLocalPanel >> existingBranch: aBranch [
 { #category : 'testing' }
 IceTipConflictCheckoutReplaceLocalPanel >> hasUncommittedChangesIn: aBranch [
 
-	^ aBranch repository workingCopy notNil and: [ aBranch repository workingCopy isModified ]
+	^ aBranch repository workingCopy isNotNil and: [ aBranch repository workingCopy isModified ]
 ]
 
 { #category : 'accessing' }
@@ -104,13 +104,13 @@ IceTipConflictCheckoutReplaceLocalPanel >> repository [
 	^ self model repository
 ]
 
-{ #category : 'accessing' }
+{ #category : 'validation' }
 IceTipConflictCheckoutReplaceLocalPanel >> validate [
 
 	(self confirmDeletionOf: existingBranch) ifFalse: [ ^ nil ]
 ]
 
-{ #category : 'initialization' }
+{ #category : 'accessing' }
 IceTipConflictCheckoutReplaceLocalPanel >> windowIcon [
 
 	^ self icon

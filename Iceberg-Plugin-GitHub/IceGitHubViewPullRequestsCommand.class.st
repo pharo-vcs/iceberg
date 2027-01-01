@@ -9,7 +9,7 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceGitHubViewPullRequestsCommand class >> defaultName [
 
 	^ 'View Pull Requests...'

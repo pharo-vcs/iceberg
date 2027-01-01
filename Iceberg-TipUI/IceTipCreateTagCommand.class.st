@@ -9,22 +9,22 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipCreateTagCommand class >> defaultDescription [
 
 	^ 'Creates a tag for the selected commit'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipCreateTagCommand class >> defaultName [
 
 	^ 'Create tag'
 ]
 
 { #category : 'testing' }
-IceTipCreateTagCommand >> canBeExecuted [ 
+IceTipCreateTagCommand >> canBeExecuted [
 
-	^ self repositoryModel isNotNil
+	^ self repositoryModel isNotNil and: [ self isRepositoryMissing not ]
 ]
 
 { #category : 'executing' }
@@ -39,7 +39,7 @@ IceTipCreateTagCommand >> execute [
 			open
 ]
 
-{ #category : 'activation' }
+{ #category : 'accessing' }
 IceTipCreateTagCommand >> iconName [
 
 	^ #bookmark

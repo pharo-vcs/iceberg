@@ -90,7 +90,8 @@ Class {
 		'referenceCommit',
 		'shouldIgnoreNotifications',
 		'project',
-		'properties'
+		'properties',
+		'renamedPackages'
 	],
 	#category : 'Iceberg-Core',
 	#package : 'Iceberg',
@@ -131,6 +132,28 @@ IceWorkingCopy >> addPackageNamed: aString [
 IceWorkingCopy >> addPackages: aCollection [ 
 	
 	aCollection keysDo: [ :each | self addPackageNamed: each ]
+]
+
+{ #category : 'API - packages' }
+IceWorkingCopy >> addedPackages [
+	"The packages of the image that are not committed yet"
+
+	| modified |
+	modified := self modifiedPackages.
+	modified ifEmpty: [ ^ #() ].
+	^ self addedPackagesIn: modified renamed: self renamedPackages since: self workingCopyState referenceCommits
+]
+
+{ #category : 'private - packages' }
+IceWorkingCopy >> addedPackagesIn: aCollection renamed: renames since: commits [
+
+	^ aCollection select: [ :each |
+		  | oldName |
+		  oldName := renames
+			             detect: [ :renamed | renamed name = each name ]
+			             ifFound: [ :renamed | renamed oldName ]
+			             ifNone: [ each name ].
+		  self isPackageNamed: oldName addedSince: commits ]
 ]
 
 { #category : 'accessing' }
@@ -238,7 +261,7 @@ IceWorkingCopy >> commitChanges: aDiff withMessage: message force: forcing [
  - HEAD is a branch
  - the working copy reference commit is the same commit as #headCommit"
 
-	| newCommit |
+	| newCommit renames |
 	self validateCanCommit.
 	self repository index
 		updateDiskWorkingCopy: aDiff;
@@ -252,8 +275,13 @@ IceWorkingCopy >> commitChanges: aDiff withMessage: message force: forcing [
 		             andParents:
 			             (self workingCopyState referenceCommits reject: [
 				              :each | each isNoCommit ]).
+	"A merge loads the packages of its commit afterwards, with the names that they have there"
+	renames := self hasSingleCommit
+		           ifTrue: [ self listedPackageRenames ]
+		           ifFalse: [ #(  ) ].
 	self referenceCommit: newCommit.
 	self refreshDirtyPackages.
+	self keepPackageRenames: renames.
 
 	^ newCommit
 ]
@@ -300,7 +328,9 @@ IceWorkingCopy >> diffToReferenceCommit [
 
 { #category : 'API - changes' }
 IceWorkingCopy >> discardChanges [
-	
+	"The renamed packages take their old names back first, so that only their other changes are left to discard"
+
+	self restoreOldPackageNames.
 	self discardChanges: self diffToReferenceCommit tree
 ]
 
@@ -338,9 +368,25 @@ IceWorkingCopy >> forceCalculateOneDirtyPackage: aPackage [
 	diff := IceDiff new
 		        sourceVersion: self;
 		        targetVersion: self referenceCommit;
-		        buildFull.
+		        buildForPackages: { aPackage }.
 
 	aPackage beDirty: (diff includesPackageNamed: aPackage name)
+]
+
+{ #category : 'private - packages' }
+IceWorkingCopy >> forgetPackageRenames: renames [
+	"List what I had before them. Take all the new names off my list first: one of them can be the old name of another package.
+	A package of the image can use a name that is listed again: it is another one, so its content has changed."
+
+	| listed |
+	listed := renames select: [ :each | self packagesDictionary includesKey: each name ].
+	self renamedPackages removeAll: renames copy.
+	listed do: [ :each | self packagesDictionary removeKey: each name ].
+	listed do: [ :each |
+		{ each hiddenPackage. each oldPackage } do: [ :package |
+			package ifNotNil: [
+				self basicAddPackage: package.
+				package isLoaded ifTrue: [ package beDirty ] ] ] ]
 ]
 
 { #category : 'API - commits' }
@@ -407,7 +453,7 @@ IceWorkingCopy >> isCommitMerged: aCommit [
 	^ self workingCopyState isCommitMerged: aCommit
 ]
 
-{ #category : 'validating' }
+{ #category : 'validation' }
 IceWorkingCopy >> isDetached [
 
 	^ self workingCopyState isDetached
@@ -431,10 +477,41 @@ IceWorkingCopy >> isModified [
 	^ self project isDirty or: [ self loadedPackages anySatisfy: [ :e | e isDirty ] ]
 ]
 
+{ #category : 'private - packages' }
+IceWorkingCopy >> isPackageNamed: aName addedSince: commits [
+	"A package of my list that none of my commits holds is not committed yet. A commit that is not in the repository cannot tell."
+
+	^ commits noneSatisfy: [ :each |
+		  each isUnknownCommit or: [
+			  each isNoCommit not and: [ (repository includesCommit: each) not or: [ each includesPackageNamed: aName ] ] ] ]
+]
+
 { #category : 'testing' }
 IceWorkingCopy >> isWorkingCopy [
 	
 	^ true
+]
+
+{ #category : 'private - packages' }
+IceWorkingCopy >> keepPackageRenames: renames [
+	"My commit has changed, and my list with it: keep the renames that it does not have"
+
+	renames do: [ :each |
+		| listed |
+		listed := self packagesDictionary at: each name ifAbsent: [ nil ].
+		(listed isNil or: [ (self packagesDictionary includesKey: each oldName) or: [ each oldPackage isNil and: [ listed isDirty ] ] ]) ifTrue: [
+			self packagesDictionary removeKey: each oldName ifAbsent: [  ].
+			each hiddenPackage: listed.
+			self addPackageNamed: each name.
+			self renamedPackages add: each ] ]
+]
+
+{ #category : 'private - packages' }
+IceWorkingCopy >> listedPackageRenames [
+	"The renames that my list still shows: a package can be added to it or removed from it at any time"
+
+	^ self renamedPackages select: [ :each |
+		  (self packagesDictionary includesKey: each name) and: [ (self packagesDictionary includesKey: each oldName) not ] ]
 ]
 
 { #category : 'API - loading' }
@@ -569,6 +646,40 @@ IceWorkingCopy >> notifyPackageModified: aString [
 ]
 
 { #category : 'API - packages' }
+IceWorkingCopy >> notifyPackageRemoved: aPackageRemoved [
+	"Answer whether aPackageRemoved is about a package renamed since my commit. My next commit must not delete its old name, since the image no longer has its code."
+
+	self renamedPackages
+		detect: [ :each | each package == aPackageRemoved package ]
+		ifFound: [ :renamed |
+			self forgetPackageRenames: { renamed }.
+			^ true ].
+	^ false
+]
+
+{ #category : 'API - packages' }
+IceWorkingCopy >> notifyPackageRenamed: aPackageRenamed [
+	"Answer whether I list a package with one of the two names. The renamed package then takes the place of its old name, and of a package that is not loaded with its new name: this one is listed again when the name is free."
+
+	| newName renamed |
+	newName := aPackageRenamed newName.
+	({ aPackageRenamed oldName. newName } anySatisfy: [ :each | self packagesDictionary includesKey: each ]) ifFalse: [ ^ false ].
+
+	renamed := self renamedPackageFor: aPackageRenamed.
+	self packagesDictionary removeKey: aPackageRenamed oldName ifAbsent: [  ].
+	renamed hiddenPackage ifNotNil: [ :hidden | self basicAddPackage: hidden ].
+	renamed hiddenPackage: (self packagesDictionary at: newName ifAbsent: [ nil ]).
+
+	renamed isRename
+		ifTrue: [ self addPackageNamed: newName ]
+		ifFalse: [
+			self renamedPackages remove: renamed.
+			renamed oldPackage ifNotNil: [ :old | self basicAddPackage: old ] ].
+	self packagesDictionary at: newName ifPresent: [ :package | self refreshDirtyPackage: package ].
+	^ true
+]
+
+{ #category : 'API - packages' }
 IceWorkingCopy >> packageNamed: aString [ 
 	
 	^ self packagesDictionary at: aString
@@ -626,11 +737,19 @@ IceWorkingCopy >> referenceCommit [
 { #category : 'accessing' }
 IceWorkingCopy >> referenceCommit: aCommit [
 
+	| oldCommits oldPackages oldRenames |
 	self referenceCommit = aCommit
 		ifTrue: [ ^ self ].
 
+	oldPackages := self loadedPackages.
+	oldRenames := self renamedPackages.
+	oldCommits := oldPackages
+		ifEmpty: [ #() ]
+		ifNotEmpty: [ self workingCopyState referenceCommits ].
 	referenceCommit := aCommit.
-	self refreshProjectFromRepository
+	self refreshProjectFromRepository.
+	(self addedPackagesIn: oldPackages \ self packages renamed: oldRenames since: oldCommits) do: [ :each |
+		self basicAddPackage: each ]
 ]
 
 { #category : 'API - commits' }
@@ -639,6 +758,14 @@ IceWorkingCopy >> referenceCommits [
 	If we are in a single commit state, return a collection with only one element."
 	
 	^ { referenceCommit }
+]
+
+{ #category : 'private - packages' }
+IceWorkingCopy >> refreshDirtyPackage: aPackage [
+	"Without a single commit to read, I cannot tell whether aPackage changed: it stays dirty"
+
+	aPackage beDirty.
+	(self hasSingleCommit and: [ repository isMissing not ]) ifTrue: [ self forceCalculateOneDirtyPackage: aPackage ]
 ]
 
 { #category : 'API - packages' }
@@ -665,7 +792,8 @@ IceWorkingCopy >> refreshPackages [
 		self basicRemovePackage: each ].
 	"Add packages not already there"
 	commitPackages \ self packages do: [ :each |
-		self basicAddPackage: each ]
+		self basicAddPackage: each ].
+	renamedPackages := nil
 ]
 
 { #category : 'private - project' }
@@ -708,9 +836,39 @@ IceWorkingCopy >> removeClassNamed: aString [
 ]
 
 { #category : 'private - impacting changes' }
-IceWorkingCopy >> removeMethod: anIceMethodDefinition [ 
-	
+IceWorkingCopy >> removeMethod: anIceMethodDefinition [
+	"The method may not be loaded, for example when the merge that adds it is not finished"
+
+	(anIceMethodDefinition contextClass isNotNil and: [
+		 anIceMethodDefinition contextClass includesSelector: anIceMethodDefinition selector ]) ifFalse: [ ^ self ].
 	anIceMethodDefinition asMCDefinition unload
+]
+
+{ #category : 'private - packages' }
+IceWorkingCopy >> renamedPackageFor: aPackageRenamed [
+	"A package taken off my list after a rename starts again as a new one"
+
+	| renamed |
+	self renamedPackages
+		detect: [ :each | each package == aPackageRenamed package ]
+		ifFound: [ :found |
+			(self packagesDictionary includesKey: aPackageRenamed oldName) ifTrue: [ ^ found ].
+			self renamedPackages remove: found ].
+
+	renamed := IceRenamedPackage
+		           package: aPackageRenamed package
+		           oldName: aPackageRenamed oldName
+		           oldPackage: (self packagesDictionary at: aPackageRenamed oldName ifAbsent: [ nil ]).
+	self renamedPackages add: renamed.
+	^ renamed
+]
+
+{ #category : 'private - packages' }
+IceWorkingCopy >> renamedPackages [
+	"The packages renamed since my commit.
+	A working copy created before I had this variable has nil in it."
+
+	^ renamedPackages ifNil: [ renamedPackages := OrderedCollection new ]
 ]
 
 { #category : 'accessing' }
@@ -727,6 +885,38 @@ IceWorkingCopy >> repository: anObject [
 IceWorkingCopy >> repositoryProperties [
 	
 	^ properties
+]
+
+{ #category : 'API - packages' }
+IceWorkingCopy >> restoreOldPackageNames [
+	"Give the renamed packages their old names back, and answer whether there were any.
+	A package whose old name is used again by a new package keeps its name, but leaves my list."
+
+	self renamedPackages ifEmpty: [ ^ false ].
+	[ self restoreOneOldPackageName ] whileTrue.
+	self forgetPackageRenames: self renamedPackages.
+	^ true
+]
+
+{ #category : 'private - packages' }
+IceWorkingCopy >> restoreOneOldPackageName [
+	"Answer whether I renamed a package: this can free the old name of another one. When packages have exchanged their names, one of them needs another name first."
+
+	| renames |
+	renames := self renamedPackages select: [ :each |
+		           (self packagesDictionary includesKey: each name) and: [ each isInImage ] ].
+
+	renames
+		detect: [ :each | each isOldNameFree ]
+		ifFound: [ :each |
+			each package renameTo: each oldName.
+			^ true ].
+	renames
+		detect: [ :each | each isInCycleOf: renames ]
+		ifFound: [ :each |
+			each package renameTo: UUID new asString asSymbol.
+			^ true ].
+	^ false
 ]
 
 { #category : 'accessing' }
@@ -780,7 +970,7 @@ IceWorkingCopy >> unloadPackageNamed: aPackageName [
 	
 ]
 
-{ #category : 'validating' }
+{ #category : 'validation' }
 IceWorkingCopy >> validateCanCommit [
 	"Verify sync between image version and working copy"	
 	"If there are incomming commits is out of sync"

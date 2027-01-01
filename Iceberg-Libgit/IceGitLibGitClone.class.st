@@ -62,8 +62,13 @@ IceGitLibGitClone >> execute [
 		setUrl: url.
 
 	] on: LGitCallReturnHandler , IceWrongUrl do: [ :error |
+		"Free the clone before deleting it: Windows cannot delete the files libgit2 keeps open."
+		repo ifNotNil: [ repo free ].
 		location exists ifTrue: [ location ensureDeleteAll ].
-		error acceptError: (IceLibgitErrorVisitor onContext: self) ]
+		error acceptError: (IceLibgitErrorVisitor onContext: self) ].
+
+	"The repository is opened again when used, so free the handle of the clone to close its files."
+	repo ifNotNil: [ repo free ]
 ]
 
 { #category : 'accessing' }

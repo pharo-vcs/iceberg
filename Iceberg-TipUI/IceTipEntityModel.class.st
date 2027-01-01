@@ -15,7 +15,8 @@ Class {
 
 { #category : 'instance creation' }
 IceTipEntityModel class >> new [
-	self error: 'Use #for:'
+
+	self error: 'Use #on:'
 ]
 
 { #category : 'instance creation' }
@@ -46,7 +47,7 @@ IceTipEntityModel >> descriptionDecorator [
 	^ IceTipTextDecorator none
 ]
 
-{ #category : 'accessing' }
+{ #category : 'displaying' }
 IceTipEntityModel >> displayString [
 	^ self entity name
 ]

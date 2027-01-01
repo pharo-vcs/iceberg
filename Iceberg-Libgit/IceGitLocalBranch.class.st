@@ -1,3 +1,6 @@
+"
+I am a local branch of a git repository, read and changed through libgit.
+"
 Class {
 	#name : 'IceGitLocalBranch',
 	#superclass : 'IceLocalBranch',
@@ -49,22 +52,20 @@ IceGitLocalBranch >> commit [
 		^ self repository commitFromGitCommit: gitCommit ]
 ]
 
-{ #category : 'accessing' }
+{ #category : 'API - commits' }
 IceGitLocalBranch >> commit: anIceGitCommit [
 	"Update the branch to point to a commit.
-	If the branch is HEAD, check it out in disk also."
+	If the branch is HEAD, check it out in disk also. As with git reset --hard, the changes of the files on the disk that are not committed are lost. Use IceRepository>>#fastForwardTo: to keep them."
 
-	repository handleLibgitError: [ | localBranch gitcommit |
+	repository handleLibgitError: [
+		| localBranch gitcommit |
 		localBranch := self repositoryHandle lookupLocalBranch: self name.
 		gitcommit := self repositoryHandle revparse: anIceGitCommit id.
 		localBranch setTargetId: gitcommit id.
-		self = repository head
-			ifTrue: [ self repositoryHandle
-					checkout_treeish: gitcommit
-					opts:
-						(LGitCheckoutOptions defaults
-							checkoutStrategy: LGitCheckoutStrategyEnum git_checkout_force;
-							yourself) ]]
+		self = repository head ifTrue: [
+			self repositoryHandle checkout_treeish: gitcommit opts: (LGitCheckoutOptions defaults
+				 checkoutStrategy: LGitCheckoutStrategyEnum git_checkout_force;
+				 yourself) ] ]
 ]
 
 { #category : 'API - branches' }
@@ -81,7 +82,7 @@ IceGitLocalBranch >> doPushTo: aRemote [
 		self basicPushTo: aRemote ]
 ]
 
-{ #category : 'file-access' }
+{ #category : 'accessing' }
 IceGitLocalBranch >> fileSystem [
 	
 	^ self commit fileSystem
@@ -93,14 +94,14 @@ IceGitLocalBranch >> gitRef [
 	^ self name
 ]
 
-{ #category : 'private - tracking' }
+{ #category : 'API - remotes' }
 IceGitLocalBranch >> hasUpstream [
 	
 	self upstreamIfNone: [ ^ false ].
 	^ true
 ]
 
-{ #category : 'merging' }
+{ #category : 'API - merging' }
 IceGitLocalBranch >> mergeWithBranch: anIceGitRemoteBranch [ 
 	self shouldBeImplemented.
 ]
@@ -222,13 +223,13 @@ IceGitLocalBranch >> trackedBranch [
 	^ upstream
 ]
 
-{ #category : 'tracking' }
+{ #category : 'API - remotes' }
 IceGitLocalBranch >> tracksRemoteBranch [
 	
 	^ self hasUpstream
 ]
 
-{ #category : 'private - tracking' }
+{ #category : 'API - remotes' }
 IceGitLocalBranch >> upstream [
 	
 	^ self upstreamIfNone: [ IceUpstreamNotConfigured signal ]

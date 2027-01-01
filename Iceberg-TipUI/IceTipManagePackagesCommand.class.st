@@ -14,13 +14,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipManagePackagesCommand class >> defaultDescription [
 
 	^ 'Open packages manager browser for this repository'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipManagePackagesCommand class >> defaultName [
 
 	^ 'Packages'
@@ -31,7 +31,7 @@ IceTipManagePackagesCommand class >> settingsOn: aBuilder [
 
 	<systemsettings>
 	(aBuilder setting: #shouldGroupRepositories)
-		parent: #Iceberg;
+		parentName: #Iceberg;
 		target: self;
 		label: 'Group repositories in a group window';
 		description: 'If this settings get enabled, the repositories you will open will be grouped in the same window.'

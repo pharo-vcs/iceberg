@@ -15,31 +15,36 @@ IceGitHubNewPullRequestAction >> askRemote: aRepository [
 	^ aRepository remotes anyOne
 ]
 
-{ #category : 'executing' }
+{ #category : 'execution' }
 IceGitHubNewPullRequestAction >> basicExecute [
 
+	| presenter |
 	credentials := IceGitHubAPI ensureCredentials.
 
-	remote ifNil: [ 
+	remote ifNil: [
 		remote := self repository branch hasUpstream
-			ifTrue: [ self repository branch upstream remote ]
-			ifFalse: [ self askRemote: self repository ]
-	].
+			          ifTrue: [ self repository branch upstream remote ]
+			          ifFalse: [ self askRemote: self repository ] ].
 
-	(self validateMakePullRequestOn: self repository) ifFalse: [ ^ #() ].
+	(self validateMakePullRequestOn: self repository) ifFalse: [ ^ #(  ) ].
 
-	((IceGitHubCreatePullRequestPresenter 
-		newApplication: context application
-			repository: self repository
-			credentials: self credentials
-			headRemote: remote)
-		onAccept: [ :pullRequest | self informPullRequestDone: pullRequest ];
-		asModalWindow)
-			centeredRelativeTo: context window;
-			open
+	presenter := self newPresenter.
+	presenter isAuthenticated ifFalse: [ self checkCredentials ].
+
+	(presenter
+		 onAccept: [ :pullRequest | self informPullRequestDone: pullRequest ];
+		 asModalWindow)
+		centeredRelativeTo: context window;
+		open
 ]
 
-{ #category : 'executing' }
+{ #category : 'private' }
+IceGitHubNewPullRequestAction >> checkCredentials [
+
+	self github checkCredentials
+]
+
+{ #category : 'execution' }
 IceGitHubNewPullRequestAction >> informPullRequestDone: pullRequest [
 	[ 
 		| pullRequestDatas url |
@@ -53,6 +58,16 @@ IceGitHubNewPullRequestAction >> informPullRequestDone: pullRequest [
 	]
 	on: IceGitHubError
 	do: [ :e | self reportError: e ]
+]
+
+{ #category : 'private' }
+IceGitHubNewPullRequestAction >> newPresenter [
+
+	^ IceGitHubCreatePullRequestPresenter
+		  newApplication: self application
+		  repository: self repository
+		  credentials: self credentials
+		  headRemote: remote
 ]
 
 { #category : 'private' }

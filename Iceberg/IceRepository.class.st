@@ -330,6 +330,13 @@ IceRepository >> checkoutBranch: branchName [
 			self createBranch: branchName ]) checkout
 ]
 
+{ #category : 'API - working copy' }
+IceRepository >> checkoutFilesWrittenBy: anIceMerge [
+	"Put the files that the merge wrote in the state of its commit. A repository without files on disk has none."
+
+	
+]
+
 { #category : 'API - cherry-picking' }
 IceRepository >> cherryPickFrom: anotherCommit [ 
 
@@ -463,6 +470,13 @@ IceRepository >> ensureBranch: branchName [
 
 ]
 
+{ #category : 'API - working copy' }
+IceRepository >> fastForwardTo: aCommit [
+	"Advance the current branch to a commit that has it in its history, and keep the changes of the files on the disk that are not committed. Does not modify the image."
+
+	self branch commit: aCommit
+]
+
 { #category : 'API - remotes' }
 IceRepository >> fetch [
 	"Fetch all commits and branches from all remotes"
@@ -543,6 +557,13 @@ IceRepository >> hasTagNamed: aString [
 ]
 
 { #category : 'API - accessing' }
+IceRepository >> hasUncommittedFileChanges [
+	"Whether a file of the repository that git tracks differs from the head commit, staged or not. A repository without files on disk has none"
+
+	^ false
+]
+
+{ #category : 'API - accessing' }
 IceRepository >> head [
 	"The repository HEAD is a reference to our current working commit/branch in the repository.
 
@@ -614,9 +635,21 @@ IceRepository >> isBranch [
 ]
 
 { #category : 'testing' }
-IceRepository >> isCloneOfUrl: aString [ 
+IceRepository >> isCloneOfUrl: aString [
+	"Whether my origin is the remote aString locates, however the URL is written: an scp and an https URL of one repository locate the same remote"
 
-	^ self origin url = aString
+	| remote |
+	remote := [ IceGitRemote url: aString ]
+		          on: IceWrongUrl
+		          do: [ ^ self origin url = aString ].
+	^ self origin referencesSameRemoteLocationAs: remote
+]
+
+{ #category : 'testing' }
+IceRepository >> isMissing [
+	"Answer whether my files cannot be found, so nothing can be read from me"
+
+	^ false
 ]
 
 { #category : 'API - packages' }
@@ -913,6 +946,22 @@ IceRepository >> removeTag: anIceTag [
 	self subclassResponsibility
 ]
 
+{ #category : 'API - history' }
+IceRepository >> resolveCommit: anIceCommit [
+	"Answer the commit with the id of anIceCommit. When the repository does not know it, fetch the remotes once and look again. Signal IceUnknownCommitError when the commit is still missing."
+
+	| commit |
+	commit := self lookupCommit: anIceCommit id ifAbsent: [ nil ].
+	commit ifNotNil: [ ^ commit ].
+	self fetch.
+	commit := self lookupCommit: anIceCommit id ifAbsent: [ nil ].
+	commit ifNotNil: [ ^ commit ].
+
+	^ IceUnknownCommitError new
+		  commitId: anIceCommit id;
+		  signal
+]
+
 { #category : 'API - accessing' }
 IceRepository >> setHead: anIceGitBranch [ 
 	
@@ -975,7 +1024,7 @@ IceRepository >> unload [
 	self workingCopy unload
 ]
 
-{ #category : 'validating' }
+{ #category : 'validation' }
 IceRepository >> validateCanCommit [
 	"Private API. Do not rely on this.
 	
@@ -987,13 +1036,20 @@ IceRepository >> validateCanCommit [
 		IceWorkingCopyDesyncronized signal ]
 ]
 
-{ #category : 'validating' }
+{ #category : 'validation' }
+IceRepository >> validateCanFastForwardTo: aCommit [
+	"Signal an error if the files of aCommit would overwrite changes that are not committed. A repository without files on disk has none."
+
+	
+]
+
+{ #category : 'validation' }
 IceRepository >> validateCanPull [
 	self isModified 
 		ifTrue: [ IceShouldCommitBeforePull signal ]
 ]
 
-{ #category : 'validating' }
+{ #category : 'validation' }
 IceRepository >> validateCanPushTo: aRemote [
 	| commits |
 	
@@ -1008,6 +1064,13 @@ IceRepository >> validateCanPushTo: aRemote [
 		asResumable;
 		remote: aRemote;
 		signal
+]
+
+{ #category : 'validation' }
+IceRepository >> validateCanWriteMerge: anIceMerge [
+	"Signal an error if the files that the merge writes would overwrite changes that are not committed. A repository without files on disk has none."
+
+	
 ]
 
 { #category : 'API - history' }

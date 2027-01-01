@@ -10,13 +10,13 @@ Class {
 	#tag : 'Commands'
 }
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipCheckoutNewBranchCommand class >> defaultDescription [
 
 	^ 'Create a new branch from the selected commit and switch to it'
 ]
 
-{ #category : 'accessing - defaults' }
+{ #category : 'defaults' }
 IceTipCheckoutNewBranchCommand class >> defaultName [
 
 	^ 'Branch...'

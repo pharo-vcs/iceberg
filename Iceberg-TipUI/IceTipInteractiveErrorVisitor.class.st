@@ -68,8 +68,8 @@ IceTipInteractiveErrorVisitor >> visitAuthenticationError: anError [
 { #category : 'visiting' }
 IceTipInteractiveErrorVisitor >> visitCheckoutConflict: anError [
 
-	context application
-		label: anError messageText;
+	context application newInform
+		message: anError messageText;
 		title: 'Iceberg conflicts while checking out';
 		openModal
 ]
@@ -124,7 +124,7 @@ IceTipInteractiveErrorVisitor >> visitMergeAborted: anError [
 
 	context application newInform
 		title: 'Automatic merge failed';
-		message: (anError messageText ifNil: [
+		message: (anError messageText ifEmpty: [
 				 'Automatic (fast-forward) merge is not possible. 
 Please perform the merge manually, then proceed with your previous operation.
 WARNING: If you have external files, you may need to verify the conflicts there.' ]);
@@ -161,8 +161,8 @@ IceTipInteractiveErrorVisitor >> visitNoCommitMessage: aWarning [
 { #category : 'visiting' }
 IceTipInteractiveErrorVisitor >> visitNoRemote: anError [
 
-	context application 
-		label: 'There are no remotes defined for this repository. 
+	context application newInform
+		message: 'There are no remotes defined for this repository. 
 Add one before continue.';
 		title: 'Remote action failed';
 		openModal
@@ -231,6 +231,14 @@ We recommend that you commit first and then pull incoming changes again.';
 						openModal.
 	continue ifFalse: [ ^ self ].
 	anError resume
+]
+
+{ #category : 'visiting' }
+IceTipInteractiveErrorVisitor >> visitUnknownCommitError: anError [
+
+	(IceTipUnknownCommitErrorPresenter newApplication: context application model: anError) asModalWindow
+		centeredRelativeTo: context window;
+		open
 ]
 
 { #category : 'visiting' }
