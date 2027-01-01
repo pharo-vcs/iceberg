@@ -111,3 +111,38 @@ IceRepositoryCreatorTest >> testLinkedWorktreeIsAGitRoot [
 	self assert: (self repositoryLocation / '.git') isFile.
 	self assert: (IceRepositoryCreator isGitRoot: self repositoryLocation)
 ]
+
+{ #category : 'tests' }
+IceRepositoryCreatorTest >> testRepositoryWithoutVersionIsClonedAtTheDefaultBranch [
+	"The default branch of the source is not master, and master exists too"
+
+	sourceRepository checkoutBranch: 'forBecomeWritable'.
+
+	repository := (MCGitHubRepository location: 'github://owner/project') createIcebergRepositoryFor:
+		              sourceRepository location resolve asZnUrl asString.
+
+	[ self assert: repository head name equals: 'forBecomeWritable' ] ensure: [
+		repository
+			forget;
+			free.
+		factory ensureDeleteAll: repository location ]
+]
+
+{ #category : 'tests' }
+IceRepositoryCreatorTest >> testUseIncomingWithoutVersionKeepsTheBranchOfTheExistingClone [
+
+	| builder |
+	sourceRepository checkoutBranch: 'forBecomeWritable'.
+	builder := IceRepositoryCreator new
+		           location: self repositoryLocation;
+		           url: sourceRepository location resolve asZnUrl asString;
+		           yourself.
+	builder createRepository free.
+
+	repository := IceRepositoryCreator new
+		              location: self repositoryLocation;
+		              url: builder url;
+		              addLocalRepositoryAndCheckout.
+
+	self assert: repository head name equals: 'forBecomeWritable'
+]

@@ -6,7 +6,7 @@ MCGitBasedNetworkRepository >> createIcebergRepositoryFor: remoteUrl [
 	builder := IceRepositoryCreator new 
 		url: remoteUrl;
 		subdirectory: repoPath;
-		commitishName: self projectVersion;
+		commitishName: projectVersion;
 		ensureProjectFile;
 		yourself.
 

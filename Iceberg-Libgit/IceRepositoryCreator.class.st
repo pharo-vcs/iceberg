@@ -63,7 +63,7 @@ IceRepositoryCreator >> addLocalRepositoryAndCheckout [
 	localRepository remotes 
 		detect:[ :each | each referencesSameRemoteLocationAs: self remoteToUse ]
 		ifFound: [ :found | localRepository fetchFrom: found ].
-	localRepository switchToCommitishNamed: self commitishName.
+	self commitishName ifNotNil: [ :name | localRepository switchToCommitishNamed: name ].
 	^ localRepository
 ]
 
