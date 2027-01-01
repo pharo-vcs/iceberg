@@ -49,14 +49,10 @@ MCGitRemoteRepositoryTest >> testSSHRepoWithTag [
 MCGitRemoteRepositoryTest >> testSSHRepoWithoutVersion [
 	| repo remoteRepo |
 	
-	self flag: #TODO. "This is how it was working before, but I do not think there should be a 
-	default branch anymore..."
-	
 	repo := IceGitRepositoryType location: 'git:git@forge.aplaceinthe.eu:estebanlm/ASuperProject.git'.
 	remoteRepo := MCGitRemoteRepository 
 		location: repo location 
 		version: repo projectVersion.
 		
-	self assert: remoteRepo scpUrl equals: 'git@forge.aplaceinthe.eu:estebanlm/ASuperProject.git'.
-	self assert: remoteRepo projectVersion equals: 'master'
+	self assert: remoteRepo scpUrl equals: 'git@forge.aplaceinthe.eu:estebanlm/ASuperProject.git'
 ]
