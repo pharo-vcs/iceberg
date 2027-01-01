@@ -127,3 +127,22 @@ IceRepositoryCreatorTest >> testRepositoryWithoutVersionIsClonedAtTheDefaultBran
 			free.
 		factory ensureDeleteAll: repository location ]
 ]
+
+{ #category : 'tests' }
+IceRepositoryCreatorTest >> testUseIncomingWithoutVersionKeepsTheBranchOfTheExistingClone [
+
+	| builder |
+	sourceRepository checkoutBranch: 'forBecomeWritable'.
+	builder := IceRepositoryCreator new
+		           location: self repositoryLocation;
+		           url: sourceRepository location resolve asZnUrl asString;
+		           yourself.
+	builder createRepository free.
+
+	repository := IceRepositoryCreator new
+		              location: self repositoryLocation;
+		              url: builder url;
+		              addLocalRepositoryAndCheckout.
+
+	self assert: repository head name equals: 'forBecomeWritable'
+]
