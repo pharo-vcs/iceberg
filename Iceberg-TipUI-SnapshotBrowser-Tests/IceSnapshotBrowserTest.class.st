@@ -327,6 +327,21 @@ IceSnapshotBrowserTest >> testProtocolIsCleared [
 ]
 
 { #category : 'tests' }
+IceSnapshotBrowserTest >> testLoadProtocolCommand [
+
+	| command |
+	self clickOnListItem: self mockCategoryName.
+	self clickOnListItem: 'MCMockClassA'.
+	self clickOnListItem: 'boolean'.
+
+	command := IceSBLoadProtocolCommand new
+		context: model;
+		yourself.
+	self assert: command canBeExecuted.
+	self shouldnt: [ command execute ] raise: MessageNotUnderstood
+]
+
+{ #category : 'tests' }
 IceSnapshotBrowserTest >> testProtocolSelected [
 	self clickOnListItem: self mockCategoryName.
 	self clickOnListItem: 'MCMockClassA'.
