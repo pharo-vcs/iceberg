@@ -91,6 +91,14 @@ IceMCDefinitionImporter >> visitClassTraitDefinition: aMCClassTraitDefinition [
 ]
 
 { #category : 'visiting' }
+IceMCDefinitionImporter >> visitExtensionDefinition: aMCExtensionDefinition [
+	"In Monticello, an extension definition is a scoped extension. It has a definition and methods, so Iceberg handles it as a class.
+	Legacy extensions do not come here: Monticello only has their methods"
+
+	^ self visitClassDefinition: aMCExtensionDefinition
+]
+
+{ #category : 'visiting' }
 IceMCDefinitionImporter >> visitMetaclassDefinition: aMCClassDefinition [
 	"We do nothing because of Monticello meta-model.
 	
