@@ -22,12 +22,14 @@ IceWorkingCopyPatcherVisitor class >> on: aRepository [
 
 { #category : 'initialization' }
 IceWorkingCopyPatcherVisitor >> initialize [
+
 	super initialize.
-	loader := MCPackageLoader new
+	loader := IcePackageLoader new
 ]
 
 { #category : 'loading' }
 IceWorkingCopyPatcherVisitor >> load [
+
 	loader load
 ]
 

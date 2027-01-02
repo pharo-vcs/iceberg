@@ -29,9 +29,7 @@ IceCodeDefinition >> = anotherDefinition [
 { #category : 'patching' }
 IceCodeDefinition >> addModification: anIceModification toPatcher: aMCPatcher [ 
 	
-	aMCPatcher
-		modifyDefinition: anIceModification rightDefinition asMCDefinition
-		to: anIceModification leftDefinition asMCDefinition
+	aMCPatcher applyModification: anIceModification
 ]
 
 { #category : 'patching' }

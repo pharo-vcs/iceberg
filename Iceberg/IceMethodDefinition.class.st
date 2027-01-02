@@ -69,6 +69,13 @@ IceMethodDefinition >> asMCDefinition [
 		source: sourceCode
 ]
 
+{ #category : 'converting' }
+IceMethodDefinition >> asMCDefinitionReplacing: aMCDefinition [
+	"Answer the Monticello definition to put in the place of another version of this method."
+
+	^ self asMCDefinition
+]
+
 { #category : 'accessing' }
 IceMethodDefinition >> classIsMeta [
 	^ classIsMeta
