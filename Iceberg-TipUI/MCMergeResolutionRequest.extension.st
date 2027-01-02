@@ -4,5 +4,5 @@ Extension { #name : 'MCMergeResolutionRequest' }
 MCMergeResolutionRequest >> defaultAction [
 	"Modally open a merge tool."
 
-	^ (IceTipMergePresenter forMerger: merger) openModal isOk
+	^ (IceTipMergePresenter forMerger: (IceTipMonticelloMerge on: merger)) openModal isOk
 ]
