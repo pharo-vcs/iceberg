@@ -22,6 +22,31 @@ Class {
 	#tag : 'View-Versions'
 }
 
+{ #category : 'opening' }
+IceTipVersionHistoryBrowser class >> browseHistoryOf: aMethod application: anApplication [
+	"I am the tool #commitHistory. Tools that do not know Iceberg open me with this message"
+
+	| packageName repositories repository |
+	packageName := aMethod package name.
+	repositories := IceRepository registry select: [ :each | each includesPackageNamed: packageName ].
+	repositories ifEmpty: [ ^ anApplication inform: 'No repositories include package ' , packageName ].
+
+	repository := repositories size > 1
+		              ifTrue: [
+				              anApplication newSelect
+					              title: 'Choose a repository';
+					              message: 'Please select the repository for package ' , packageName;
+					              items: repositories;
+					              display: [ :each | each name ];
+					              openModal ]
+		              ifFalse: [ repositories anyOne ].
+	repository ifNil: [ ^ self ].
+
+	^ (self onRepository: repository method: aMethod)
+		  application: anApplication;
+		  open
+]
+
 { #category : 'commands' }
 IceTipVersionHistoryBrowser class >> buildGeneralCommandGroupWith: presenter for: aCommandGroup [
 
@@ -42,12 +67,24 @@ IceTipVersionHistoryBrowser class >> defaultPreferredExtent [
 	^ (700@700)
 ]
 
+{ #category : 'class initialization' }
+IceTipVersionHistoryBrowser class >> initialize [
+
+	self registerToolsOn: Smalltalk tools
+]
+
 { #category : 'instance creation' }
 IceTipVersionHistoryBrowser class >> onRepository: aRepository method: aMethod [
 
 	^ self on: (IceTipVersionHistoryModel
 			   repositoryModel: (IceTipRepositoryModel on: aRepository)
 			   on: aMethod)
+]
+
+{ #category : 'tools registry' }
+IceTipVersionHistoryBrowser class >> registerToolsOn: registry [
+
+	registry register: self as: #commitHistory
 ]
 
 { #category : 'accessing' }

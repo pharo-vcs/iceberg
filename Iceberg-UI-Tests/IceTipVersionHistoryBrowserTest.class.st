@@ -40,3 +40,15 @@ IceTipVersionHistoryBrowserTest >> testPagesAreEmptyWithoutVersion [
 	self assert: presenter newVersionInfoPresenter class equals: SpNullPresenter.
 	self assert: presenter newDiffPresenter class equals: SpNullPresenter
 ]
+
+{ #category : 'tests' }
+IceTipVersionHistoryBrowserTest >> testRegisterToolsOnRegistersTheCommitHistory [
+
+	| registry |
+	registry := ToolRegistry new.
+	registry unregisterToolWithRole: #commitHistory.
+
+	IceTipVersionHistoryBrowser registerToolsOn: registry.
+
+	self assert: (registry toolNamed: #commitHistory) equals: IceTipVersionHistoryBrowser
+]
