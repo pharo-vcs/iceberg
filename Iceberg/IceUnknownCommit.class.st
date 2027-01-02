@@ -31,6 +31,18 @@ IceUnknownCommit >> checkout: aCheckoutStrategy [
 	^ resolved checkout: aCheckoutStrategy
 ]
 
+{ #category : 'API - checkout' }
+IceUnknownCommit >> checkoutAllPackages [
+
+	^ self checkout: IceCheckoutAllPackages new
+]
+
+{ #category : 'API - checkout' }
+IceUnknownCommit >> checkoutWithStrategy: aCheckoutStrategy [
+
+	^ self checkout: aCheckoutStrategy
+]
+
 { #category : 'API - changes' }
 IceUnknownCommit >> changesFromCommit: anIceGitCommit [ 
 	^ anIceGitCommit changesFromNoCommit: self
