@@ -56,7 +56,7 @@ IceGitLocalRepositoryType >> mcRepository [
 				createRepository)
 				register ].
 			
-	^ repository metacelloAdapter: repository head description.
+	^ repository metacelloAdapter: repository head name.
 ]
 
 { #category : 'private' }
