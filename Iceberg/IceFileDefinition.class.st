@@ -73,7 +73,17 @@ IceFileDefinition >> contents [
 	If the file is in utf8 decode it and show the text"
 
 	^ self isBinary
-		ifTrue: [ String streamContents: [ :stream | contents hexDumpOn: stream max: Float infinity ] ]
+		ifTrue: [
+			String streamContents: [ :stream |
+				contents size > 4096 ifTrue: [
+					stream
+						nextPutAll: 'Binary file (';
+						print: contents size;
+						nextPutAll: ' bytes, sha1: ';
+						nextPutAll: ((SHA1 hashMessage: contents) hex copyFrom: 1 to: 12);
+						nextPutAll: ', showing first 4096 bytes)';
+						cr ].
+				contents hexDumpOn: stream max: 4096 ] ]
 		ifFalse: [ contents utf8Decoded ]
 ]
 

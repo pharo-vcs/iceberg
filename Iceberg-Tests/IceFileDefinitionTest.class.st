@@ -34,6 +34,34 @@ IceFileDefinitionTest >> testContentsOfBinaryTextFileDefinitionInUtf8IsHexDumped
 ]
 
 { #category : 'tests' }
+IceFileDefinitionTest >> testContentsOfLargeBinaryFileDefinitionIsTruncated [
+
+	| bytes otherBytes definition otherDefinition expected |
+	bytes := #[137 80 78 71 13 10 26 10] , (ByteArray new: 10000 withAll: 255).
+	otherBytes := bytes copy.
+	otherBytes at: 9000 put: 0.
+	definition := IceFileDefinition
+		named: 'large.png'
+		path: Path new
+		contents: bytes.
+	otherDefinition := IceFileDefinition
+		named: 'large.png'
+		path: Path new
+		contents: otherBytes.
+	expected := String streamContents: [ :str |
+		str
+			nextPutAll: 'Binary file (10008 bytes, sha1: ';
+			nextPutAll: ((SHA1 hashMessage: bytes) hex copyFrom: 1 to: 12);
+			nextPutAll: ', showing first 4096 bytes)';
+			cr.
+		bytes hexDumpOn: str max: 4096 ].
+
+	self assert: definition contents equals: expected.
+	self assert: (definition contents includesSubstring: '... truncated ...').
+	self deny: definition contents equals: otherDefinition contents
+]
+
+{ #category : 'tests' }
 IceFileDefinitionTest >> testContentsOfTextFileDefinitionInUtf16IsHexDumped [
 
 	| text definition bytes |
