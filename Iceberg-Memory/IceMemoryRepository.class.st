@@ -202,7 +202,7 @@ IceMemoryRepository >> computeLoadedVersionOf: anIceSavedPackage [
 { #category : 'API - branches' }
 IceMemoryRepository >> createBranch: branchName inCommit: aCommit [
 
-	| newBranchCommit iceCommit |
+	| newBranchCommit iceCommit commit |
 
 	(self head isUnbornBranch and: [ aCommit isNoCommit ])
 		ifTrue: [ ^ head := IceMemoryUnbornBranch inRepository: self named: branchName ].
@@ -211,13 +211,17 @@ IceMemoryRepository >> createBranch: branchName inCommit: aCommit [
 		ifTrue: [ IceBranchAlreadyExistsError new
 			branchName: branchName;
 			signal ].
-	
+
+	commit := aCommit isUnknownCommit
+		ifTrue: [ self resolveCommit: aCommit ]
+		ifFalse: [ aCommit ].
+
 	newBranchCommit := self
 		commitPackage: (MCPackage named: branchName)
 		author: 'Branch created'
 		message: branchName
 		ancestors: #()
-		dependencies: aCommit mcCommit dependencies
+		dependencies: commit mcCommit dependencies
 		inInternalRepository: branchRepository.
 		
 	"We create an ice commit. This is the commit that is visible in the model"

@@ -24,18 +24,20 @@ Class {
 IceTipCheckoutModel >> calculateDiff [
 
 	^ (IceCheckoutAlreadyLoadedPackages new
-		   committish: self commitish;
+		   committish: self resolvedCommitish;
 		   yourself) diffToLoad
 ]
 
 { #category : 'actions' }
 IceTipCheckoutModel >> checkout [
 
+	| target |
+	target := self resolvedCommitish.
 	checkoutStrategy
-		committish: self commitish;
+		committish: target;
 		diff: self diff entity.
 
-	self commitish checkout: checkoutStrategy
+	target checkout: checkoutStrategy
 ]
 
 { #category : 'accessing' }
@@ -88,4 +90,12 @@ IceTipCheckoutModel >> newPackages [
 		  aNode value isAddition and: [ aNode definition value isPackageDefinition ] ].
 	
 	^ packageNodes collect: [ :aNode | aNode value definition ]
+]
+
+{ #category : 'private' }
+IceTipCheckoutModel >> resolvedCommitish [
+
+	^ self commitish isUnknownCommit
+		  ifTrue: [ self repository resolveCommit: self commitish ]
+		  ifFalse: [ self commitish ]
 ]
