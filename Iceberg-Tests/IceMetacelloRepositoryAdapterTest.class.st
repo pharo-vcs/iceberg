@@ -13,6 +13,20 @@ Class {
 	#tag : 'Metacello'
 }
 
+{ #category : 'asserting' }
+IceMetacelloRepositoryAdapterTest >> assertFindsThePackagesOfTheLocalClone [
+
+	| commit |
+	commit := fixture repository headCommit.
+	self assert: fixture repository head isDetached.
+	fixture repository register.
+	[
+		adapter := (IceMetacelloRepositoryType for: 'gitlocal://' , fixture repository location resolve fullName) mcRepository.
+		self assert: adapter repository identicalTo: fixture repository.
+		self assert: (adapter packageNamed: 'BaselineOfFoo') package name equals: 'BaselineOfFoo'.
+		self assert: fixture repository headCommit equals: commit ] ensure: [ fixture repository forget ]
+]
+
 { #category : 'running' }
 IceMetacelloRepositoryAdapterTest >> setUp [
 
@@ -57,6 +71,37 @@ IceMetacelloRepositoryAdapterTest >> testChecksOutItsVersionWhenTheCloneIsElsewh
 
 	adapter fetchPackageNamed: 'BaselineOfFoo'.
 	self assert: fixture repository headCommit equals: (fixture repository commitishNamed: 'v1.0.0') commit
+]
+
+{ #category : 'tests' }
+IceMetacelloRepositoryAdapterTest >> testFindsThePackagesOfALocalCloneWithADetachedHead [
+	"The CI checks out a commit, not a branch"
+
+	fixture repository workingCopy addPackageNamed: 'Bar'.
+	fixture repository commitWithMessage: 'A commit without tags'.
+	fixture repository headCommit checkout.
+
+	self assertFindsThePackagesOfTheLocalClone
+]
+
+{ #category : 'tests' }
+IceMetacelloRepositoryAdapterTest >> testFindsThePackagesOfALocalCloneWithADetachedHeadAndTwoTags [
+
+	fixture repository createTag: 'v1.0.1'.
+	fixture repository headCommit checkout.
+
+	self assertFindsThePackagesOfTheLocalClone
+]
+
+{ #category : 'tests' }
+IceMetacelloRepositoryAdapterTest >> testFindsThePackagesWithoutVersionWithADetachedHead [
+
+	fixture repository workingCopy addPackageNamed: 'Bar'.
+	fixture repository commitWithMessage: 'A commit without tags'.
+	fixture repository headCommit checkout.
+	adapter := IceMetacelloRepositoryAdapter for: fixture repository withVersion: ''.
+
+	self assert: (adapter packageNamed: 'BaselineOfFoo') package name equals: 'BaselineOfFoo'
 ]
 
 { #category : 'tests' }

@@ -20,7 +20,7 @@ IceMetacelloRepositoryAdapter class >> for: anIceRepository withVersion: aString
 	| projectVersion |
 		
 	projectVersion := aString isEmptyOrNil 
-		ifTrue: [ anIceRepository head description ]
+		ifTrue: [ anIceRepository head name ]
 		ifFalse: [ aString ].
 
 	^ self new 
