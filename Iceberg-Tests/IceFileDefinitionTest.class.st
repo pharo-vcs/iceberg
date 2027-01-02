@@ -50,7 +50,7 @@ IceFileDefinitionTest >> testContentsOfLargeBinaryFileDefinitionIsTruncated [
 		contents: otherBytes.
 	expected := String streamContents: [ :str |
 		str
-			nextPutAll: 'Binary file (10008 bytes, sha256: ';
+			nextPutAll: 'Binary file (10008 bytes, sha1: ';
 			nextPutAll: ((SHA1 hashMessage: bytes) hex copyFrom: 1 to: 12);
 			nextPutAll: ', showing first 4096 bytes)';
 			cr.
