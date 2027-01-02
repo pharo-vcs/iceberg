@@ -16,20 +16,35 @@ IceSBLoadProtocolCommand class >> defaultName [
 ]
 
 { #category : 'testing' }
-IceSBLoadProtocolCommand >> canBeExecuted [ 
+IceSBLoadProtocolCommand >> canBeExecuted [
 
-	^ self selectedProtocol isNotNil
+	^ self selectedProtocol isNotNil and: [ self selectedClassIsLoaded ]
 ]
 
 { #category : 'executing' }
 IceSBLoadProtocolCommand >> execute [
-	"Load the selected protocol"
+	"Load all methods of the selected protocol"
 
-	self selectedProtocol load
+	| loader |
+	loader := MCPackageLoader new.
+	self methodDefinitionsForSelectedProtocol do: [ :methodDefinition |
+		loader addDefinition: methodDefinition ].
+	loader load
+]
+
+{ #category : 'private' }
+IceSBLoadProtocolCommand >> methodDefinitionsForSelectedProtocol [
+
+	| protocol methods |
+	protocol := self selectedProtocol.
+	protocol ifNil: [ ^ #(  ) ].
+	methods := context methodsForSelectedClass.
+	protocol = '-- all --' ifTrue: [ ^ methods ].
+	^ methods select: [ :each | each protocol = protocol ]
 ]
 
 { #category : 'accessing - selection' }
 IceSBLoadProtocolCommand >> selectedProtocol [
 
-	^ context protocolSelection 
+	^ context protocolSelection
 ]
