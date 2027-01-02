@@ -546,8 +546,9 @@ IceTipRepositoryModel >> subdirectory [
 { #category : 'accessing' }
 IceTipRepositoryModel >> tagModels [
 
-	^ self entity tags collect: [ :each |
-		  IceTipTagModel repositoryModel: self on: each ]
+	^ (self entity tags collect: [ :each |
+		   IceTipTagModel repositoryModel: self on: each ])
+		  sorted: [ :a :b | a isNewerThan: b ]
 ]
 
 { #category : 'operations' }
