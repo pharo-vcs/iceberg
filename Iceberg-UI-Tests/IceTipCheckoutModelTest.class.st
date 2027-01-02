@@ -64,3 +64,39 @@ IceTipCheckoutModelTest >> testCheckoutKeepsAnAddedPackageWhenNoOtherPackageChan
 	self assertClassExists: 'IceAnotherGeneratedClassForTesting'.
 	self assert: (self workingCopy packageNamed: 'IceMockPackage3') isDirty
 ]
+
+{ #category : 'tests' }
+IceTipCheckoutModelTest >> testCheckoutUnknownCommitSignalsUnknownCommitError [
+
+	| unknownCommit model |
+	unknownCommit := IceUnknownCommit new
+		                 repository: self repository;
+		                 id: 'f14261792dfea9ea329468bb717cce9f88610b40';
+		                 yourself.
+	model := self modelOn: unknownCommit.
+
+	[
+		model calculateDiff.
+		self fail ]
+		on: IceUnknownCommitError
+		do: [ :error | self assert: error commitId equals: unknownCommit id ].
+
+	[
+		model checkout.
+		self fail ]
+		on: IceUnknownCommitError
+		do: [ :error | self assert: error commitId equals: unknownCommit id ]
+]
+
+{ #category : 'tests' }
+IceTipCheckoutModelTest >> testResolvedCommitishDoesNotResolveBranch [
+
+	| branch model |
+	branch := self repository branch.
+	model := IceTipCheckoutModel new
+		         commitish: (IceTipBranchModel repositoryModel: (IceTipRepositoryModel on: self repository) on: branch);
+		         yourself.
+
+	self deny: branch isUnknownCommit.
+	self assert: model resolvedCommitish equals: branch
+]

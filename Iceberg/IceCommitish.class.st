@@ -172,6 +172,12 @@ IceCommitish >> isUnbornBranch [
 ]
 
 { #category : 'testing' }
+IceCommitish >> isUnknownCommit [
+
+	^ false
+]
+
+{ #category : 'testing' }
 IceCommitish >> isWorkingCopy [
 	
 	^ false

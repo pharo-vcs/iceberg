@@ -108,12 +108,6 @@ IceNoCommit >> isParentOf: aCommit [
 	^ false
 ]
 
-{ #category : 'testing' }
-IceNoCommit >> isUnknownCommit [
-	
-	^ false
-]
-
 { #category : 'private - monticello' }
 IceNoCommit >> mcCommit [
 

@@ -22,6 +22,15 @@ IceUnknownCommit >> adopt [
 	self repository workingCopy adoptCommit: self
 ]
 
+{ #category : 'API - checkout' }
+IceUnknownCommit >> checkout: aCheckoutStrategy [
+
+	| resolved |
+	resolved := self repository resolveCommit: self.
+	aCheckoutStrategy committish: resolved.
+	^ resolved checkout: aCheckoutStrategy
+]
+
 { #category : 'API - changes' }
 IceUnknownCommit >> changesFromCommit: anIceGitCommit [ 
 	^ anIceGitCommit changesFromNoCommit: self

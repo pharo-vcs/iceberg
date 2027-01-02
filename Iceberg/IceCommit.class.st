@@ -224,12 +224,6 @@ IceCommit >> isParentOf: aCommit [
 	^ self withCommitWalkDo: [ :walk | walk includesCommit: aCommit ]
 ]
 
-{ #category : 'testing' }
-IceCommit >> isUnknownCommit [
-	
-	^ false
-]
-
 { #category : 'private - monticello' }
 IceCommit >> mcPackageSnapshotsOfPackages: aCollection [
 	self flag: #pharoTodo. "I'm not sure I need to answer an empty snapshot. 
