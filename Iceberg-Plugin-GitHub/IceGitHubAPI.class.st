@@ -278,6 +278,7 @@ IceGitHubAPI >> jsonContentsWithValidationDo: aBlock [
 IceGitHubAPI >> newRequestTo: aString [
 
 	^ ZnClient new 
+		beOneShot;
 		in: [ :this | 
 			(self credentials isNotNil and: [ isAnonymous not]) ifTrue: [ 
 				self credentials applyToRequest: this ] ]; 
