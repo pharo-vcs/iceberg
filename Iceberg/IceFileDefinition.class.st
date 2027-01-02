@@ -79,8 +79,8 @@ IceFileDefinition >> contents [
 					stream
 						nextPutAll: 'Binary file (';
 						print: contents size;
-						nextPutAll: ' bytes, sha256: ';
-						nextPutAll: ((SHA256 hashMessage: contents) hex copyFrom: 1 to: 12);
+						nextPutAll: ' bytes, sha1: ';
+						nextPutAll: ((SHA1 hashMessage: contents) hex copyFrom: 1 to: 12);
 						nextPutAll: ', showing first 4096 bytes)';
 						cr ].
 				contents hexDumpOn: stream max: 4096 ] ]
