@@ -104,6 +104,12 @@ IceGitHubAPITest >> testRefusedTokenCredentialsAreReplaced [
 ]
 
 { #category : 'tests' }
+IceGitHubAPITest >> testRequestsDoNotKeepTheirConnectionOpen [
+
+	self assert: (api newRequestTo: 'user') isOneShot
+]
+
+{ #category : 'tests' }
 IceGitHubAPITest >> testTokenCredentialsAreSentAsBearer [
 
 	api credentials: (IceTokenCredentials new
