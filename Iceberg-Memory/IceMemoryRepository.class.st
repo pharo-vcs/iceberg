@@ -212,7 +212,9 @@ IceMemoryRepository >> createBranch: branchName inCommit: aCommit [
 			branchName: branchName;
 			signal ].
 
-	commit := self resolveCommit: aCommit.
+	commit := aCommit isUnknownCommit
+		ifTrue: [ self resolveCommit: aCommit ]
+		ifFalse: [ aCommit ].
 
 	newBranchCommit := self
 		commitPackage: (MCPackage named: branchName)
