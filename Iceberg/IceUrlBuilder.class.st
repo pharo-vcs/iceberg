@@ -24,8 +24,9 @@ Class {
 
 { #category : 'accessing' }
 IceUrlBuilder >> beBitbucket [
-	
-	self host: 'bitbucket.org'
+	"The host depends on the protocol, so the protocol has to be set before."
+
+	self host: protocol bitbucketHost
 ]
 
 { #category : 'accessing' }
